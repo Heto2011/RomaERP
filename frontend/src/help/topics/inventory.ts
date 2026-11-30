@@ -16,6 +16,7 @@ export const TOPICS: HelpTopic[] = [
         "اضغط «حفظ». عشان تضيف أصناف كتير مرة واحدة اضغط «إضافة سريعة»، واختر التصنيف والوحدة، والصق الأسماء اسم في كل سطر.",
         "من الجدول تقدر تشوف الرصيد الحالي ومتوسط التكلفة، وتضغط «تعديل» أو «حذف» على أي صنف.",
         "الباركود: اكتب باركود الصنف في خانة «الباركود»، أو وجّه قارئ الباركود (أو زر 📷 كاميرا على الموبايل) عليه وهيتكتب لوحده. مينفعش باركود يتكرر على صنفين. بعد كده تقدر تضيف الصنف في فاتورة المبيعات أو المشتريات أو الجرد بمسح الباركود بس، ولو مسحته تاني بتزيد الكمية واحد، وتبحث عن الصنف في القائمة بالباركود.",
+        "طباعة الملصقات: من صفحة الأصناف دوس \"طباعة ملصقات باركود\"، واكتب عدد الملصقات لكل صنف (اللي ليه باركود بس بيظهر)، ودوس \"اطبع\" والصق الملصقات على المنتجات. الكود المكوّن من 13 رقم صحيح بيتطبع EAN-13 وغيره Code 128.",
       ],
       en: [
         "Press “+ تصنيف” (new category) if you need one: enter the category code and the Arabic and English names, then “Save category”. You need a category before adding items.",
@@ -25,6 +26,7 @@ export const TOPICS: HelpTopic[] = [
         "Press “Save”. To add many items at once press “Quick add”, choose the category and unit, and paste the names one per line.",
         "The table shows quantity on hand and average cost, with “Edit” and “Delete” on every item.",
         "Barcode: type the item's barcode in the “Barcode” box, or point a barcode scanner (or the 📷 camera button on a phone) at it and it fills in by itself. Two items cannot share a barcode. After that you can add the item to a sales invoice, a purchase invoice or a stock count just by scanning it; scanning it again adds one to the quantity; and you can find an item in the list by its barcode.",
+        "Printing labels: on the Items page press \"Print barcode labels\", enter how many labels for each item (only items with a barcode are listed), press \"Print\" and stick the labels on the products. A valid 13-digit code prints as EAN-13, anything else as Code 128.",
       ],
     },
     tips: {

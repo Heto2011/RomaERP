@@ -6,6 +6,7 @@ import { useLanguage } from "../../i18n/LanguageContext";
 import { bilingualName } from "../../i18n/bilingual";
 import QuickAddBulk from "../../components/QuickAddBulk";
 import BarcodeScanField from "../../components/BarcodeScanField";
+import BarcodeLabelsPanel from "../../components/BarcodeLabelsPanel";
 import { makeSequentialCodeGenerator } from "../../utils/sequentialCode";
 
 export default function Items() {
@@ -31,6 +32,7 @@ export default function Items() {
   const [isLotTracked, setIsLotTracked] = useState(false);
   const [barcode, setBarcode] = useState("");
   const [find, setFind] = useState("");
+  const [showLabels, setShowLabels] = useState(false);
 
   const [categoryCode, setCategoryCode] = useState("");
   const [categoryNameAr, setCategoryNameAr] = useState("");
@@ -277,11 +279,14 @@ export default function Items() {
         </div>
       )}
 
+      {showLabels && <BarcodeLabelsPanel items={items} onClose={() => setShowLabels(false)} />}
+
       <div className="card" style={{ paddingBottom: 8 }}>
         <label style={{ display: "block", marginBottom: 4 }}>{lang === "ar" ? "ابحث بالباركود أو الكود أو الاسم" : "Find by barcode, code or name"}</label>
         <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
           <BarcodeScanField onScan={(c) => setFind(c)} />
           {find && <button type="button" className="btn btn-secondary btn-sm" onClick={() => setFind("")}>{lang === "ar" ? `مسح البحث (${find})` : `Clear (${find})`}</button>}
+          <button type="button" className="btn btn-secondary btn-sm" onClick={() => setShowLabels((v) => !v)}>🏷 {lang === "ar" ? "طباعة ملصقات باركود" : "Print barcode labels"}</button>
         </div>
       </div>
 
