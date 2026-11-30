@@ -109,6 +109,9 @@ public interface IApplicationDbContext
     DbSet<SalesNote> SalesNotes { get; }
     DbSet<SalesNoteLine> SalesNoteLines { get; }
     DbSet<SalesQuotation> SalesQuotations { get; }
+    DbSet<WorkOrder> WorkOrders { get; }
+    DbSet<WorkOrderLine> WorkOrderLines { get; }
+    DbSet<WorkOrderEvent> WorkOrderEvents { get; }
     DbSet<CustomerPortalLink> CustomerPortalLinks { get; }
     DbSet<SalesOrder> SalesOrders { get; }
     DbSet<SalesOrderLine> SalesOrderLines { get; }

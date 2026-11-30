@@ -69,6 +69,7 @@ public static class DependencyInjection
         services.AddScoped<RomaERP.Application.Sales.Services.IRecurringInvoiceService, RomaERP.Application.Sales.Services.RecurringInvoiceService>();
         services.AddScoped<RomaERP.Application.Sales.Services.ISalesOrderService, RomaERP.Application.Sales.Services.SalesOrderService>();
         services.AddScoped<RomaERP.Application.Sales.Services.ICustomerPortalService, RomaERP.Application.Sales.Services.CustomerPortalService>();
+        services.AddScoped<RomaERP.Application.Sales.Services.IWorkOrderService, RomaERP.Application.Sales.Services.WorkOrderService>();
         services.AddScoped<RomaERP.Application.Sales.Services.IQuotationService, RomaERP.Application.Sales.Services.QuotationService>();
         services.AddScoped<RomaERP.Application.Purchasing.Services.IPurchaseNoteService, RomaERP.Application.Purchasing.Services.PurchaseNoteService>();
         services.AddScoped<RomaERP.Application.Purchasing.Services.IPurchaseOrderService, RomaERP.Application.Purchasing.Services.PurchaseOrderService>();

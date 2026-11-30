@@ -362,3 +362,48 @@ public class CustomerPortalLinkConfiguration : IEntityTypeConfiguration<Customer
         builder.HasOne(l => l.Customer).WithMany().HasForeignKey(l => l.CustomerId).OnDelete(DeleteBehavior.Cascade);
     }
 }
+
+public class WorkOrderConfiguration : IEntityTypeConfiguration<WorkOrder>
+{
+    public void Configure(EntityTypeBuilder<WorkOrder> builder)
+    {
+        builder.Property(o => o.OrderNumber).HasMaxLength(20).IsRequired();
+        builder.Property(o => o.DeviceName).HasMaxLength(200).IsRequired();
+        builder.Property(o => o.SerialNumber).HasMaxLength(100);
+        builder.Property(o => o.Problem).HasMaxLength(1000).IsRequired();
+        builder.Property(o => o.Diagnosis).HasMaxLength(2000);
+        builder.Property(o => o.TechnicianName).HasMaxLength(100);
+        builder.Property(o => o.Notes).HasMaxLength(1000);
+        builder.Property(o => o.EstimatedCost).HasPrecision(18, 2);
+        builder.Property(o => o.SubTotal).HasPrecision(18, 2);
+        builder.Property(o => o.VatAmount).HasPrecision(18, 2);
+        builder.Property(o => o.TotalAmount).HasPrecision(18, 2);
+        builder.HasIndex(o => o.OrderNumber).IsUnique();
+        builder.HasOne(o => o.Customer).WithMany().HasForeignKey(o => o.CustomerId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasMany(o => o.Lines).WithOne(l => l.WorkOrder).HasForeignKey(l => l.WorkOrderId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasMany(o => o.Events).WithOne(e => e.WorkOrder).HasForeignKey(e => e.WorkOrderId).OnDelete(DeleteBehavior.Cascade);
+    }
+}
+
+public class WorkOrderLineConfiguration : IEntityTypeConfiguration<WorkOrderLine>
+{
+    public void Configure(EntityTypeBuilder<WorkOrderLine> builder)
+    {
+        builder.Property(l => l.Description).HasMaxLength(500).IsRequired();
+        builder.Property(l => l.Quantity).HasPrecision(18, 4);
+        builder.Property(l => l.UnitPrice).HasPrecision(18, 2);
+        builder.Property(l => l.LineTotal).HasPrecision(18, 2);
+        builder.Property(l => l.VatRate).HasPrecision(5, 4);
+        builder.Property(l => l.VatAmount).HasPrecision(18, 2);
+        builder.HasOne(l => l.Item).WithMany().HasForeignKey(l => l.ItemId).OnDelete(DeleteBehavior.Restrict);
+    }
+}
+
+public class WorkOrderEventConfiguration : IEntityTypeConfiguration<WorkOrderEvent>
+{
+    public void Configure(EntityTypeBuilder<WorkOrderEvent> builder)
+    {
+        builder.Property(e => e.Note).HasMaxLength(500);
+        builder.Property(e => e.ByName).HasMaxLength(100);
+    }
+}

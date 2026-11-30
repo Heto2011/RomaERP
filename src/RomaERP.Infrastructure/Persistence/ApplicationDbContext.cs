@@ -154,6 +154,9 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser, Applicati
     public DbSet<SalesNote> SalesNotes => Set<SalesNote>();
     public DbSet<SalesNoteLine> SalesNoteLines => Set<SalesNoteLine>();
     public DbSet<SalesQuotation> SalesQuotations => Set<SalesQuotation>();
+    public DbSet<WorkOrder> WorkOrders => Set<WorkOrder>();
+    public DbSet<WorkOrderLine> WorkOrderLines => Set<WorkOrderLine>();
+    public DbSet<WorkOrderEvent> WorkOrderEvents => Set<WorkOrderEvent>();
     public DbSet<CustomerPortalLink> CustomerPortalLinks => Set<CustomerPortalLink>();
     public DbSet<SalesOrder> SalesOrders => Set<SalesOrder>();
     public DbSet<SalesOrderLine> SalesOrderLines => Set<SalesOrderLine>();

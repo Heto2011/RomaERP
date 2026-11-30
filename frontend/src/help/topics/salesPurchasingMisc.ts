@@ -345,6 +345,31 @@ export const TOPICS: HelpTopic[] = [
     },
   },
   {
+    id: "spm-work-orders",
+    routes: ["/sales/work-orders"],
+    section: { ar: "المبيعات", en: "Sales" },
+    title: { ar: "أوامر الصيانة", en: "Work orders (repairs)" },
+    keywords: "صيانة اصلاح جهاز عطل فني قطع غيار اوردر شغل ورشة work order repair maintenance device technician",
+    steps: {
+      ar: [
+        "افتح المبيعات ثم \"أوامر الصيانة\" ودوس \"استلام جهاز\". اختار العميل واكتب الجهاز والعطل وحفظ، وبعدين دوس \"طباعة إيصال الاستلام\" للعميل.",
+        "دوس \"ابدأ الإصلاح\"، واكتب الفحص وضيف الأجرة وقطع الغيار (من المخزون أو بوصف حر).",
+        "لو محتاج قطعة دوس \"منتظر قطعة غيار\"، ولما تخلص دوس \"جاهز للتسليم\".",
+        "لما العميل يستلم دوس \"تسليم الجهاز\"، اختار الفترة وطريقة الدفع (ومخزن القطع لو في قطع من المخزون) وبتتعمل فاتورة مبيعات عادية.",
+      ],
+      en: [
+        "Open Sales, then \"Work orders\", and press \"Receive a device\". Choose the customer, write the device and the fault, save, then press \"Print the receipt\" for the customer.",
+        "Press \"Start the repair\", write the diagnosis and add labour and spare parts (from stock or free text).",
+        "If you need a part press \"Waiting for a part\"; when finished press \"Ready for pickup\".",
+        "When the customer collects it press \"Hand the device back\", choose the period and payment (and the parts store if stock parts are used) and a normal sales invoice is made.",
+      ],
+    },
+    tips: {
+      ar: ["الأمر مش بيتسجل في الدفاتر ومش بيخصم قطع. ده بيحصل عند التسليم بالفاتورة.", "التسليم بدون فاتورة (ضمان) متاح بس لو الإجمالي صفر."],
+      en: ["A work order is not booked and takes no parts out. That happens when you deliver with the invoice.", "Delivering with no invoice (warranty) is only possible when the total is zero."],
+    },
+  },
+  {
     id: "spm-customer-portal",
     routes: ["/sales/customers"],
     section: { ar: "المبيعات", en: "Sales" },

@@ -1247,3 +1247,18 @@ export const CustomerPortalAdminApi = {
   create: (customerId: string, days?: number) => apiClient.post<{ token: string; expiresAtUtc: string }>(`/sales/customers/${customerId}/portal`, { days: days ?? null }),
   revoke: (customerId: string) => apiClient.delete(`/sales/customers/${customerId}/portal`),
 };
+
+export interface WorkOrderLine { lineType: number; description: string; quantity: number; unitPrice: number; lineTotal?: number; vatRate: number | null; itemId: string | null }
+export interface WorkOrder {
+  id: string; orderNumber: string; receivedDate: string; expectedDate: string | null; customerId: string; customerName: string; customerPhone: string | null; deviceName: string; serialNumber: string | null;
+  problem: string; diagnosis: string | null; technicianName: string | null; estimatedCost: number | null; notes: string | null; status: number; subTotal: number; vatAmount: number; totalAmount: number; invoiceId: string | null;
+  lines: WorkOrderLine[]; events: { status: number; note: string | null; byName: string | null; atUtc: string }[];
+}
+export const WorkOrdersApi = {
+  getAll: () => apiClient.get<WorkOrder[]>("/sales/work-orders"),
+  create: (d: unknown) => apiClient.post<WorkOrder>("/sales/work-orders", d),
+  update: (id: string, d: unknown) => apiClient.put<WorkOrder>(`/sales/work-orders/${id}`, d),
+  setStatus: (id: string, status: number, note?: string) => apiClient.post<WorkOrder>(`/sales/work-orders/${id}/status`, { status, note: note || null }),
+  deliver: (id: string, d: { invoiceDate: string; fiscalPeriodId: string; paymentTerm: number; warehouseId?: string | null }) => apiClient.post<WorkOrder>(`/sales/work-orders/${id}/deliver`, d),
+  deliverFree: (id: string) => apiClient.post<WorkOrder>(`/sales/work-orders/${id}/deliver-free`),
+};
