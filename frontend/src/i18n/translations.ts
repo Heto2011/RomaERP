@@ -1986,9 +1986,9 @@ const ar = {
     amountFixedYes: "نعم، ثابت",
     amountFixedNo: "لا، بيتغير (هكتبه كل شهر)",
     dayOfMonth: "يوم الاستحقاق من الشهر (29-31 = آخر يوم لو الشهر أقصر)",
-    decideAtPayment: "يتحدد وقت الصرف",
+    decideAtPayment: "مش متأكد، أحدده وقت الصرف",
     choosePaymentMethod: "اختار طريقة الدفع",
-    recurringHowTo: "كل شهر هيظهر لك المصروف جاهز في شاشة الاعتماد، وانت تراجع الرقم وتوافق عليه أو تعدّله.",
+    recurringHowTo: "كل شهر هيظهر لك المصروف جاهز في شاشة الاعتماد، وانت تراجع الرقم وتوافق عليه أو تعدّله. طريقة الدفع: «كاش» لو بتدفعه من الصندوق، و«بنك» لو بتدفعه بكارت أو تحويل (وساعتها هيتطابق مع كشف البنك). مش متأكد؟ اختار «مش متأكد» وحدده وقت الصرف.",
     recurringSaved: "اتعلّم كبند ثابت",
     recurringNewItem: "بند ثابت جديد",
     recurringEmpty: "لسه مفيش بنود ثابتة. علّم أي مصروف كبند ثابت من شاشة الاعتماد، أو أضف بند من هنا.",
@@ -2025,7 +2025,7 @@ const ar = {
     welcomeMessage: 'أهلاً! قولّي عملت مصروف إيه، وأنا هسجله وأترحّله في الحسابات. مثال: "اشتريت بنزين بـ100 جنيه".',
     newExpensePrompt: "تمام، قولّي المصروف الجديد.",
 
-    paymentMethods: { unknown: "-", cash: "كاش", card: "شبكة (متطابق مع كشف الحساب)" },
+    paymentMethods: { unknown: "-", cash: "كاش (من الصندوق)", card: "بنك: كارت أو تحويل (هيتطابق مع كشف البنك)" },
     fundingSources: { unknown: "-", companyAccount: "جاري الشركة", employeeCustody: "عهدة موظف" },
 
     approvalsTitle: "اعتماد المصروفات",
@@ -4067,9 +4067,9 @@ const en: typeof ar = {
     amountFixedYes: "Yes, fixed",
     amountFixedNo: "No, it changes (I'll type it each month)",
     dayOfMonth: "Day of the month it falls due (29-31 = last day in a shorter month)",
-    decideAtPayment: "Decided when paying",
+    decideAtPayment: "Not sure, decide when paying",
     choosePaymentMethod: "Choose payment method",
-    recurringHowTo: "Each month the expense will be waiting in the approvals screen; you review the number and approve or change it.",
+    recurringHowTo: "Each month the expense will be waiting in the approvals screen; you review the number and approve or change it. Payment: \"Cash\" if you pay from the cash box, \"Bank\" if you pay by card or transfer (it is then matched against the bank statement). Not sure? Choose \"Not sure\" and decide when you pay.",
     recurringSaved: "Marked as a fixed monthly item",
     recurringNewItem: "New fixed item",
     recurringEmpty: "No fixed items yet. Mark any expense as fixed from the approvals screen, or add one here.",
@@ -4106,7 +4106,7 @@ const en: typeof ar = {
     welcomeMessage: 'Hi! Tell me what expense you made and I\'ll record and post it. Example: "Bought fuel for 100 EGP".',
     newExpensePrompt: "Sure, tell me about the new expense.",
 
-    paymentMethods: { unknown: "-", cash: "Cash", card: "Card (matched against bank statement)" },
+    paymentMethods: { unknown: "-", cash: "Cash (from the cash box)", card: "Bank: card or transfer (matched against the bank statement)" },
     fundingSources: { unknown: "-", companyAccount: "Company Account", employeeCustody: "Employee Custody" },
 
     approvalsTitle: "Expense Approvals",
