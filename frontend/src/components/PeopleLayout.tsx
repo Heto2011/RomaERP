@@ -8,7 +8,7 @@ import { ProductScope } from "../api/types";
 import { useTheme } from "../context/ThemeContext";
 import { useLanguage } from "../i18n/LanguageContext";
 import { usePortalManifest } from "../utils/pwa";
-import { IconUsers, IconCheck, IconClock, IconBuilding, IconBriefcase, IconFile, IconWallet, IconDollar, IconBarChart, IconGrid, IconCalendar, IconSun, IconMoon, IconShield, IconChat } from "./icons";
+import { IconUsers, IconCheck, IconClock, IconBuilding, IconBriefcase, IconFile, IconWallet, IconDollar, IconBarChart, IconGrid, IconCalendar, IconSun, IconMoon, IconShield, IconChat, IconMenuToggle } from "./icons";
 
 /// <summary>A distinct-branded shell for the same HR pages the main app already has under /hr/* — same
 /// components, same data, same login, just its own accent color and a side navigation menu (like the restaurant portal) scoped to HR so it reads as its own product ("ROMA
@@ -21,8 +21,9 @@ export default function PeopleLayout({ children }: { children: ReactNode }) {
   const location = useLocation();
   const navRef = useRef<HTMLDivElement>(null);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [sheet, setSheet] = useState<string | null>(null);
   // Same behaviour as the accounting menu: any tap on a screen, or anywhere outside the list, closes it and shows the page.
-  useEffect(() => { setOpenDropdown(null); }, [location.pathname]);
+  useEffect(() => { setOpenDropdown(null); setSheet(null); }, [location.pathname]);
   useEffect(() => {
     if (!openDropdown) return;
     const onDown = (e: MouseEvent) => { if (navRef.current && !navRef.current.contains(e.target as Node)) setOpenDropdown(null); };
@@ -81,8 +82,23 @@ export default function PeopleLayout({ children }: { children: ReactNode }) {
   ];
   const activeSection = groups.find((g) => g.items.some((i) => (i.end ? location.pathname === i.to : location.pathname.startsWith(i.to))))?.section ?? null;
 
+  // On a phone it works like an app: a bar at the bottom with a few groups; each opens a sheet of icons.
+  const ar = lang === "ar";
+  const meItems = selfServiceLinks.filter((l) => !l.end);
+  const moreItems: NavItem[] = [...(isHr ? groups[4]?.items ?? [] : []), ...byTo("/people/subscription")];
+  const phoneTabs: { key: string; label: string; icon: ReactNode; to?: string; items?: NavItem[] }[] = [
+    { key: "home", label: t.nav.dashboard, icon: <IconGrid />, to: "/people" },
+    { key: "me", label: ar ? "أنا" : "Me", icon: <IconClock />, items: meItems },
+    ...(isHr ? [
+      { key: "team", label: t.nav.employees, icon: <IconUsers />, items: [...(groups[1]?.items ?? []), ...(groups[3]?.items ?? [])] },
+      { key: "pay", label: t.nav.payroll, icon: <IconDollar />, items: groups[2]?.items ?? [] },
+    ] : []),
+    { key: "more", label: ar ? "المزيد" : "More", icon: <IconMenuToggle collapsed />, items: moreItems },
+  ];
+  const openTab = phoneTabs.find((x) => x.key === sheet);
+
   return (
-    <div className="topnav-shell people-theme">
+    <div className="topnav-shell people-shell people-theme">
       <header className="topnav-header">
         <div className="topnav-brand-row">
           <span className="brand-text" style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
@@ -138,6 +154,41 @@ export default function PeopleLayout({ children }: { children: ReactNode }) {
         </div>
       </header>
       <main className="topnav-content">{children}</main>
+      <nav className="people-bottom-nav">
+        {phoneTabs.map((tab) => {
+          const active = tab.to ? location.pathname === tab.to : (tab.items ?? []).some((i) => location.pathname.startsWith(i.to));
+          const cls = "people-bottom-tab" + (active || sheet === tab.key ? " active" : "");
+          return tab.to ? (
+            <NavLink key={tab.key} to={tab.to} end className={cls}>{tab.icon}<span>{tab.label}</span></NavLink>
+          ) : (
+            <button key={tab.key} className={cls} onClick={() => setSheet((c) => (c === tab.key ? null : tab.key))}>{tab.icon}<span>{tab.label}</span></button>
+          );
+        })}
+      </nav>
+      {openTab && (
+        <>
+          <div className="people-sheet-backdrop" onClick={() => setSheet(null)} />
+          <div className="people-sheet" role="dialog">
+            <div className="people-sheet-title">{openTab.label}</div>
+            <div className="dash-app-grid">
+              {(openTab.items ?? []).map((item) => (
+                <NavLink key={item.to} to={item.to} className="dash-app-tile" onClick={() => setSheet(null)}>
+                  <span className="dash-app-tile-icon">{item.icon}</span>
+                  <span>{item.label}</span>
+                </NavLink>
+              ))}
+            </div>
+            {openTab.key === "more" && (
+              <div className="people-sheet-actions">
+                <button className="btn btn-secondary btn-sm" onClick={() => setLang(lang === "ar" ? "en" : "ar")}>{lang === "ar" ? "EN" : "AR"}</button>
+                <button className="btn btn-secondary btn-sm" onClick={toggleTheme}>{theme === "dark" ? t.lightMode : t.darkMode}</button>
+                {!peopleOnly && <Link to="/" className="btn btn-secondary btn-sm">{t.backToRomaErp}</Link>}
+                <button className="btn btn-secondary btn-sm" onClick={logout}>{t.logout}</button>
+              </div>
+            )}
+          </div>
+        </>
+      )}
       <footer style={{ textAlign: "center", padding: "12px 0", fontSize: 12 }} className="text-muted">
         {t.poweredByRomaErp}
         {localStorage.getItem("companyCode") && (
