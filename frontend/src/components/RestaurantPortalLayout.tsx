@@ -20,6 +20,7 @@ export default function RestaurantPortalLayout({ children }: { children: ReactNo
   const location = useLocation();
   const navRef = useRef<HTMLDivElement>(null);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const hoverOpenedAt = useRef(0);
   const [sheet, setSheet] = useState<string | null>(null);
   // Any tap on a screen, or anywhere outside the list, closes it and shows the page.
   useEffect(() => { setOpenDropdown(null); setSheet(null); }, [location.pathname]);
@@ -120,13 +121,14 @@ export default function RestaurantPortalLayout({ children }: { children: ReactNo
             </button>
           </div>
         </div>
-        <div ref={navRef} className="topnav-menu">
+        <div ref={navRef} className="topnav-menu" onPointerLeave={(e) => { if (e.pointerType === "mouse") setOpenDropdown(null); }}>
           <nav className="topnav-links">
             {groups.map((group) => (
               <div key={group.section} className="topnav-item">
                 <button
                   className={"topnav-link" + (activeSection === group.section ? " active" : "")}
-                  onClick={() => setOpenDropdown((cur) => (cur === group.section ? null : group.section))}
+                  onPointerEnter={(e) => { if (e.pointerType === "mouse") { hoverOpenedAt.current = Date.now(); setOpenDropdown(group.section); } }}
+                  onClick={() => setOpenDropdown((cur) => (cur === group.section && Date.now() - hoverOpenedAt.current > 700 ? null : group.section))}
                 >
                   <span>{group.section}</span>
                 </button>
