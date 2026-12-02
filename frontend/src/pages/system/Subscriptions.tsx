@@ -1,6 +1,6 @@
 import { useState } from "react";
 import SystemKeyInput, { useSystemKey } from "../../components/SystemKeyInput";
-import { SubscriptionsApi } from "../../api/services";
+import { SubscriptionsApi, type RenewalDue } from "../../api/services";
 import { ProductScope, SubscriptionStatus, SubscriptionInvoiceStatus, type TenantActivity, type SubscriptionPlan, type TenantSubscription, type SubscriptionInvoice, type BillingRunResult } from "../../api/types";
 import { getErrorMessage } from "../../api/client";
 
@@ -32,6 +32,8 @@ export default function SubscriptionsPage() {
   const [plans, setPlans] = useState<SubscriptionPlan[] | null>(null);
   const [subscriptions, setSubscriptions] = useState<TenantSubscription[] | null>(null);
   const [invoices, setInvoices] = useState<SubscriptionInvoice[] | null>(null);
+  const [renewals, setRenewals] = useState<RenewalDue[] | null>(null);
+  const [renewalDays, setRenewalDays] = useState(7);
   const [error, setError] = useState<string | null>(null);
   const [runResult, setRunResult] = useState<BillingRunResult | null>(null);
   const [busy, setBusy] = useState(false);
@@ -71,6 +73,8 @@ export default function SubscriptionsPage() {
       setSubscriptions(subsRes.data);
       setTotal(Number(subsRes.headers["x-total-count"] ?? subsRes.data.length));
       setInvoices(invRes.data);
+      const renRes = await SubscriptionsApi.getRenewalsDue(systemKey, renewalDays);
+      setRenewals(renRes.data);
     } catch (err) {
       setError(getErrorMessage(err));
     }
@@ -286,6 +290,47 @@ export default function SubscriptionsPage() {
             <ul style={{ marginTop: 8 }}>
               {runResult.notes.map((n, i) => <li key={i}>{n}</li>)}
             </ul>
+          )}
+        </div>
+      )}
+
+      {renewals && (
+        <div className="card" style={{ marginTop: 16, borderInlineStart: "4px solid " + (renewals.length ? "var(--color-danger)" : "var(--color-success)") }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+            <h3 style={{ margin: 0 }}>Renewals due ({renewals.length})</h3>
+            <label style={{ fontSize: 13 }}>
+              Within{" "}
+              <select value={renewalDays} onChange={(e) => { setRenewalDays(Number(e.target.value)); }} style={{ width: "auto" }}>
+                {[3, 7, 14, 30].map((d) => <option key={d} value={d}>{d} days</option>)}
+              </select>{" "}
+              <button className="btn btn-secondary btn-sm" onClick={() => void loadAll()}>Refresh</button>
+            </label>
+          </div>
+          {renewals.length === 0 ? (
+            <p className="text-muted" style={{ marginTop: 8 }}>No company's period ends in the next {renewalDays} days.</p>
+          ) : (
+            <div style={{ overflowX: "auto", marginTop: 8 }}>
+              <table>
+                <thead><tr><th>Company</th><th>Plan</th><th>Status</th><th>Ends</th><th>Left</th><th>Contact</th><th /></tr></thead>
+                <tbody>
+                  {renewals.map((r) => (
+                    <tr key={r.tenantId}>
+                      <td>{r.companyNameEn} <span className="text-muted">({r.companyCode})</span></td>
+                      <td>{r.planNameAr}</td>
+                      <td>{statusLabel[r.status as SubscriptionStatus]}</td>
+                      <td>{r.currentPeriodEnd.slice(0, 10)}</td>
+                      <td className={r.daysLeft <= 0 ? "text-danger" : r.daysLeft <= 3 ? "text-danger" : ""}>
+                        {r.daysLeft <= 0 ? `Ended ${-r.daysLeft} d ago` : `${r.daysLeft} d`}
+                      </td>
+                      <td style={{ fontSize: 12 }}>
+                        {r.contactName ?? ""} {r.contactEmail && <a href={`mailto:${r.contactEmail}?subject=${encodeURIComponent("Renewal - " + r.companyNameEn)}`}>{r.contactEmail}</a>} {r.contactPhone ?? ""}
+                      </td>
+                      <td><button className="btn btn-secondary btn-sm" onClick={() => { setSearch(r.companyCode); setPage(1); void loadAll(r.companyCode, 1); }}>Open</button></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
         </div>
       )}

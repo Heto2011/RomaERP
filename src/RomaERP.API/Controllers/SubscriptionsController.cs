@@ -1,10 +1,16 @@
 using System.Security.Cryptography;
 using System.Text;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.RateLimiting;
 using RomaERP.Application.Common.Interfaces;
 
 namespace RomaERP.API.Controllers;
+
+public record RenewalDueDto(
+    Guid TenantId, string CompanyCode, string CompanyNameAr, string CompanyNameEn, string PlanNameAr,
+    RomaERP.Domain.Tenancy.SubscriptionStatus Status, DateTime CurrentPeriodEnd, int DaysLeft, string PaymentProvider,
+    string? ContactName, string? ContactEmail, string? ContactPhone);
 
 public record SetPlanRequest(Guid PlanId);
 public record SetBillingAccountRequest(Guid? BillingAccountId);
@@ -41,6 +47,34 @@ public class SubscriptionsController : ControllerBase
         if (keyCheck is not null) return keyCheck;
 
         return Ok(await _billing.GetPlansAsync(ct));
+    }
+
+    /// <summary>Companies whose paid period (or trial) ends within the next N days, or already ended, soonest first - so renewals paid by
+    /// bank transfer are chased before the account lapses. Reads the central database only (no company database is opened).</summary>
+    [HttpGet("renewals")]
+    public async Task<ActionResult<List<RenewalDueDto>>> GetRenewalsDue([FromQuery] int days = 7, CancellationToken ct = default)
+    {
+        var keyCheck = CheckSystemKey();
+        if (keyCheck is not null) return keyCheck;
+
+        days = Math.Clamp(days, 1, 60);
+        var now = DateTime.UtcNow;
+        var until = now.AddDays(days);
+        var rows = await (from sub in _central.Subscriptions.AsNoTracking()
+                          join t in _central.Tenants.AsNoTracking() on sub.TenantId equals t.Id
+                          join p in _central.SubscriptionPlans.AsNoTracking() on sub.PlanId equals p.Id
+                          where t.IsActive
+                                && (sub.Status == RomaERP.Domain.Tenancy.SubscriptionStatus.Trialing
+                                    || sub.Status == RomaERP.Domain.Tenancy.SubscriptionStatus.Active
+                                    || sub.Status == RomaERP.Domain.Tenancy.SubscriptionStatus.PastDue)
+                                && sub.CurrentPeriodEnd <= until
+                          orderby sub.CurrentPeriodEnd
+                          select new { t, p, sub }).ToListAsync(ct);
+        var list = rows.Select(r => new RenewalDueDto(
+            r.t.Id, r.t.CompanyCode, r.t.CompanyNameAr, r.t.CompanyNameEn, r.p.NameAr, r.sub.Status, r.sub.CurrentPeriodEnd,
+            (int)Math.Ceiling((r.sub.CurrentPeriodEnd - now).TotalDays), r.sub.PaymentProvider,
+            r.t.ContactName, r.t.ContactEmail, r.t.ContactPhone)).ToList();
+        return Ok(list);
     }
 
     /// <summary>One page of companies; the total count is returned in the X-Total-Count header.</summary>

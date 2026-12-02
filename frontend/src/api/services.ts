@@ -1065,6 +1065,21 @@ export const MySubscriptionApi = {
     ),
 };
 
+export interface RenewalDue {
+  tenantId: string;
+  companyCode: string;
+  companyNameAr: string;
+  companyNameEn: string;
+  planNameAr: string;
+  status: number;
+  currentPeriodEnd: string;
+  daysLeft: number;
+  paymentProvider: string;
+  contactName: string | null;
+  contactEmail: string | null;
+  contactPhone: string | null;
+}
+
 export const SubscriptionsApi = {
   getPlans: (systemKey: string) =>
     systemApiClient.get<SubscriptionPlan[]>("/system/subscriptions/plans", { headers: { "X-System-Key": systemKey.trim() } }),
@@ -1074,6 +1089,9 @@ export const SubscriptionsApi = {
       params: { search: search || undefined, page, pageSize },
       headers: { "X-System-Key": systemKey.trim() },
     }),
+  /** Companies whose paid period or trial ends within `days` days (or already ended), soonest first. */
+  getRenewalsDue: (systemKey: string, days = 7) =>
+    systemApiClient.get<RenewalDue[]>("/system/subscriptions/renewals", { params: { days }, headers: { "X-System-Key": systemKey.trim() } }),
   getTenantActivity: (systemKey: string, tenantId: string) =>
     systemApiClient.get<TenantActivity[]>(`/system/subscriptions/tenants/${tenantId}/activity`, { headers: { "X-System-Key": systemKey.trim() } }),
   changeProductScope: (systemKey: string, tenantId: string, productScope: number) =>
