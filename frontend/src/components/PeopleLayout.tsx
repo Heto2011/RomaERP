@@ -1,14 +1,14 @@
 import HelpButton from "./HelpButton";
 import TableScrollHint from "./TableScrollHint";
 import FeedbackButton from "./FeedbackButton";
-import { useState, type ReactNode } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { ProductScope } from "../api/types";
 import { useTheme } from "../context/ThemeContext";
 import { useLanguage } from "../i18n/LanguageContext";
 import { usePortalManifest } from "../utils/pwa";
-import { IconUsers, IconCheck, IconClock, IconBuilding, IconBriefcase, IconFile, IconWallet, IconDollar, IconBarChart, IconGrid, IconCalendar, IconSun, IconMoon, IconShield, IconChat, IconMenuToggle } from "./icons";
+import { IconUsers, IconCheck, IconClock, IconBuilding, IconBriefcase, IconFile, IconWallet, IconDollar, IconBarChart, IconGrid, IconCalendar, IconSun, IconMoon, IconShield, IconChat } from "./icons";
 
 /// <summary>A distinct-branded shell for the same HR pages the main app already has under /hr/* — same
 /// components, same data, same login, just its own accent color and a side navigation menu (like the restaurant portal) scoped to HR so it reads as its own product ("ROMA
@@ -18,8 +18,17 @@ export default function PeopleLayout({ children }: { children: ReactNode }) {
   const { t, lang, setLang } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   usePortalManifest("people");
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const closeMobileNav = () => setMobileNavOpen(false);
+  const location = useLocation();
+  const navRef = useRef<HTMLDivElement>(null);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  // Same behaviour as the accounting menu: any tap on a screen, or anywhere outside the list, closes it and shows the page.
+  useEffect(() => { setOpenDropdown(null); }, [location.pathname]);
+  useEffect(() => {
+    if (!openDropdown) return;
+    const onDown = (e: MouseEvent) => { if (navRef.current && !navRef.current.contains(e.target as Node)) setOpenDropdown(null); };
+    document.addEventListener("mousedown", onDown);
+    return () => document.removeEventListener("mousedown", onDown);
+  }, [openDropdown]);
 
   // A tenant that signed up for ROMA People only has no ERP to go back to — the portal stands alone for them.
   const peopleOnly = user?.productScope === ProductScope.PeopleOnly;
@@ -27,7 +36,8 @@ export default function PeopleLayout({ children }: { children: ReactNode }) {
   const isHrManager = isAdmin || (user?.roles.includes("HR") ?? false);
   const isHr = isAdmin || user?.roles.includes("HR") || (user?.modules.includes("HR") ?? false);
 
-  const selfServiceLinks = [
+  type NavItem = { to: string; label: string; icon: ReactNode; end?: boolean };
+  const selfServiceLinks: NavItem[] = [
     { to: "/people", label: t.nav.dashboard, icon: <IconGrid />, end: true },
     { to: "/people/attendance", label: t.hr.attendanceTitle, icon: <IconClock /> },
     { to: "/people/my-requests", label: t.hr.myRequests, icon: <IconCheck /> },
@@ -36,7 +46,7 @@ export default function PeopleLayout({ children }: { children: ReactNode }) {
     { to: "/people/my-surveys", label: t.hr.mySurveys, icon: <IconChat /> },
   ];
 
-  const managerLinks = [
+  const managerLinks: NavItem[] = [
     { to: "/people/calendar", label: t.hr.hrCalendarTitle, icon: <IconCalendar /> },
     { to: "/people/employees", label: t.nav.employees, icon: <IconUsers /> },
     ...(isHrManager ? [{ to: "/people/users", label: t.nav.users, icon: <IconShield /> }] : []),
@@ -57,75 +67,85 @@ export default function PeopleLayout({ children }: { children: ReactNode }) {
     ...(isAdmin ? [{ to: "/people/subscription", label: t.mySubscription.title, icon: <IconDollar /> }] : []),
   ];
 
-  const sideLink = (item: { to: string; label: string; icon: ReactNode; end?: boolean }) => (
-    <NavLink key={item.to} to={item.to} end={item.end} onClick={closeMobileNav} className={({ isActive }) => "sidebar-link" + (isActive ? " active" : "")}>
-      <span className="sidebar-icon">{item.icon}</span>
-      <span className="link-text">{item.label}</span>
-    </NavLink>
-  );
+  const byTo = (...paths: string[]) => managerLinks.filter((l) => paths.includes(l.to));
+  const groups: { section: string; items: NavItem[] }[] = [
+    { section: t.nav.general, items: [...selfServiceLinks, ...byTo("/people/subscription")] },
+    ...(isHr
+      ? [
+          { section: t.nav.employees, items: byTo("/people/calendar", "/people/employees", "/people/users", "/people/departments", "/people/positions", "/people/employee-contracts") },
+          { section: t.nav.payroll, items: byTo("/people/salary-components", "/people/payroll", "/people/payroll-settings", "/people/employee-debts", "/people/labor-report") },
+          { section: t.hr.attendanceTitle, items: byTo("/people/work-locations", "/people/shifts") },
+          { section: t.hr.performanceTitle, items: byTo("/people/recruitment", "/people/performance", "/people/surveys", "/people/employee-requests") },
+        ]
+      : []),
+  ];
+  const activeSection = groups.find((g) => g.items.some((i) => (i.end ? location.pathname === i.to : location.pathname.startsWith(i.to))))?.section ?? null;
 
   return (
-    <div className="app-shell people-theme">
-      {mobileNavOpen && <div className="mobile-nav-backdrop" onClick={closeMobileNav} />}
-      <aside className={"sidebar" + (mobileNavOpen ? " mobile-open" : "")}>
-        <div className="sidebar-brand">
+    <div className="topnav-shell people-theme">
+      <header className="topnav-header">
+        <div className="topnav-brand-row">
           <span className="brand-text" style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
             <img src="/roma-logo.png" alt="" width={28} height={28} style={{ borderRadius: 8 }} />
             {t.peopleAppName}
           </span>
-          <div style={{ display: "flex", gap: 4 }}>
+          <div className="topnav-actions">
+            <span className="topnav-user">{user?.fullName}</span>
+            {!peopleOnly && (
+              <Link to="/" className="sidebar-toggle" title={t.backToRomaErp} aria-label={t.backToRomaErp} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+                <img src="/roma-logo.png" alt="" width={22} height={22} style={{ borderRadius: 6 }} />
+              </Link>
+            )}
             <TableScrollHint />
             <HelpButton />
             <FeedbackButton />
             <button className="sidebar-toggle" onClick={toggleTheme} title={theme === "dark" ? t.lightMode : t.darkMode}>
               {theme === "dark" ? <IconSun /> : <IconMoon />}
             </button>
-            {!peopleOnly && (
-              <Link to="/" className="sidebar-toggle" title={t.backToRomaErp} aria-label={t.backToRomaErp} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
-                <img src="/roma-logo.png" alt="" width={22} height={22} style={{ borderRadius: 6 }} />
-              </Link>
-            )}
+            <button className="btn btn-secondary btn-sm" onClick={() => setLang(lang === "ar" ? "en" : "ar")} title={t.language}>
+              {lang === "ar" ? "EN" : "AR"}
+            </button>
+            <button className="btn btn-secondary btn-sm" onClick={logout}>
+              {t.logout}
+            </button>
           </div>
         </div>
-        <div style={{ padding: "0 20px 12px" }}>
-          <button className="btn btn-secondary btn-sm" onClick={() => setLang(lang === "ar" ? "en" : "ar")} title={t.language}>
-            {lang === "ar" ? "EN" : "AR"}
-          </button>
+        <div ref={navRef} className="topnav-menu">
+          <nav className="topnav-links">
+            {groups.map((group) => (
+              <div key={group.section} className="topnav-item">
+                <button
+                  className={"topnav-link" + (activeSection === group.section ? " active" : "")}
+                  onClick={() => setOpenDropdown((cur) => (cur === group.section ? null : group.section))}
+                >
+                  <span>{group.section}</span>
+                </button>
+                {openDropdown === group.section && (
+                  <div className="topnav-dropdown">
+                    <div className="dash-app-grid">
+                      {group.items.map((item) => (
+                        <NavLink key={item.to} to={item.to} end={item.end} className="dash-app-tile" onClick={() => setOpenDropdown(null)}>
+                          <span className="dash-app-tile-icon">{item.icon}</span>
+                          <span>{item.label}</span>
+                        </NavLink>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </nav>
         </div>
-        <div className="sidebar-scroll">
-          {selfServiceLinks.map(sideLink)}
-          {isHr && (
-            <>
-              <div className="text-muted" style={{ padding: "14px 20px 4px", fontSize: 12, fontWeight: 700 }}>{t.nav.hr}</div>
-              {managerLinks.map(sideLink)}
-            </>
-          )}
-        </div>
-        <div className="sidebar-footer">
-          <div style={{ fontSize: 13, marginBottom: 8 }}>{user?.fullName}</div>
-          <button className="btn btn-secondary btn-sm" onClick={logout}>
-            {t.logout}
-          </button>
-        </div>
-      </aside>
-      <div className="main-column">
-        <button
-          className="btn btn-secondary btn-sm mobile-nav-toggle"
-          style={{ margin: "10px 16px 0" }}
-          onClick={() => setMobileNavOpen((open) => !open)}
-        >
-          <IconMenuToggle collapsed={!mobileNavOpen} />
-        </button>
-        <main className="main-content">{children}</main>
-        <footer style={{ textAlign: "center", padding: "12px 0", fontSize: 12 }} className="text-muted">
-          {t.poweredByRomaErp}
-          {localStorage.getItem("companyCode") && (
-            <span dir="ltr" style={{ display: "block", marginTop: 4 }}>
-              {t.login.companyCode}: {localStorage.getItem("companyCode")}
-            </span>
-          )}
-        </footer>
-      </div>
+      </header>
+      <main className="topnav-content">{children}</main>
+      <footer style={{ textAlign: "center", padding: "12px 0", fontSize: 12 }} className="text-muted">
+        {t.poweredByRomaErp}
+        {localStorage.getItem("companyCode") && (
+          <span dir="ltr" style={{ display: "block", marginTop: 4 }}>
+            {t.login.companyCode}: {localStorage.getItem("companyCode")}
+          </span>
+        )}
+      </footer>
     </div>
   );
 }
