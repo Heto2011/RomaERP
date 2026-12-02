@@ -255,6 +255,7 @@ jobs:
                 print(status + ': ' + label)
             check('System:ProvisioningKey', 'System', 'ProvisioningKey')
             check('Claude:ApiKey', 'Claude', 'ApiKey')
+            check('Resend:ApiKey', 'Resend', 'ApiKey')
             check('BankTransfer:Iban', 'BankTransfer', 'Iban')
             check('InstaPay:Mobile', 'InstaPay', 'Mobile')
             jwt_key = data.get('Jwt', {}).get('Key', '')
