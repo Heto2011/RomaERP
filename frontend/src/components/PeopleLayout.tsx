@@ -105,6 +105,16 @@ export default function PeopleLayout({ children }: { children: ReactNode }) {
             <img src="/roma-logo.png" alt="" width={28} height={28} style={{ borderRadius: 8 }} />
             {t.peopleAppName}
           </span>
+          <div className="people-phone-icons">
+            <button className="sidebar-toggle" onClick={toggleTheme} title={theme === "dark" ? t.lightMode : t.darkMode}>
+              {theme === "dark" ? <IconSun /> : <IconMoon />}
+            </button>
+            {!peopleOnly && (
+              <Link to="/" className="sidebar-toggle" title={t.backToRomaErp} aria-label={t.backToRomaErp} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+                <img src="/roma-logo.png" alt="" width={22} height={22} style={{ borderRadius: 6 }} />
+              </Link>
+            )}
+          </div>
           <div className="topnav-actions">
             <span className="topnav-user">{user?.fullName}</span>
             {!peopleOnly && (
@@ -181,8 +191,6 @@ export default function PeopleLayout({ children }: { children: ReactNode }) {
             {openTab.key === "more" && (
               <div className="people-sheet-actions">
                 <button className="btn btn-secondary btn-sm" onClick={() => setLang(lang === "ar" ? "en" : "ar")}>{lang === "ar" ? "EN" : "AR"}</button>
-                <button className="btn btn-secondary btn-sm" onClick={toggleTheme}>{theme === "dark" ? t.lightMode : t.darkMode}</button>
-                {!peopleOnly && <Link to="/" className="btn btn-secondary btn-sm">{t.backToRomaErp}</Link>}
                 <button className="btn btn-secondary btn-sm" onClick={logout}>{t.logout}</button>
               </div>
             )}

@@ -2383,9 +2383,10 @@ td,
 .topnav-dropdown .topnav-tile-group + .topnav-tile-group { border-top: 1px solid var(--color-border); padding-top: 4px; }
 
 /* ROMA People on a phone: app-style bottom bar with grouped sheets instead of the crowded top menu. */
-.people-bottom-nav, .people-sheet, .people-sheet-backdrop { display: none; }
+.people-bottom-nav, .people-sheet, .people-sheet-backdrop, .people-phone-icons { display: none; }
 @media (max-width: 768px) {
   .people-shell .topnav-actions, .people-shell .topnav-menu { display: none; }
+  .people-phone-icons { display: flex; align-items: center; gap: 8px; }
   .people-shell .topnav-brand-row { padding: 12px 16px; flex-wrap: nowrap; }
   .people-shell .topnav-content { padding-bottom: 92px; }
   .people-bottom-nav {
