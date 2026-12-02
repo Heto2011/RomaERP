@@ -87,7 +87,8 @@ public class SupportController : ControllerBase
         var triageResult = await _triage.TriageAsync(ticket.Subject, request.Body, Guides(request.HelpContext), ct);
         if (triageResult.CanAnswer && triageResult.AnswerBody is not null)
         {
-            ticket.Messages.Add(new SupportTicketMessage
+            // Added through its own DbSet: a child with a preset key added to the tracked ticket's collection is treated as existing.
+            _central.SupportTicketMessages.Add(new SupportTicketMessage
             {
                 TicketId = ticket.Id,
                 SenderType = SupportMessageSender.Ai,
@@ -118,7 +119,7 @@ public class SupportController : ControllerBase
             throw new ValidationAppException("التذكرة دي مقفولة، افتح تذكرة جديدة لو لسه محتاج مساعدة.");
 
         var attachmentEntities = await LoadAttachmentsAsync(attachments, ct);
-        ticket.Messages.Add(new SupportTicketMessage
+        _central.SupportTicketMessages.Add(new SupportTicketMessage
         {
             TicketId = ticket.Id,
             SenderType = SupportMessageSender.Customer,

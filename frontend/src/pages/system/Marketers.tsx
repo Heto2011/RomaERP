@@ -1,4 +1,5 @@
 import { useState } from "react";
+import SystemTicketsBanner from "../../components/SystemTicketsBanner";
 import SystemKeyInput, { useSystemKey } from "../../components/SystemKeyInput";
 import { MarketersApi } from "../../api/services";
 import type { MarketerCommission, MarketerSummary } from "../../api/types";
@@ -52,6 +53,8 @@ export default function MarketersPage() {
         </div>
         <button className="btn btn-secondary btn-sm" onClick={load}>Load</button>
       </div>
+
+      <SystemTicketsBanner systemKey={systemKey} />
 
       {error && <div className="alert-error" style={{ marginTop: 16 }}>{error}</div>}
       {message && <div className="card" style={{ marginTop: 16 }}>{message}</div>}

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import SystemTicketsBanner from "../../components/SystemTicketsBanner";
 import SystemKeyInput, { useSystemKey } from "../../components/SystemKeyInput";
 import { MarketingApi } from "../../api/services";
 import { type MarketingPageView, type MarketingPageViewStats } from "../../api/types";
@@ -43,6 +44,8 @@ export default function MarketingViewsPage() {
         </div>
         <button className="btn btn-secondary btn-sm" onClick={load} style={{ marginTop: 8 }}>Load</button>
       </div>
+
+      <SystemTicketsBanner systemKey={systemKey} />
 
       {error && <div className="alert-error" style={{ marginTop: 16 }}>{error}</div>}
 

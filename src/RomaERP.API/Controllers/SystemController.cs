@@ -239,7 +239,7 @@ public class SystemController : ControllerBase
             .FirstOrDefaultAsync(t => t.Id == id, ct)
             ?? throw new NotFoundException("SupportTicket", id);
 
-        ticket.Messages.Add(new SupportTicketMessage
+        _central.SupportTicketMessages.Add(new SupportTicketMessage
         {
             TicketId = ticket.Id,
             SenderType = SupportMessageSender.Support,

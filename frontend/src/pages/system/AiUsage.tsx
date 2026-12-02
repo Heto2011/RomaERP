@@ -1,4 +1,5 @@
 import { useState } from "react";
+import SystemTicketsBanner from "../../components/SystemTicketsBanner";
 import SystemKeyInput, { useSystemKey } from "../../components/SystemKeyInput";
 import { AiUsageApi } from "../../api/services";
 import type { AiUsageOverview, TenantAiUsage } from "../../api/types";
@@ -56,6 +57,8 @@ export default function AiUsagePage() {
           {loading ? "Loading…" : "Load"}
         </button>
       </div>
+
+      <SystemTicketsBanner systemKey={systemKey} />
 
       {error && <div className="alert-error" style={{ marginTop: 16 }}>{error}</div>}
 
