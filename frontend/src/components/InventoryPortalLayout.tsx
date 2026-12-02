@@ -1,9 +1,8 @@
 import HelpButton from "./HelpButton";
 import TableScrollHint from "./TableScrollHint";
 import FeedbackButton from "./FeedbackButton";
-import { useState, type ReactNode } from "react";
-import { NavLink } from "react-router-dom";
-import { Link } from "react-router-dom";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
 import { useLanguage } from "../i18n/LanguageContext";
@@ -30,10 +29,22 @@ export default function InventoryPortalLayout({ children }: { children: ReactNod
   const { t, lang, setLang } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   usePortalManifest("inventory");
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const closeMobileNav = () => setMobileNavOpen(false);
+  const location = useLocation();
+  const navRef = useRef<HTMLDivElement>(null);
+  const hoverOpenedAt = useRef(0);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [sheet, setSheet] = useState<string | null>(null);
+  // Any tap on a screen, or anywhere outside the list, closes it and shows the page.
+  useEffect(() => { setOpenDropdown(null); setSheet(null); }, [location.pathname]);
+  useEffect(() => {
+    if (!openDropdown) return;
+    const onDown = (e: MouseEvent) => { if (navRef.current && !navRef.current.contains(e.target as Node)) setOpenDropdown(null); };
+    document.addEventListener("mousedown", onDown);
+    return () => document.removeEventListener("mousedown", onDown);
+  }, [openDropdown]);
 
-  const links = [
+  type NavItem = { to: string; label: string; icon: ReactNode };
+  const links: NavItem[] = [
     { to: "/inventory-portal/items", label: t.nav.items, icon: <IconBox /> },
     { to: "/inventory-portal/warehouses", label: t.nav.warehouses, icon: <IconArchive /> },
     { to: "/inventory-portal/manufacturing", label: t.inventory.manufacturingTitle, icon: <IconRefresh /> },
@@ -49,57 +60,122 @@ export default function InventoryPortalLayout({ children }: { children: ReactNod
     { to: "/inventory-portal/reports/waste-analysis", label: t.inventory.wasteAnalysisTitle, icon: <IconBarChart /> },
   ];
 
+  const ar = lang === "ar";
+  const reports = links.filter((l) => l.to.includes("/reports/"));
+  const stock = links.filter((l) => !l.to.includes("/reports/"));
+  const groups: { section: string; items: NavItem[] }[] = [
+    { section: t.nav.inventory, items: stock },
+    { section: ar ? "تقارير المخزون" : "Stock reports", items: reports },
+  ];
+  const activeSection = groups.find((g) => g.items.some((i) => location.pathname.startsWith(i.to)))?.section ?? null;
+
+  // On a phone it works like an app: a bar at the bottom with a few groups; each opens a sheet of icons.
+  const phoneTabs: { key: string; label: string; icon: ReactNode; to?: string; items?: NavItem[] }[] = [
+    { key: "items", label: t.nav.items, icon: <IconBox />, to: "/inventory-portal/items" },
+    { key: "stock", label: t.nav.inventory, icon: <IconArchive />, items: stock.filter((l) => !l.to.endsWith("/items")) },
+    { key: "reports", label: ar ? "التقارير" : "Reports", icon: <IconBarChart />, items: reports },
+    { key: "more", label: ar ? "المزيد" : "More", icon: <IconMenuToggle collapsed />, items: [] },
+  ];
+  const openTab = phoneTabs.find((x) => x.key === sheet);
+
   return (
-    <div className="app-shell inventory-theme">
-      {mobileNavOpen && <div className="mobile-nav-backdrop" onClick={closeMobileNav} />}
-      <aside className={"sidebar" + (mobileNavOpen ? " mobile-open" : "")}>
-        <div className="sidebar-brand">
+    <div className="topnav-shell people-shell inventory-theme">
+      <header className="topnav-header">
+        <div className="topnav-brand-row">
           <span className="brand-text">{t.inventoryAppName}</span>
-          <div style={{ display: "flex", gap: 4 }}>
+          <div className="people-phone-icons">
+            <button className="sidebar-toggle" onClick={toggleTheme} title={theme === "dark" ? t.lightMode : t.darkMode}>
+              {theme === "dark" ? <IconSun /> : <IconMoon />}
+            </button>
+            <Link to="/" className="sidebar-toggle" title={t.backToRomaErp} aria-label={t.backToRomaErp} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+              <img src="/roma-logo.png" alt="" width={22} height={22} style={{ borderRadius: 6 }} />
+            </Link>
+          </div>
+          <div className="topnav-actions">
+            <span className="topnav-user">{user?.fullName}</span>
+            <Link to="/" className="sidebar-toggle" title={t.backToRomaErp} aria-label={t.backToRomaErp} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+              <img src="/roma-logo.png" alt="" width={22} height={22} style={{ borderRadius: 6 }} />
+            </Link>
             <TableScrollHint />
             <HelpButton />
             <FeedbackButton />
             <button className="sidebar-toggle" onClick={toggleTheme} title={theme === "dark" ? t.lightMode : t.darkMode}>
               {theme === "dark" ? <IconSun /> : <IconMoon />}
             </button>
-            <Link to="/" className="sidebar-toggle" title={t.backToRomaErp} aria-label={t.backToRomaErp} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
-                <img src="/roma-logo.png" alt="" width={22} height={22} style={{ borderRadius: 6 }} />
-              </Link>
+            <button className="btn btn-secondary btn-sm" onClick={() => setLang(lang === "ar" ? "en" : "ar")} title={t.language}>
+              {lang === "ar" ? "EN" : "AR"}
+            </button>
+            <button className="btn btn-secondary btn-sm" onClick={logout}>
+              {t.logout}
+            </button>
           </div>
         </div>
-        <div style={{ padding: "0 20px 12px" }}>
-          <button className="btn btn-secondary btn-sm" onClick={() => setLang(lang === "ar" ? "en" : "ar")} title={t.language}>
-            {lang === "ar" ? "EN" : "AR"}
-          </button>
+        <div ref={navRef} className="topnav-menu" onPointerLeave={(e) => { if (e.pointerType === "mouse") setOpenDropdown(null); }}>
+          <nav className="topnav-links">
+            {groups.map((group) => (
+              <div key={group.section} className="topnav-item">
+                <button
+                  className={"topnav-link" + (activeSection === group.section ? " active" : "")}
+                  onPointerEnter={(e) => { if (e.pointerType === "mouse") { hoverOpenedAt.current = Date.now(); setOpenDropdown(group.section); } }}
+                  onClick={() => setOpenDropdown((cur) => (cur === group.section && Date.now() - hoverOpenedAt.current > 700 ? null : group.section))}
+                >
+                  <span>{group.section}</span>
+                </button>
+                {openDropdown === group.section && (
+                  <div className="topnav-dropdown">
+                    <div className="dash-app-grid">
+                      {group.items.map((item) => (
+                        <NavLink key={item.to} to={item.to} className="dash-app-tile" onClick={() => setOpenDropdown(null)}>
+                          <span className="dash-app-tile-icon">{item.icon}</span>
+                          <span>{item.label}</span>
+                        </NavLink>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </nav>
         </div>
-        <div className="sidebar-scroll">
-          {links.map((item) => (
-            <NavLink key={item.to} to={item.to} onClick={closeMobileNav} className={({ isActive }) => "sidebar-link" + (isActive ? " active" : "")}>
-              <span className="sidebar-icon">{item.icon}</span>
-              <span className="link-text">{item.label}</span>
-            </NavLink>
-          ))}
-        </div>
-        <div className="sidebar-footer">
-          <div style={{ fontSize: 13, marginBottom: 8 }}>{user?.fullName}</div>
-          <button className="btn btn-secondary btn-sm" onClick={logout}>
-            {t.logout}
-          </button>
-        </div>
-      </aside>
-      <div className="main-column">
-        <button
-          className="btn btn-secondary btn-sm mobile-nav-toggle"
-          style={{ margin: "10px 16px 0" }}
-          onClick={() => setMobileNavOpen((open) => !open)}
-        >
-          <IconMenuToggle collapsed={!mobileNavOpen} />
-        </button>
-        <main className="main-content">{children}</main>
-        <footer style={{ textAlign: "center", padding: "12px 0", fontSize: 12 }} className="text-muted">
-          {t.poweredByRomaErpInventory}
-        </footer>
-      </div>
+      </header>
+      <main className="topnav-content">{children}</main>
+      <nav className="people-bottom-nav">
+        {phoneTabs.map((tab) => {
+          const active = tab.to ? location.pathname === tab.to : (tab.items ?? []).some((i) => location.pathname.startsWith(i.to));
+          const cls = "people-bottom-tab" + (active || sheet === tab.key ? " active" : "");
+          return tab.to ? (
+            <NavLink key={tab.key} to={tab.to} className={cls}>{tab.icon}<span>{tab.label}</span></NavLink>
+          ) : (
+            <button key={tab.key} className={cls} onClick={() => setSheet((c) => (c === tab.key ? null : tab.key))}>{tab.icon}<span>{tab.label}</span></button>
+          );
+        })}
+      </nav>
+      {openTab && (
+        <>
+          <div className="people-sheet-backdrop" onClick={() => setSheet(null)} />
+          <div className="people-sheet" role="dialog">
+            <div className="people-sheet-title">{openTab.label}</div>
+            <div className="dash-app-grid">
+              {(openTab.items ?? []).map((item) => (
+                <NavLink key={item.to} to={item.to} className="dash-app-tile" onClick={() => setSheet(null)}>
+                  <span className="dash-app-tile-icon">{item.icon}</span>
+                  <span>{item.label}</span>
+                </NavLink>
+              ))}
+            </div>
+            {openTab.key === "more" && (
+              <div className="people-sheet-actions">
+                <span style={{ fontSize: 13, alignSelf: "center" }}>{user?.fullName}</span>
+                <button className="btn btn-secondary btn-sm" onClick={() => setLang(lang === "ar" ? "en" : "ar")}>{lang === "ar" ? "EN" : "AR"}</button>
+                <button className="btn btn-secondary btn-sm" onClick={logout}>{t.logout}</button>
+              </div>
+            )}
+          </div>
+        </>
+      )}
+      <footer style={{ textAlign: "center", padding: "12px 0", fontSize: 12 }} className="text-muted">
+        {t.poweredByRomaErpInventory}
+      </footer>
     </div>
   );
 }

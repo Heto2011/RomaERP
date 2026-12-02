@@ -62,6 +62,11 @@ export default function RestaurantLogin() {
             {loading ? t.login.submitting : t.login.submit}
           </button>
         </form>
+        <p style={{ textAlign: "center", fontSize: 12, marginTop: 12 }}>
+          <a href="/privacy.html" target="_blank" rel="noopener noreferrer">{lang === "ar" ? "سياسة الخصوصية" : "Privacy policy"}</a>
+          {" · "}
+          <a href="/terms.html" target="_blank" rel="noopener noreferrer">{lang === "ar" ? "الشروط والأحكام" : "Terms"}</a>
+        </p>
         <p style={{ marginTop: 16, fontSize: 13 }} className="text-muted">
           {t.poweredByRomaErpRestaurant}
         </p>
