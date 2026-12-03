@@ -342,6 +342,7 @@
   .sticky-cta .txt { font-size: 12.5px; font-weight: 700; color: var(--ink); min-width: 0; }
   .sticky-cta .txt small { display: block; font-weight: 500; color: var(--ink-soft); font-size: 11px; }
   .sticky-cta .btn { padding: 10px 18px; font-size: 13.5px; flex-shrink: 0; }
+  .sticky-cta.is-hidden { display: none !important; }
   @media (max-width: 640px) {
     .sticky-cta { display: flex; }
     body { padding-bottom: 66px; }
@@ -368,6 +369,8 @@
   }
   @media (max-width: 540px) {
     .tiers, .tiers.tiers-4 { grid-template-columns: 1fr; }
+    .tier-desc { min-height: 0; margin-bottom: 12px; }
+    .tier-emoji { margin-bottom: 4px; }
     .dark-nav { justify-content: center; text-align: center; }
     .nav-links { display: none; }
   }
@@ -706,13 +709,13 @@
   const TIERS = [
     {
       id: "mini", emoji: "⚪", name: "Mini", egyptOnly: true, noExtras: true,
-      desc: { ar: "فرع واحد و5 مستخدمين — للمحلات والأنشطة الصغيرة", en: "1 branch and 5 users — for small shops and businesses" },
+      desc: { ar: "للمحلات والأنشطة الصغيرة", en: "For small shops and businesses" },
       egpBase: 499, includedBranches: 1, includedUsers: 5,
     },
     {
       id: "essential", emoji: "🟢", name: "Essential",
-      desc: { ar: "حتى 3 فروع و10 مستخدمين", en: "Up to 3 branches and 10 users" },
-      base: 149, listPrice: 499,
+      desc: { ar: "للشركات الصغيرة والمتوسطة", en: "For small and medium businesses" },
+      base: 149,
       egpBase: 999, gbpBase: 49,
       includedBranches: 3, includedUsers: 10,
     },
@@ -873,7 +876,7 @@
       perMonth: "شهريًا", customPriceLabel: "سعر مخصص", customPriceNote: "بيتحدد حسب حجم ونوع النشاط",
       includesUpTo: (branches, users, branchWord) => `يشمل حتى ${branches} ${branchWord} و ${users} مستخدمين`,
       branchWord1: "فرع", branchWordMany: "فروع",
-      includeAllModules: "كل موديولات ROMA بدون استثناء", includeSupport: "دعم فني",
+      includeAllModules: "كل موديولات ROMA (الفاتورة الإلكترونية بتتفعّل ببيانات العميل من الجهة الحكومية)", includeSupport: "دعم فني",
       includeUnlimited: "فروع ومستخدمون بلا حدود عملية", includeExtraPricing: "زيادة الفروع/المستخدمين بسعر إضافي واضح", includeNoExtras: "بدون إضافات — للزيادة رقّي للباقة التالية",
       ctaContact: "تواصل معنا", ctaStartTrial: "ابدأ تجربتك",
       calcEyebrow: "الحاسبة", calcHeading: "احسب السعر المناسب لنشاطك",
@@ -1023,7 +1026,7 @@
       perMonth: "/ month", customPriceLabel: "Custom pricing", customPriceNote: "Based on the size and type of your business",
       includesUpTo: (branches, users, branchWord) => `Includes up to ${branches} ${branchWord} and ${users} users`,
       branchWord1: "branch", branchWordMany: "branches",
-      includeAllModules: "Every ROMA module, no exceptions", includeSupport: "Technical support",
+      includeAllModules: "Every ROMA module (e-invoicing is switched on with your own credentials from the tax authority)", includeSupport: "Technical support",
       includeUnlimited: "Practically unlimited branches and users", includeExtraPricing: "Extra branches/users at a clear add-on price", includeNoExtras: "No add-ons — move up a plan for more",
       ctaContact: "Contact us", ctaStartTrial: "Start your trial",
       calcEyebrow: "Calculator", calcHeading: "Calculate the right price for your business",
@@ -1451,6 +1454,16 @@
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ path: location.pathname, referrer: document.referrer || null }),
   }).catch(() => {});
+
+  // The "try free" bar would cover the plan cards, which already have their own buttons: hide it while they are on screen.
+  (function () {
+    const bar = document.querySelector(".sticky-cta");
+    const target = document.getElementById("tiers");
+    if (!bar || !target || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver((entries) => {
+      bar.classList.toggle("is-hidden", entries.some((e) => e.isIntersecting));
+    }, { threshold: 0.05 }).observe(target);
+  })();
 </script>
 </body>
 </html>
