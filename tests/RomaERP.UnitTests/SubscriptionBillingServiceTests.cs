@@ -94,7 +94,7 @@ public class SubscriptionBillingServiceTests
         Assert.Equal(SubscriptionInvoiceStatus.Paid, invoice.Status);
         Assert.Equal("TRF-1", invoice.PaymentReference);
         Assert.Equal("SAR", invoice.Currency);
-        Assert.Equal(149m, invoice.TotalAmount);
+        Assert.Equal(99m, invoice.TotalAmount); // Essential launch price (first customers, first invoices)
 
         var sub = await central.Subscriptions.SingleAsync();
         Assert.True(sub.CurrentPeriodEnd > DateTime.UtcNow.AddDays(27));   // a full month is now paid for
@@ -222,7 +222,7 @@ public class SubscriptionBillingServiceTests
         Assert.Equal(0, second.InvoicesGenerated);
         var invoice = await central.SubscriptionInvoices.SingleAsync();
         Assert.Equal("AED", invoice.Currency);
-        Assert.Equal(342m, invoice.TotalAmount);
+        Assert.Equal(195m, invoice.TotalAmount); // Business launch price 199 SAR x 0.98 (first customers, first invoices)
         Assert.Equal(SubscriptionInvoiceStatus.Pending, invoice.Status);
     }
 
@@ -365,7 +365,7 @@ public class SubscriptionBillingServiceTests
 
         var dto = await service.ActivatePaidAsync(tenant.Id, plan.Id, null);
 
-        Assert.Equal(149m, (await central.SubscriptionInvoices.SingleAsync()).TotalAmount);
+        Assert.Equal(99m, (await central.SubscriptionInvoices.SingleAsync()).TotalAmount); // launch price
         Assert.Equal(BillingPeriod.Monthly, dto.BillingPeriod);
         Assert.InRange((dto.CurrentPeriodEnd - dto.CurrentPeriodStart).TotalDays, 27, 32);
     }

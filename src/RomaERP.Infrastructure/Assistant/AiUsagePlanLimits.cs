@@ -34,6 +34,14 @@ internal static class AiUsagePlanLimits
     public static int? GetMonthly(string? planCode)
         => planCode is not null && MonthlyCalls.TryGetValue(planCode, out var calls) ? calls : null;
 
+    /// <summary>The monthly allowance for a company on the launch offer: half of the plan's, so the discounted price still covers the worst-case AI cost
+    /// (the allowance is sized to about 7.5% of the price paid). It goes back to the full allowance once the offer's invoices are over.</summary>
+    public static int? GetMonthly(string? planCode, bool onLaunchOffer)
+    {
+        var calls = GetMonthly(planCode);
+        return onLaunchOffer && calls is int c ? c / 2 : calls;
+    }
+
     private static readonly (int BusinessQa, int ExpenseCapture) Fallback = ByPlanCode["essential"];
 
     public static int Get(string? planCode, string featureKey)

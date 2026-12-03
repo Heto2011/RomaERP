@@ -715,19 +715,19 @@
     {
       id: "essential", emoji: "🟢", name: "Essential",
       desc: { ar: "للشركات الصغيرة والمتوسطة", en: "For small and medium businesses" },
-      base: 149,
+      base: 99, listPrice: 149,
       egpBase: 999, gbpBase: 49,
       includedBranches: 3, includedUsers: 10,
     },
     {
       id: "business", emoji: "🔵", name: "Business",
       desc: { ar: "شركات متعددة الفروع", en: "Multi-branch businesses" },
-      base: 349, egpBase: 2499, gbpBase: 99, includedBranches: 7, includedUsers: 25, recommended: true,
+      base: 199, listPrice: 249, egpBase: 2499, gbpBase: 99, includedBranches: 7, includedUsers: 25, recommended: true,
     },
     {
       id: "professional", emoji: "🟣", name: "Professional",
       desc: { ar: "نشاط أكبر واحتياج موسّع", en: "Larger operations, wider needs" },
-      base: 649, egpBase: 4499, gbpBase: 179, includedBranches: 15, includedUsers: 50,
+      base: 399, listPrice: 499, egpBase: 4499, gbpBase: 179, includedBranches: 15, includedUsers: 50,
     },
   ];
   const EXTRA_BRANCH_PRICE = 15; // SAR / branch / month, beyond tier's included branches (capped below)
@@ -871,7 +871,7 @@
       freeStripNote: "المحاسبة: مستخدمين وفرع واحد · الموارد البشرية: مستخدم واحد و10 موظفين · الكاشير: فرع واحد وكاشير واحد. من غير بطاقة ومن غير مدة تجربة، وبتترقّى لباقة مدفوعة من غير ما تضيع بياناتك.",
       tiersDesc: "الأسعار دي بداية معقولة لكل حجم نشاط. استخدم الحاسبة تحت عشان تشوف السعر الفعلي المناسب لك بالظبط.",
       currencyLabel: "اعرض الأسعار بعملة:",
-      launchBadge: `عرض تأسيسي — أول ${LAUNCH_OFFER_LIMIT} عميل (٣ شهور)`, recommendedBadge: "الأكثر طلبًا",
+      launchBadge: `عرض تأسيسي — أول ${LAUNCH_OFFER_LIMIT} عميل (٣ شهور)`, recommendedBadge: "الأكثر طلبًا", launchNote: "بعد ٣ شهور بيرجع السعر الأصلي. وخلال العرض حد استخدام المساعد الذكي نص حد الباقة.",
       annualNote: "ادفع سنويًا ووفّر شهرين (12 شهر بسعر 10)",
       perMonth: "شهريًا", customPriceLabel: "سعر مخصص", customPriceNote: "بيتحدد حسب حجم ونوع النشاط",
       includesUpTo: (branches, users, branchWord) => `يشمل حتى ${branches} ${branchWord} و ${users} مستخدمين`,
@@ -1021,7 +1021,7 @@
       freeStripNote: "Accounting: 2 users and 1 branch · HR: 1 user and 10 employees · POS: 1 branch and 1 cashier. No card, no trial period, and you can upgrade to a paid plan without losing your data.",
       tiersDesc: "These prices are a reasonable start for every business size. Use the calculator below to see the exact price that fits you.",
       currencyLabel: "Show prices in:",
-      launchBadge: `Founding offer — first ${LAUNCH_OFFER_LIMIT} customers (3 months)`, recommendedBadge: "Most popular",
+      launchBadge: `Founding offer — first ${LAUNCH_OFFER_LIMIT} customers (3 months)`, recommendedBadge: "Most popular", launchNote: "After 3 months the list price applies. During the offer the AI assistant allowance is half of the plan's.",
       annualNote: "Pay yearly and get 2 months free (12 months for the price of 10)",
       perMonth: "/ month", customPriceLabel: "Custom pricing", customPriceNote: "Based on the size and type of your business",
       includesUpTo: (branches, users, branchWord) => `Includes up to ${branches} ${branchWord} and ${users} users`,
@@ -1315,6 +1315,7 @@
           `}
         </div>
         <div class="tier-price-note">${tier.custom ? t.customPriceNote : t.includesUpTo(tier.includedBranches, tier.includedUsers, branchWord)}</div>
+        ${launchOffer ? `<div class="tier-price-note" style="margin-top:-12px">${t.launchNote}</div>` : ""}
         ${tier.custom || tier.noDiscounts ? "" : `<div class="tier-annual">${t.annualNote}</div>`}
         <ul class="tier-includes">
           <li>${t.includeAllModules}</li>

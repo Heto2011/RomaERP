@@ -3,6 +3,7 @@ using RomaERP.Application.Assistant.Services;
 using RomaERP.Application.Common.Exceptions;
 using RomaERP.Application.Common.Interfaces;
 using RomaERP.Domain.Assistant;
+using RomaERP.Domain.Tenancy;
 using RomaERP.Infrastructure.Persistence;
 using RomaERP.Infrastructure.Persistence.Central;
 
@@ -35,17 +36,28 @@ public class AiUsageLimiter : IAiUsageLimiter
             return;
         }
 
-        var planCode = await _central.Subscriptions
+        var sub = await _central.Subscriptions
             .Where(s => s.TenantId == _tenantContext.TenantId)
-            .Join(_central.SubscriptionPlans, s => s.PlanId, p => p.Id, (s, p) => p.Code)
+            .Join(_central.SubscriptionPlans, s => s.PlanId, p => p.Id, (s, p) => new { Subscription = s, p.Code })
             .FirstOrDefaultAsync(ct);
+        var planCode = sub?.Code;
+
+        // Paid customers still on the launch offer get half of the plan's monthly AI allowance (trials keep the full one).
+        var onLaunchOffer = false;
+        if (sub is not null && sub.Subscription.Status == RomaERP.Domain.Tenancy.SubscriptionStatus.Active
+            && SubscriptionPriceList.Find(sub.Code, SubscriptionPriceList.CurrencyFor(_tenantContext.Country)) is { FoundingBase: > 0 } listed
+            && listed.FoundingBase < listed.Base && sub.Subscription.BillingPeriod == RomaERP.Domain.Tenancy.BillingPeriod.Monthly)
+        {
+            var tenant = await _central.Tenants.AsNoTracking().FirstOrDefaultAsync(t => t.Id == _tenantContext.TenantId, ct);
+            onLaunchOffer = tenant is not null && await RomaERP.Infrastructure.Billing.FoundingOffer.AppliesAsync(_central, sub.Subscription, tenant, sub.Code, ct);
+        }
 
         var dailyLimit = AiUsagePlanLimits.Get(planCode, featureKey);
 
         var today = DateTime.UtcNow.Date;
 
         // Monthly cap across both AI features: this is what keeps a heavy user from costing more than their plan earns.
-        var monthlyLimit = AiUsagePlanLimits.GetMonthly(planCode);
+        var monthlyLimit = AiUsagePlanLimits.GetMonthly(planCode, onLaunchOffer);
         if (monthlyLimit is int cap)
         {
             var monthStart = new DateTime(today.Year, today.Month, 1);

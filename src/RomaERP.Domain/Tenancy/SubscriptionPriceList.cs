@@ -95,9 +95,11 @@ public static class SubscriptionPriceList
 
     private static readonly Dictionary<(string Plan, string Currency), PlanPriceSet> Prices = new()
     {
-        [("essential", Sar)] = new(Sar, 149, 0, 15, 20),
-        [("business", Sar)] = new(Sar, 349, 0, 15, 20),
-        [("professional", Sar)] = new(Sar, 649, 0, 15, 20),
+        // Gulf launch offer (SAR and the pegged Gulf currencies, which are this list at a fixed rate): the first FoundingCustomerLimit
+        // customers pay the second number for their first FoundingInvoiceCount monthly invoices, with a smaller AI allowance meanwhile.
+        [("essential", Sar)] = new(Sar, 149, 99, 15, 20),
+        [("business", Sar)] = new(Sar, 249, 199, 15, 20),
+        [("professional", Sar)] = new(Sar, 499, 399, 15, 20),
         // Enterprise: no published price (0) — quoted per customer, see NoAutomaticDiscountPlans.
         [("enterprise", Sar)] = new(Sar, 0, 0, 0, 0),
 

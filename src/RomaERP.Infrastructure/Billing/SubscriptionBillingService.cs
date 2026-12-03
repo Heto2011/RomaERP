@@ -448,35 +448,8 @@ public class SubscriptionBillingService : ISubscriptionBillingService
         return listed;
     }
 
-    /// <summary>Launch offers: the first <see cref="SubscriptionPriceList.FoundingCustomerLimit"/> subscriptions to be
-    /// invoiced pay the founding price for their first <see cref="SubscriptionPriceList.FoundingInvoiceCount"/> invoices.
-    /// For the ERP tiers that is the Egypt offer (Egyptian tenants only); for ROMA People (HR) it is open to any country.</summary>
-    private async Task<bool> IsFoundingCustomerAsync(Subscription subscription, Tenant tenant, SubscriptionPlan plan, CancellationToken ct)
-    {
-        IQueryable<SubscriptionInvoice> cohort;
-        if (plan.Code == SubscriptionPriceList.PeoplePlanCode)
-        {
-            cohort = _central.SubscriptionInvoices.Where(i => i.PlanCode == SubscriptionPriceList.PeoplePlanCode);
-        }
-        else
-        {
-            if (tenant.Country != Country.Egypt) return false;
-            var egyptTenantIds = _central.Tenants.Where(t => t.Country == Country.Egypt).Select(t => t.Id);
-            cohort = _central.SubscriptionInvoices.Where(i => egyptTenantIds.Contains(i.TenantId));
-        }
-
-        var firstInvoices = await cohort
-            .Where(i => i.Status != SubscriptionInvoiceStatus.Cancelled)
-            .GroupBy(i => i.SubscriptionId)
-            .Select(g => new { SubscriptionId = g.Key, First = g.Min(i => i.CreatedAtUtc), Count = g.Count() })
-            .ToListAsync(ct);
-
-        var mine = firstInvoices.FirstOrDefault(x => x.SubscriptionId == subscription.Id);
-        if (mine is null) return firstInvoices.Count < SubscriptionPriceList.FoundingCustomerLimit;
-
-        var ahead = firstInvoices.Count(x => x.First < mine.First);
-        return ahead < SubscriptionPriceList.FoundingCustomerLimit && mine.Count < SubscriptionPriceList.FoundingInvoiceCount;
-    }
+    private Task<bool> IsFoundingCustomerAsync(Subscription subscription, Tenant tenant, SubscriptionPlan plan, CancellationToken ct)
+        => FoundingOffer.AppliesAsync(_central, subscription, tenant, plan.Code, ct);
 
     /// <summary>Plans outside the automatic discounts (Professional, Enterprise) are always billed monthly at list price,
     /// even if the subscription still carries an annual setting from a previous plan.</summary>

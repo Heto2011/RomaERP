@@ -9,8 +9,8 @@ public class SubscriptionPriceListTests
 {
     [Theory]
     [InlineData("essential", "SAR", 149)]
-    [InlineData("business", "SAR", 349)]
-    [InlineData("professional", "SAR", 649)]
+    [InlineData("business", "SAR", 249)]
+    [InlineData("professional", "SAR", 499)]
     [InlineData("mini", "EGP", 499)]
     [InlineData("essential", "EGP", 999)]
     [InlineData("business", "EGP", 2499)]
@@ -47,13 +47,20 @@ public class SubscriptionPriceListTests
     }
 
     [Fact]
-    public void OnlyEgyptHasAFoundingOffer()
+    public void GulfHasTheLaunchOffer_EgyptAndUkDoNot()
     {
-        foreach (var plan in new[] { "essential", "business", "professional", "enterprise" })
+        // Gulf (SAR and the pegged currencies): launch price below the list price, in every ERP tier.
+        foreach (var (plan, founding) in new[] { ("essential", 99m), ("business", 199m), ("professional", 399m) })
         {
-            Assert.Equal(0, SubscriptionPriceList.Find(plan, "SAR")!.FoundingBase);
+            var sar = SubscriptionPriceList.Find(plan, "SAR")!;
+            Assert.Equal(founding, sar.FoundingBase);
+            Assert.True(sar.FoundingBase < sar.Base);
+            foreach (var cur in new[] { "AED", "QAR", "KWD", "BHD", "OMR" })
+                Assert.True(SubscriptionPriceList.Find(plan, cur)!.FoundingBase > 0, cur + " " + plan);
             Assert.Equal(0, SubscriptionPriceList.Find(plan, "GBP")!.FoundingBase);
+            Assert.Equal(0, SubscriptionPriceList.Find(plan, "EGP")!.FoundingBase);
         }
+        Assert.Equal(0, SubscriptionPriceList.Find("enterprise", "SAR")!.FoundingBase);
     }
 
     [Theory]
@@ -77,20 +84,20 @@ public class SubscriptionPriceListTests
     /// <summary>The pegged Gulf currencies must equal what the public page displays (SAR list x rate, rounded).</summary>
     [Theory]
     [InlineData("AED", "essential", 146)]
-    [InlineData("AED", "business", 342)]
-    [InlineData("AED", "professional", 636)]
+    [InlineData("AED", "business", 244)]
+    [InlineData("AED", "professional", 489)]
     [InlineData("QAR", "essential", 145)]
-    [InlineData("QAR", "business", 339)]
-    [InlineData("QAR", "professional", 630)]
+    [InlineData("QAR", "business", 242)]
+    [InlineData("QAR", "professional", 484)]
     [InlineData("KWD", "essential", 12.2)]
-    [InlineData("KWD", "business", 28.6)]
-    [InlineData("KWD", "professional", 53.2)]
+    [InlineData("KWD", "business", 20.4)]
+    [InlineData("KWD", "professional", 40.9)]
     [InlineData("BHD", "essential", 14.9)]
-    [InlineData("BHD", "business", 34.9)]
-    [InlineData("BHD", "professional", 64.9)]
+    [InlineData("BHD", "business", 24.9)]
+    [InlineData("BHD", "professional", 49.9)]
     [InlineData("OMR", "essential", 15.3)]
-    [InlineData("OMR", "business", 35.8)]
-    [InlineData("OMR", "professional", 66.5)]
+    [InlineData("OMR", "business", 25.5)]
+    [InlineData("OMR", "professional", 51.1)]
     public void GulfPricesMatchThePublicPage(string currency, string plan, double expected)
         => Assert.Equal((decimal)expected, SubscriptionPriceList.Find(plan, currency)!.Base);
 
