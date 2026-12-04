@@ -10,9 +10,8 @@ interface LanguageContextValue {
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
 
 function getInitialLang(): Lang {
-  const stored = localStorage.getItem("lang");
-  if (stored === "ar" || stored === "en") return stored;
-  // First visit: follow the browser's language, so an Arabic phone opens the Arabic site.
+  // Always follow the browser's language: an Arabic browser gets Arabic, anything else gets English.
+  // A saved choice is deliberately ignored, so what the visitor sees always matches their browser.
   const detected: Lang = typeof navigator !== "undefined" && navigator.language?.toLowerCase().startsWith("ar") ? "ar" : "en";
   try { localStorage.setItem("lang", detected); } catch { /* ignore */ } // keep API messages in the same language
   return detected;
