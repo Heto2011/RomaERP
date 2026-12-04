@@ -48,6 +48,24 @@ public class PlanLimitGuardTests
         return (new PlanLimitGuard(central, new FakeTenant { ProductScope = scope }, db, null!), db);
     }
 
+    [Fact]
+    public async Task FreeBooksLimitMessage_PointsToTheConnectedFullSuiteAndItsPrice()
+    {
+        var central = new CentralDbContext(new DbContextOptionsBuilder<CentralDbContext>().UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
+        central.SubscriptionPlans.Add(new SubscriptionPlan { Code = "essential", NameAr = "الأساسية", NameEn = "Essential", MonthlyBasePrice = 149, IncludedBranches = 3, IncludedUsers = 10 });
+        central.SaveChanges();
+        var db = new ApplicationDbContext(new DbContextOptionsBuilder<ApplicationDbContext>().UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
+        var guard = new PlanLimitGuard(central, new FakeTenant { ProductScope = ProductScope.BooksOnly }, db, null!);
+        AddBranches(db, 1);
+
+        var ex = await Assert.ThrowsAsync<ValidationAppException>(() => guard.EnsureCanAddBranchAsync());
+
+        Assert.Contains("Essential", ex.Message);
+        Assert.Contains("3 فرع", ex.Message);
+        Assert.Contains("149", ex.Message);
+        Assert.Contains("SAR", ex.Message);
+    }
+
     [Theory]
     [InlineData("mini", 25)]
     [InlineData("essential", 100)]

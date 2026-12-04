@@ -43,6 +43,19 @@ public class PlanLimitGuard : IPlanLimitGuard
              : FreeTier.None;
     }
 
+    /// <summary>The nudge added to a free plan's limit message: the full suite (every tool in one company, connected) with its size and the list price
+    /// here. The list price, never the lower launch price, so the message can only understate the saving.</summary>
+    private async Task<string> FullSuiteHintAsync(CancellationToken ct)
+    {
+        var currency = SubscriptionPriceList.CurrencyFor(_tenant.Country);
+        var code = _tenant.Country == Country.Egypt ? SubscriptionPriceList.MiniPlanCode : "essential";
+        var price = SubscriptionPriceList.Find(code, currency);
+        var plan = await _central.SubscriptionPlans.AsNoTracking().FirstOrDefaultAsync(p => p.Code == code, ct);
+        if (price is null || price.Base <= 0 || plan is null) return string.Empty;
+        var decimals = SubscriptionPriceList.DecimalsFor(currency);
+        return $" الباقة الكاملة ({plan.NameEn}) بتشغّل كل الأدوات مع بعض ومربوطة: لحد {plan.IncludedBranches} فرع و{plan.IncludedUsers} مستخدم، من {Math.Round(price.Base, decimals, MidpointRounding.AwayFromZero)} {currency} شهرياً.";
+    }
+
     private static string TierName(FreeTier t) => t switch { FreeTier.HrFree => "Roma HR", FreeTier.Pos => "Roma POS", _ => "Roma Books" };
 
     public async Task EnsureCanAddBranchAsync(CancellationToken ct = default)
@@ -52,7 +65,7 @@ public class PlanLimitGuard : IPlanLimitGuard
         {
             var allowedBranches = tier == FreeTier.Pos ? SubscriptionPriceList.PosPlanIncludedBranches : SubscriptionPriceList.BooksIncludedBranches;
             if (await _db.Warehouses.CountAsync(w => w.IsActive, ct) >= allowedBranches)
-                throw new ValidationAppException($"النسخة المجانية ({TierName(tier)}) بتشمل {allowedBranches} فرع. للمزيد رقّي الباقة من «اشتراكي».");
+                throw new ValidationAppException($"النسخة المجانية ({TierName(tier)}) بتشمل {allowedBranches} فرع. للمزيد رقّي الباقة من «اشتراكي».{await FullSuiteHintAsync(ct)}");
             return;
         }
         var card = await CardPlanAsync(ct);
@@ -84,7 +97,7 @@ public class PlanLimitGuard : IPlanLimitGuard
                 _ => SubscriptionPriceList.BooksIncludedUsers
             };
             if (await _users.Users.CountAsync(u => u.IsActive, ct) >= allowedUsers)
-                throw new ValidationAppException($"النسخة المجانية ({TierName(tier)}) بتشمل {allowedUsers} مستخدم. للمزيد رقّي الباقة من «اشتراكي».");
+                throw new ValidationAppException($"النسخة المجانية ({TierName(tier)}) بتشمل {allowedUsers} مستخدم. للمزيد رقّي الباقة من «اشتراكي».{await FullSuiteHintAsync(ct)}");
             return;
         }
         var card = await CardPlanAsync(ct);
@@ -109,7 +122,7 @@ public class PlanLimitGuard : IPlanLimitGuard
         if (await FreeTierAsync(ct) == FreeTier.HrFree)
         {
             if (await ActiveEmployeesAsync(ct) >= SubscriptionPriceList.HrFreeIncludedEmployees)
-                throw new ValidationAppException($"النسخة المجانية (Roma HR) بتشمل {SubscriptionPriceList.HrFreeIncludedEmployees} موظفين. للمزيد رقّي لباقة HR المدفوعة من «اشتراكي».");
+                throw new ValidationAppException($"النسخة المجانية (Roma HR) بتشمل {SubscriptionPriceList.HrFreeIncludedEmployees} موظفين. للمزيد رقّي لباقة HR المدفوعة من «اشتراكي».{await FullSuiteHintAsync(ct)}");
             return;
         }
         if (_tenant.IsResolved && _tenant.ProductScope == ProductScope.Full)

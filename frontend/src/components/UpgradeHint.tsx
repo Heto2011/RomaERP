@@ -1,12 +1,16 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useLanguage } from "../i18n/LanguageContext";
 import { ProductScope } from "../api/types";
 import { MySubscriptionApi, type UpgradeOffer } from "../api/services";
 
 const STORE = "roma.upgradeHint.dismissedAt";
-const SNOOZE_MS = 7 * 24 * 60 * 60 * 1000;
+/** After the owner closes the note it stays away for this many days (a week to begin with; shorten it later if it works). */
+const SNOOZE_DAYS = 7;
+const SNOOZE_MS = SNOOZE_DAYS * 24 * 60 * 60 * 1000;
+/** The note lives on each product's home page only, so it never sits above the screens people work in. */
+const HOME_PATHS = ["/", "/people", "/restaurant-portal", "/inventory-portal"];
 const unitAr: Record<string, string> = { SAR: "ريال", AED: "درهم", QAR: "ريال قطري", KWD: "دينار كويتي", BHD: "دينار بحريني", OMR: "ريال عماني", EGP: "جنيه", GBP: "جنيه إسترليني" };
 const planName: Record<string, string> = { mini: "Mini", essential: "Essential", business: "Business", professional: "Professional" };
 
@@ -15,12 +19,14 @@ const planName: Record<string, string> = { mini: "Mini", essential: "Essential",
 export default function UpgradeHint() {
   const { user } = useAuth();
   const { lang } = useLanguage();
+  const { pathname } = useLocation();
+  const onHome = HOME_PATHS.includes(pathname.replace(/\/+$/, "") || "/");
   const [offer, setOffer] = useState<UpgradeOffer | null>(null);
   const [hidden, setHidden] = useState(() => {
     try { const t = Number(localStorage.getItem(STORE) ?? 0); return t > 0 && Date.now() - t < SNOOZE_MS; } catch { return false; }
   });
   const isOwner = user?.roles.includes("Admin") ?? false;
-  const single = user && user.productScope !== ProductScope.Full;
+  const single = user && user.productScope !== ProductScope.Full && onHome;
 
   useEffect(() => {
     if (!isOwner || !single || hidden) return;
@@ -29,7 +35,7 @@ export default function UpgradeHint() {
     return () => { cancelled = true; };
   }, [isOwner, single, hidden]);
 
-  if (!offer?.show || hidden) return null;
+  if (!offer?.show || hidden || !onHome) return null;
   const ar = lang === "ar";
   const unit = ar ? (unitAr[offer.currency] ?? offer.currency) : offer.currency;
   const money = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 2 });
