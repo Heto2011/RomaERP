@@ -1044,7 +1044,7 @@ export interface ExtrasInfo {
 }
 
 export interface UpgradeOfferPlan { planCode: string; includedBranches: number; includedUsers: number; price: number; listPrice: number | null; launchOffer: boolean }
-export interface UpgradeOffer { show: boolean; currency: string; plans: UpgradeOfferPlan[] }
+export interface UpgradeOffer { show: boolean; currency: string; plans: UpgradeOfferPlan[]; reachedLimits?: { kind: "employees" | "users" | "branches"; used: number; limit: number }[] }
 
 export const MySubscriptionApi = {
   getUpgradeOffer: () => apiClient.get<UpgradeOffer>("/my-subscription/upgrade-offer"),

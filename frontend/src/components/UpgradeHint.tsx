@@ -9,6 +9,7 @@ const STORE = "roma.upgradeHint.dismissedAt";
 /** After the owner closes the note it stays away for this many days (a week to begin with; shorten it later if it works). */
 const SNOOZE_DAYS = 7;
 const SNOOZE_MS = SNOOZE_DAYS * 24 * 60 * 60 * 1000;
+const SNOOZE_LIMIT_MS = 24 * 60 * 60 * 1000;
 /** The note lives on each product's home page only, so it never sits above the screens people work in. */
 const HOME_PATHS = ["/", "/people", "/restaurant-portal", "/inventory-portal"];
 const unitAr: Record<string, string> = { SAR: "ريال", AED: "درهم", QAR: "ريال قطري", KWD: "دينار كويتي", BHD: "دينار بحريني", OMR: "ريال عماني", EGP: "جنيه", GBP: "جنيه إسترليني" };
@@ -22,29 +23,40 @@ export default function UpgradeHint() {
   const { pathname } = useLocation();
   const onHome = HOME_PATHS.includes(pathname.replace(/\/+$/, "") || "/");
   const [offer, setOffer] = useState<UpgradeOffer | null>(null);
-  const [hidden, setHidden] = useState(() => {
-    try { const t = Number(localStorage.getItem(STORE) ?? 0); return t > 0 && Date.now() - t < SNOOZE_MS; } catch { return false; }
-  });
+  const [closedAt] = useState(() => { try { return Number(localStorage.getItem(STORE) ?? 0); } catch { return 0; } });
+  const [justClosed, setJustClosed] = useState(false);
   const isOwner = user?.roles.includes("Admin") ?? false;
   const single = user && user.productScope !== ProductScope.Full && onHome;
 
   useEffect(() => {
-    if (!isOwner || !single || hidden) return;
+    if (!isOwner || !single) return;
     let cancelled = false;
     MySubscriptionApi.getUpgradeOffer().then((r) => { if (!cancelled) setOffer(r.data); }).catch(() => { /* a hint must never get in the way */ });
     return () => { cancelled = true; };
-  }, [isOwner, single, hidden]);
+  }, [isOwner, single]);
 
-  if (!offer?.show || hidden || !onHome) return null;
+  if (!offer?.show || justClosed || !onHome) return null;
+  // Reaching a limit of the free plan brings the note back after a day, instead of the usual week.
+  const reached = offer.reachedLimits ?? [];
+  const snooze = reached.length > 0 ? SNOOZE_LIMIT_MS : SNOOZE_MS;
+  if (closedAt > 0 && Date.now() - closedAt < snooze) return null;
   const ar = lang === "ar";
   const unit = ar ? (unitAr[offer.currency] ?? offer.currency) : offer.currency;
   const money = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 2 });
-  function close() { try { localStorage.setItem(STORE, String(Date.now())); } catch { /* ignore */ } setHidden(true); }
+  function close() { try { localStorage.setItem(STORE, String(Date.now())); } catch { /* ignore */ } setJustClosed(true); }
 
   return (
     <div className="card" style={{ marginBottom: 16, position: "relative", padding: "14px 44px 14px 16px" }} role="note">
       <button type="button" onClick={close} aria-label={ar ? "إغلاق" : "Close"} title={ar ? "إغلاق" : "Close"}
         style={{ position: "absolute", top: 8, [ar ? "left" : "right"]: 10, background: "none", border: 0, fontSize: 18, cursor: "pointer", color: "inherit" }}>×</button>
+      {reached.length > 0 && (
+        <div className="alert-error" style={{ marginBottom: 8, fontSize: 13 }}>
+          {reached.map((l) => {
+            const name = ar ? { employees: "موظفين", users: "مستخدمين", branches: "فروع" }[l.kind] : l.kind;
+            return <div key={l.kind}>{ar ? `وصلت للحد المجاني: ${l.used} من ${l.limit} ${name}.` : `You have reached the free limit: ${l.used} of ${l.limit} ${name}.`}</div>;
+          })}
+        </div>
+      )}
       <strong>{ar ? "تقدر تشغّل كل الأدوات مع بعض في شركة واحدة" : "Run all the tools together in one company"}</strong>
       <div className="text-muted" style={{ fontSize: 13, marginTop: 4 }}>
         {ar
