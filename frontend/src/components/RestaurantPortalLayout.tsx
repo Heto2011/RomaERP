@@ -1,3 +1,4 @@
+import UpgradeHint from "./UpgradeHint";
 import HelpButton from "./HelpButton";
 import TableScrollHint from "./TableScrollHint";
 import FeedbackButton from "./FeedbackButton";
@@ -149,7 +150,7 @@ export default function RestaurantPortalLayout({ children }: { children: ReactNo
           </nav>
         </div>
       </header>
-      <main className="topnav-content">{children}</main>
+      <main className="topnav-content"><UpgradeHint />{children}</main>
       <nav className="people-bottom-nav">
         {phoneTabs.map((tab) => {
           const active = tab.to ? location.pathname === tab.to : (tab.items ?? []).some((i) => location.pathname.startsWith(i.to));

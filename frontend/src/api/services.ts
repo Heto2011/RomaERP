@@ -1043,7 +1043,11 @@ export interface ExtrasInfo {
   upgradePlans: string[];
 }
 
+export interface UpgradeOfferPlan { planCode: string; includedBranches: number; includedUsers: number; price: number; listPrice: number | null; launchOffer: boolean }
+export interface UpgradeOffer { show: boolean; currency: string; plans: UpgradeOfferPlan[] }
+
 export const MySubscriptionApi = {
+  getUpgradeOffer: () => apiClient.get<UpgradeOffer>("/my-subscription/upgrade-offer"),
   get: () => apiClient.get<TenantSubscription>("/my-subscription"),
   getInvoices: () => apiClient.get<SubscriptionInvoice[]>("/my-subscription/invoices"),
   getBankTransferInfo: () => apiClient.get<BankTransferInfo>("/my-subscription/bank-transfer"),

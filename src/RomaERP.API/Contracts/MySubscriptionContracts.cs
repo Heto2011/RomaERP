@@ -6,3 +6,7 @@ public record BankTransferInfoDto(
     bool Configured, string? AccountName, string? Iban, string? Swift, string? BankName, string? InstaPayMobile);
 
 public record ReportInvoicePaymentRequest(string? PaymentReference, string? Note);
+
+/// <summary>What a company on a free single product can step up to: the full suite in one place (all products connected), with its size and price.</summary>
+public record UpgradeOfferPlanDto(string PlanCode, int IncludedBranches, int IncludedUsers, decimal Price, decimal? ListPrice, bool LaunchOffer);
+public record UpgradeOfferDto(bool Show, string Currency, List<UpgradeOfferPlanDto> Plans);

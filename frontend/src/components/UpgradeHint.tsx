@@ -1,0 +1,66 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../i18n/LanguageContext";
+import { ProductScope } from "../api/types";
+import { MySubscriptionApi, type UpgradeOffer } from "../api/services";
+
+const STORE = "roma.upgradeHint.dismissedAt";
+const SNOOZE_MS = 7 * 24 * 60 * 60 * 1000;
+const unitAr: Record<string, string> = { SAR: "ريال", AED: "درهم", QAR: "ريال قطري", KWD: "دينار كويتي", BHD: "دينار بحريني", OMR: "ريال عماني", EGP: "جنيه", GBP: "جنيه إسترليني" };
+const planName: Record<string, string> = { mini: "Mini", essential: "Essential", business: "Business", professional: "Professional" };
+
+/// A short note for the owner of a company on one of the free single products (Books, POS or HR): the same tools run together in one company with
+/// more branches and users, and what that costs here. Shown to the Admin only, can be closed, and comes back after a week.
+export default function UpgradeHint() {
+  const { user } = useAuth();
+  const { lang } = useLanguage();
+  const [offer, setOffer] = useState<UpgradeOffer | null>(null);
+  const [hidden, setHidden] = useState(() => {
+    try { const t = Number(localStorage.getItem(STORE) ?? 0); return t > 0 && Date.now() - t < SNOOZE_MS; } catch { return false; }
+  });
+  const isOwner = user?.roles.includes("Admin") ?? false;
+  const single = user && user.productScope !== ProductScope.Full;
+
+  useEffect(() => {
+    if (!isOwner || !single || hidden) return;
+    let cancelled = false;
+    MySubscriptionApi.getUpgradeOffer().then((r) => { if (!cancelled) setOffer(r.data); }).catch(() => { /* a hint must never get in the way */ });
+    return () => { cancelled = true; };
+  }, [isOwner, single, hidden]);
+
+  if (!offer?.show || hidden) return null;
+  const ar = lang === "ar";
+  const unit = ar ? (unitAr[offer.currency] ?? offer.currency) : offer.currency;
+  const money = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 2 });
+  function close() { try { localStorage.setItem(STORE, String(Date.now())); } catch { /* ignore */ } setHidden(true); }
+
+  return (
+    <div className="card" style={{ marginBottom: 16, position: "relative", padding: "14px 44px 14px 16px" }} role="note">
+      <button type="button" onClick={close} aria-label={ar ? "إغلاق" : "Close"} title={ar ? "إغلاق" : "Close"}
+        style={{ position: "absolute", top: 8, [ar ? "left" : "right"]: 10, background: "none", border: 0, fontSize: 18, cursor: "pointer", color: "inherit" }}>×</button>
+      <strong>{ar ? "تقدر تشغّل كل الأدوات مع بعض في شركة واحدة" : "Run all the tools together in one company"}</strong>
+      <div className="text-muted" style={{ fontSize: 13, marginTop: 4 }}>
+        {ar
+          ? "المحاسبة والمبيعات والمشتريات والمخزون والمطعم والموارد البشرية والمساعد الذكي مربوطين ببعض، وبيانات واحدة من غير إدخال مرتين."
+          : "Accounting, sales, purchasing, inventory, restaurant, HR and the AI assistant are connected, with one set of data and no double entry."}
+      </div>
+      <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 10 }}>
+        {offer.plans.map((p) => (
+          <div key={p.planCode} style={{ border: "1px solid var(--color-border)", borderRadius: 10, padding: "8px 12px", fontSize: 13 }}>
+            <strong>{planName[p.planCode] ?? p.planCode}</strong>
+            <div>{ar ? `لحد ${p.includedBranches} ${p.includedBranches === 1 ? "فرع" : "فروع"} و${p.includedUsers} مستخدمين` : `Up to ${p.includedBranches} branch${p.includedBranches === 1 ? "" : "es"} and ${p.includedUsers} users`}</div>
+            <div>
+              {p.listPrice != null && <span style={{ textDecoration: "line-through", opacity: 0.6, marginInlineEnd: 6 }}>{money(p.listPrice)}</span>}
+              <strong>{money(p.price)}</strong> {unit} {ar ? "شهرياً" : "/ month"}
+            </div>
+            {p.launchOffer && <div className="text-muted" style={{ fontSize: 12 }}>{ar ? "سعر الانطلاق لأول 3 شهور" : "Launch price for the first 3 months"}</div>}
+          </div>
+        ))}
+      </div>
+      <div style={{ marginTop: 10 }}>
+        <Link className="btn btn-sm" to="/my-subscription">{ar ? "شوف الباقات" : "See the plans"}</Link>
+      </div>
+    </div>
+  );
+}

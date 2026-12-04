@@ -118,6 +118,41 @@ public class MySubscriptionController : ControllerBase
 
     private static readonly string[] PlanOrder = { "essential", "business", "professional" };
 
+    /// <summary>For a company on one of the free single products (Books, POS, HR): the full suite those products grow into - everything connected in one
+    /// company - with how many branches and users each plan has and what it costs here (the launch price while the offer still applies).</summary>
+    [HttpGet("upgrade-offer")]
+    public async Task<ActionResult<UpgradeOfferDto>> GetUpgradeOffer(CancellationToken ct)
+    {
+        var currency = RomaERP.Domain.Tenancy.SubscriptionPriceList.CurrencyFor(_tenantContext.Country);
+        var row = await Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.FirstOrDefaultAsync(
+            System.Linq.Queryable.Select(
+                System.Linq.Queryable.Where(_central.Subscriptions, s => s.TenantId == _tenantContext.TenantId)
+                    .Join(_central.SubscriptionPlans, s => s.PlanId, p => p.Id, (s, p) => new { Subscription = s, p.Code }),
+                x => x), ct);
+        var freeCodes = new[] { RomaERP.Domain.Tenancy.SubscriptionPriceList.BooksPlanCode, RomaERP.Domain.Tenancy.SubscriptionPriceList.HrFreePlanCode, RomaERP.Domain.Tenancy.SubscriptionPriceList.PosPlanCode };
+        if (row is null || !freeCodes.Contains(row.Code, StringComparer.OrdinalIgnoreCase))
+            return Ok(new UpgradeOfferDto(false, currency, new List<UpgradeOfferPlanDto>()));
+
+        var tenant = await Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.FirstAsync(
+            System.Linq.Queryable.Where(_central.Tenants, t => t.Id == _tenantContext.TenantId), ct);
+        var codes = _tenantContext.Country == RomaERP.Domain.Tenancy.Country.Egypt ? new[] { "mini", "essential" } : new[] { "essential", "business" };
+        var plans = new List<UpgradeOfferPlanDto>();
+        foreach (var code in codes)
+        {
+            var listed = RomaERP.Domain.Tenancy.SubscriptionPriceList.Find(code, currency);
+            var plan = await Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.FirstOrDefaultAsync(
+                System.Linq.Queryable.Where(_central.SubscriptionPlans, p => p.Code == code), ct);
+            if (listed is null || plan is null || listed.Base <= 0) continue;
+            var launch = listed.FoundingBase > 0 && listed.FoundingBase < listed.Base
+                && await RomaERP.Infrastructure.Billing.FoundingOffer.AppliesAsync(_central, row.Subscription, tenant, code, ct);
+            var decimals = RomaERP.Domain.Tenancy.SubscriptionPriceList.DecimalsFor(currency);
+            plans.Add(new UpgradeOfferPlanDto(code, plan.IncludedBranches, plan.IncludedUsers,
+                Math.Round(launch ? listed.FoundingBase : listed.Base, decimals, MidpointRounding.AwayFromZero),
+                launch ? Math.Round(listed.Base, decimals, MidpointRounding.AwayFromZero) : null, launch));
+        }
+        return Ok(new UpgradeOfferDto(plans.Count > 0, currency, plans));
+    }
+
     /// <summary>Limits and usage of the free Roma Books plan (null for every other plan).</summary>
     [HttpGet("free-plan")]
     public async Task<ActionResult<PlanUsageDto?>> GetFreePlanUsage(CancellationToken ct)
