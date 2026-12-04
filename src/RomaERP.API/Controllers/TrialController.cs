@@ -28,6 +28,7 @@ public class TrialController : ControllerBase
     private readonly ITokenService _tokenService;
     private readonly RomaERP.Infrastructure.Billing.MarketerCommissionService _marketers;
     private readonly RomaERP.Infrastructure.Persistence.Central.CentralDbContext _central;
+    private readonly RomaERP.Application.Common.Interfaces.ISubscriptionBillingService _billing;
 
     public TrialController(
         ITenantProvisioningService provisioning,
@@ -35,8 +36,10 @@ public class TrialController : ControllerBase
         IServiceScopeFactory scopeFactory,
         ITokenService tokenService,
         RomaERP.Infrastructure.Billing.MarketerCommissionService marketers,
-        RomaERP.Infrastructure.Persistence.Central.CentralDbContext central)
+        RomaERP.Infrastructure.Persistence.Central.CentralDbContext central,
+        RomaERP.Application.Common.Interfaces.ISubscriptionBillingService billing)
     {
+        _billing = billing;
         _central = central;
         _marketers = marketers;
         _provisioning = provisioning;
@@ -97,6 +100,10 @@ public class TrialController : ControllerBase
             }
         }
         catch { /* a contact-details problem must never block a new account */ }
+
+        // Open the subscription row now, so the plan limits and the upgrade note work from the first login.
+        try { await _billing.EnsureSubscriptionAsync(tenant.Id, ct); }
+        catch { /* never block a new account; it is also created the first time billing is looked at */ }
 
         try { await _marketers.RecordReferralAsync(tenant.Id, request.MarketerCode, ct); }
         catch { /* a referral problem must never block a new account */ }

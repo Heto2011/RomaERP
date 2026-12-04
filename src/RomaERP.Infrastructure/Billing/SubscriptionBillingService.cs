@@ -44,6 +44,12 @@ public class SubscriptionBillingService : ISubscriptionBillingService
         return plans.Select(MapPlan).ToList();
     }
 
+    public async Task EnsureSubscriptionAsync(Guid tenantId, CancellationToken ct = default)
+    {
+        var tenant = await _central.Tenants.FirstOrDefaultAsync(t => t.Id == tenantId, ct);
+        if (tenant is not null) await GetOrCreateSubscriptionAsync(tenant, ct);
+    }
+
     public async Task<List<TenantSubscriptionDto>> GetTenantSubscriptionsAsync(CancellationToken ct = default)
     {
         var tenants = await _central.Tenants.AsNoTracking().OrderBy(t => t.CompanyNameEn).ToListAsync(ct);

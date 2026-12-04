@@ -94,6 +94,9 @@ public interface ISubscriptionBillingService
     Task<List<TenantSubscriptionDto>> GetTenantSubscriptionsAsync(CancellationToken ct = default);
     /// <summary>One page of companies (optionally filtered by code/name) — usage is only counted for the companies returned.</summary>
     Task<(List<TenantSubscriptionDto> Items, int Total)> GetTenantSubscriptionsPageAsync(string? search, int page, int pageSize, CancellationToken ct = default);
+    /// <summary>Makes sure the company has its subscription row (it is otherwise created the first time someone looks at billing), so plan limits and
+    /// the upgrade note work from the very first login.</summary>
+    Task EnsureSubscriptionAsync(Guid tenantId, CancellationToken ct = default);
     Task<List<TenantActivityDto>> GetTenantActivityAsync(Guid tenantId, int take, CancellationToken ct = default);
     Task<TenantSubscriptionDto> SetPlanAsync(Guid tenantId, Guid planId, CancellationToken ct = default);
     Task<TenantSubscriptionDto> SetBillingAccountAsync(Guid tenantId, Guid? billingAccountId, CancellationToken ct = default);

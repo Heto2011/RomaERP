@@ -38,6 +38,14 @@ public class PlanLimitGuard : IPlanLimitGuard
             .Where(s => s.TenantId == _tenant.TenantId)
             .Join(_central.SubscriptionPlans, s => s.PlanId, p => p.Id, (s, p) => p.Code)
             .FirstOrDefaultAsync(ct);
+        if (code is null)
+        {
+            // A company whose subscription row does not exist yet is on the plan it would be given: free POS, or free HR unless it is a trial.
+            var isDemo = await _central.Tenants.AsNoTracking().Where(t => t.Id == _tenant.TenantId).Select(t => t.IsDemo).FirstOrDefaultAsync(ct);
+            return _tenant.ProductScope == ProductScope.PosOnly ? FreeTier.Pos
+                 : _tenant.ProductScope == ProductScope.PeopleOnly && !isDemo ? FreeTier.HrFree
+                 : FreeTier.None;
+        }
         return code == SubscriptionPriceList.HrFreePlanCode ? FreeTier.HrFree
              : code == SubscriptionPriceList.PosPlanCode ? FreeTier.Pos
              : FreeTier.None;

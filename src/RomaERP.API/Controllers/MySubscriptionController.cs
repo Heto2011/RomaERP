@@ -123,6 +123,7 @@ public class MySubscriptionController : ControllerBase
     [HttpGet("upgrade-offer")]
     public async Task<ActionResult<UpgradeOfferDto>> GetUpgradeOffer(CancellationToken ct)
     {
+        await _billing.EnsureSubscriptionAsync(_tenantContext.TenantId, ct);
         var currency = RomaERP.Domain.Tenancy.SubscriptionPriceList.CurrencyFor(_tenantContext.Country);
         var row = await Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.FirstOrDefaultAsync(
             System.Linq.Queryable.Select(

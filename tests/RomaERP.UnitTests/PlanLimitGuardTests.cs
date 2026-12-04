@@ -66,6 +66,21 @@ public class PlanLimitGuardTests
         Assert.Contains("SAR", ex.Message);
     }
 
+    [Fact]
+    public async Task FreePos_IsLimitedEvenBeforeItsSubscriptionRowExists()
+    {
+        // A brand-new company has no subscription row until billing is first looked at; the limits must hold from its first login.
+        var central = new CentralDbContext(new DbContextOptionsBuilder<CentralDbContext>().UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
+        var db = new ApplicationDbContext(new DbContextOptionsBuilder<ApplicationDbContext>().UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
+        var tenant = new FakeTenant { ProductScope = ProductScope.PosOnly };
+        central.Tenants.Add(new Tenant { Id = tenant.TenantId, CompanyCode = "x", CompanyNameAr = "x", CompanyNameEn = "x", Country = Country.SaudiArabia, ProductScope = ProductScope.PosOnly });
+        central.SaveChanges();
+        var guard = new PlanLimitGuard(central, tenant, db, null!);
+        AddBranches(db, 1);
+
+        await Assert.ThrowsAsync<ValidationAppException>(() => guard.EnsureCanAddBranchAsync());
+    }
+
     [Theory]
     [InlineData("mini", 25)]
     [InlineData("essential", 100)]
