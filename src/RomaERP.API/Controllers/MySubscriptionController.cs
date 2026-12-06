@@ -151,14 +151,9 @@ public class MySubscriptionController : ControllerBase
                 Math.Round(launch ? listed.FoundingBase : listed.Base, decimals, MidpointRounding.AwayFromZero),
                 launch ? Math.Round(listed.Base, decimals, MidpointRounding.AwayFromZero) : null, launch));
         }
-        var reached = new List<UpgradeLimitDto>();
         var usage = await _planLimits.GetUsageAsync(ct);
-        if (usage is not null)
-        {
-            if (usage.IncludedEmployees > 0 && usage.UsedEmployees >= usage.IncludedEmployees) reached.Add(new("employees", usage.UsedEmployees, usage.IncludedEmployees));
-            if (usage.IncludedUsers > 0 && usage.UsedUsers >= usage.IncludedUsers) reached.Add(new("users", usage.UsedUsers, usage.IncludedUsers));
-            if (usage.IncludedBranches > 0 && usage.UsedBranches >= usage.IncludedBranches) reached.Add(new("branches", usage.UsedBranches, usage.IncludedBranches));
-        }
+        var reached = RomaERP.Application.Common.UpgradeLimitRules.Reached(usage)
+            .Select(l => new UpgradeLimitDto(l.Kind, l.Used, l.Limit)).ToList();
         return Ok(new UpgradeOfferDto(plans.Count > 0, currency, plans, reached));
     }
 
