@@ -1,0 +1,46 @@
+name: Site uptime check
+
+# Every 15 minutes: is the live site answering? A failed run is e-mailed to the repository owner by GitHub
+# (Settings > Notifications > Actions: "Send notifications for failed workflows only"). Scheduled workflows only run from the default branch.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Skip while a deploy is running (the site restarts for a minute)
+        id: deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          busy=$(gh api "repos/${{ github.repository }}/actions/workflows/deploy.yml/runs?per_page=5" \
+            --jq '[.workflow_runs[] | select(.status=="in_progress" or .status=="queued")] | length' 2>/dev/null || echo 0)
+          echo "deploys running: $busy"
+          echo "busy=$busy" >> "$GITHUB_OUTPUT"
+
+      - name: Check the API and the home page
+        if: steps.deploy.outputs.busy == '0'
+        run: |
+          check() {
+            url="$1"; expect="$2"
+            for attempt in 1 2 3; do
+              code=$(curl -s -o /tmp/body -w '%{http_code}' --max-time 20 "$url" || echo 000)
+              if [ "$code" = "200" ] && { [ -z "$expect" ] || grep -q "$expect" /tmp/body; }; then
+                echo "OK   $url ($code)"; return 0
+              fi
+              echo "WAIT $url -> $code (attempt $attempt of 3)"; sleep 30
+            done
+            echo "FAIL $url"; return 1
+          }
+          failed=0
+          check "https://romagroup.app/api/health" '"status":"ok"' || failed=1
+          check "https://romagroup.app/" "" || failed=1
+          exit $failed
