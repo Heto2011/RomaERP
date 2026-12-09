@@ -1,0 +1,31 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>عينة أيقونات Roma الموحّدة</title>
+<style>
+body{margin:0;background:#f6f4ee;font-family:"Tajawal","IBM Plex Sans Arabic",sans-serif;color:#1c2620}
+.wrap{width:1100px;padding:32px 36px}
+h1{font-size:28px;margin:0 0 4px} .sub{color:#5b6a60;margin:0 0 22px}
+.row{display:flex;gap:22px;margin-bottom:26px}
+.cell{flex:1;background:#fff;border:1px solid #e1e8e5;border-radius:16px;padding:18px;text-align:center}
+.cell b{display:block;margin-top:10px;font-size:15px} .cell span{font-size:12px;color:#5b6a60}
+.tag{font-weight:700;color:#0f5c4b;margin:0 0 10px;font-size:15px}
+svg{width:168px;height:168px}
+.small svg{width:64px;height:64px}
+.small{display:flex;gap:14px;justify-content:center;margin-top:12px}
+</style></head><body><div class="wrap">
+<h1>عينة: أيقونات Roma بشكل موحّد</h1>
+<p class="sub">نفس الشكل للكل: حرف داخل دائرة ذهبية على مربع بزوايا مستديرة، وكل منتج بلونه.</p>
+
+<p class="tag">قبل (الموجود دلوقتي)</p>
+<div class="row">
+ <div class="cell"><img src="../icons/roma-512.png" width="168"><b>Roma ERP</b></div>
+ <div class="cell"><img src="../icons/people-512.png" width="168"><b>Roma People (HR)</b></div>
+ <div class="cell"><img src="../icons/restaurant-512.png" width="168"><b>Roma Restaurant</b></div>
+ <div class="cell"><img src="../icons/inventory-512.png" width="168"><b>Roma Inventory</b></div>
+</div>
+
+<p class="tag">بعد (العينة المقترحة)</p>
+<div class="row" id="after"></div>
+<script>
+const items=[['Roma ERP','R','#0f5c4b','#c8862e','الأم'],['Roma People (HR)','RP','#c2703d','#f6d9a0','HR'],['Roma Restaurant','RR','#c1442d','#f6d9a0','المطعم'],['Roma Inventory','RI','#5b4b9e','#f6d9a0','المخزون']];
+const svg=(l,bg,ring)=>`<svg viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="${bg}"/><circle cx="256" cy="256" r="200" fill="none" stroke="${ring}" stroke-width="22"/><text x="256" y="${l.length>1?310:318}" font-family="Georgia,'Times New Roman',serif" font-size="${l.length>1?150:230}" font-weight="700" fill="#fff" text-anchor="middle">${l}</text></svg>`;
+document.getElementById('after').innerHTML=items.map(i=>`<div class="cell">${svg(i[1],i[2],i[3])}<b>${i[0]}</b><span>${i[4]}</span><div class="small">${svg(i[1],i[2],i[3])}${svg(i[1],i[2],i[3])}</div></div>`).join('');
+</script></div></body></html>
