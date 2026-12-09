@@ -16,7 +16,7 @@ For each: say what you will do (5 sec), do it slowly, say the result (5 sec). No
 ## Status
 Recorded from the real screens with demo data (captions only, no voice): `docs/videos/`
 1-first-sales-invoice, 2-collect-payment, 3-purchase-order, 4-ask-the-assistant, 5-install-the-app-iphone, quotation-to-invoice.
-Also recorded: 6-payroll. Not recorded yet: stock count and low stock (the stock count screen needs a longer, careful demo).
+Also recorded: 6-payroll. Also recorded (silent, Arabic captions, demo data): 7-roma-pos-cashier, 8-roma-hr-new-look, 9-roma-inventory-stock-count. Not recorded yet: low stock.
 
 ## Scenario for video 5 (stock count), to record by hand on a demo company
 Follows the "Physical stock count" help guide, so the screen and the words match.
