@@ -31,6 +31,10 @@ export default function PurchaseReceivingPage() {
 
   const [showNewVendor, setShowNewVendor] = useState(false);
   const [newVendorName, setNewVendorName] = useState("");
+  const [newVendorNameEn, setNewVendorNameEn] = useState("");
+  const [newVendorPhone, setNewVendorPhone] = useState("");
+  const [newVendorEmail, setNewVendorEmail] = useState("");
+  const [newVendorTax, setNewVendorTax] = useState("");
   const [newVendorError, setNewVendorError] = useState<string | null>(null);
   const [savingVendor, setSavingVendor] = useState(false);
   const vendorCodeGenRef = useRef<() => string>(() => "");
@@ -71,6 +75,10 @@ export default function PurchaseReceivingPage() {
   function openNewVendor() {
     vendorCodeGenRef.current = makeSequentialCodeGenerator(vendors.map((v) => v.code));
     setNewVendorName("");
+    setNewVendorNameEn("");
+    setNewVendorPhone("");
+    setNewVendorEmail("");
+    setNewVendorTax("");
     setNewVendorError(null);
     setShowNewVendor(true);
   }
@@ -83,10 +91,10 @@ export default function PurchaseReceivingPage() {
       const res = await PurchasingApi.createVendor({
         code: vendorCodeGenRef.current(),
         nameAr: newVendorName,
-        nameEn: newVendorName,
-        phone: null,
-        email: null,
-        taxRegistrationNumber: null,
+        nameEn: newVendorNameEn.trim() || newVendorName,
+        phone: newVendorPhone.trim() || null,
+        email: newVendorEmail.trim() || null,
+        taxRegistrationNumber: newVendorTax.trim() || null,
       });
       setVendors((prev) => [...prev, res.data]);
       setVendorId(res.data.id);
@@ -260,13 +268,29 @@ export default function PurchaseReceivingPage() {
 
       {showNewVendor && (
         <div className="modal-overlay" onClick={() => setShowNewVendor(false)}>
-          <div className="card" style={{ maxWidth: 420, margin: "10% auto" }} onClick={(e) => e.stopPropagation()}>
+          <div className="card" style={{ maxWidth: 420, margin: "5% auto", maxHeight: "90vh", overflowY: "auto" }} onClick={(e) => e.stopPropagation()}>
             <h3 style={{ marginTop: 0 }}>{t.purchasing.newVendor}</h3>
             {newVendorError && <div className="alert-error">{newVendorError}</div>}
             <form onSubmit={handleCreateVendor}>
               <div className="form-field">
                 <label>{t.common.nameAr}</label>
                 <input value={newVendorName} onChange={(e) => setNewVendorName(e.target.value)} required autoFocus />
+              </div>
+              <div className="form-field">
+                <label>{t.common.nameEn}</label>
+                <input value={newVendorNameEn} onChange={(e) => setNewVendorNameEn(e.target.value)} />
+              </div>
+              <div className="form-field">
+                <label>{t.common.phone}</label>
+                <input value={newVendorPhone} onChange={(e) => setNewVendorPhone(e.target.value)} inputMode="tel" />
+              </div>
+              <div className="form-field">
+                <label>{t.common.email}</label>
+                <input value={newVendorEmail} onChange={(e) => setNewVendorEmail(e.target.value)} type="email" />
+              </div>
+              <div className="form-field">
+                <label>{t.common.taxNumber}</label>
+                <input value={newVendorTax} onChange={(e) => setNewVendorTax(e.target.value)} />
               </div>
               <div style={{ display: "flex", gap: 8, marginTop: 14 }}>
                 <button className="btn" type="submit" disabled={savingVendor}>
