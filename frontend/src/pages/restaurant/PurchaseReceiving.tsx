@@ -30,11 +30,10 @@ export default function PurchaseReceivingPage() {
   const [lines, setLines] = useState<ReceiveInventoryPurchaseLineInput[]>([emptyLine()]);
 
   const [showNewVendor, setShowNewVendor] = useState(false);
+  const orNull = (v?: string) => (v && v.trim() ? v.trim() : null);
   const [newVendorName, setNewVendorName] = useState("");
-  const [newVendorNameEn, setNewVendorNameEn] = useState("");
-  const [newVendorPhone, setNewVendorPhone] = useState("");
-  const [newVendorEmail, setNewVendorEmail] = useState("");
-  const [newVendorTax, setNewVendorTax] = useState("");
+  const [nv, setNv] = useState<Record<string, string>>({});
+  const setNvField = (k: string, v: string) => setNv((f) => ({ ...f, [k]: v }));
   const [newVendorError, setNewVendorError] = useState<string | null>(null);
   const [savingVendor, setSavingVendor] = useState(false);
   const vendorCodeGenRef = useRef<() => string>(() => "");
@@ -75,10 +74,7 @@ export default function PurchaseReceivingPage() {
   function openNewVendor() {
     vendorCodeGenRef.current = makeSequentialCodeGenerator(vendors.map((v) => v.code));
     setNewVendorName("");
-    setNewVendorNameEn("");
-    setNewVendorPhone("");
-    setNewVendorEmail("");
-    setNewVendorTax("");
+    setNv({});
     setNewVendorError(null);
     setShowNewVendor(true);
   }
@@ -91,10 +87,19 @@ export default function PurchaseReceivingPage() {
       const res = await PurchasingApi.createVendor({
         code: vendorCodeGenRef.current(),
         nameAr: newVendorName,
-        nameEn: newVendorNameEn.trim() || newVendorName,
-        phone: newVendorPhone.trim() || null,
-        email: newVendorEmail.trim() || null,
-        taxRegistrationNumber: newVendorTax.trim() || null,
+        nameEn: (nv.nameEn ?? "").trim() || newVendorName,
+        phone: orNull(nv.phone),
+        email: orNull(nv.email),
+        taxRegistrationNumber: orNull(nv.tax),
+        contactPerson: orNull(nv.contactPerson),
+        mobile: orNull(nv.mobile),
+        address: orNull(nv.address),
+        city: orNull(nv.city),
+        commercialRegisterNumber: orNull(nv.commercialRegister),
+        paymentTermsDays: Number(nv.paymentTermsDays) || 0,
+        bankName: orNull(nv.bankName),
+        bankAccountNumber: orNull(nv.bankAccount),
+        notes: orNull(nv.notes),
       });
       setVendors((prev) => [...prev, res.data]);
       setVendorId(res.data.id);
@@ -278,19 +283,55 @@ export default function PurchaseReceivingPage() {
               </div>
               <div className="form-field">
                 <label>{t.common.nameEn}</label>
-                <input value={newVendorNameEn} onChange={(e) => setNewVendorNameEn(e.target.value)} />
+                <input value={nv.nameEn ?? ""} onChange={(e) => setNvField("nameEn", e.target.value)} />
               </div>
               <div className="form-field">
-                <label>{t.common.phone}</label>
-                <input value={newVendorPhone} onChange={(e) => setNewVendorPhone(e.target.value)} inputMode="tel" />
-              </div>
-              <div className="form-field">
-                <label>{t.common.email}</label>
-                <input value={newVendorEmail} onChange={(e) => setNewVendorEmail(e.target.value)} type="email" />
+                <label>{t.purchasing.partyCommercialRegister}</label>
+                <input value={nv.commercialRegister ?? ""} onChange={(e) => setNvField("commercialRegister", e.target.value)} />
               </div>
               <div className="form-field">
                 <label>{t.common.taxNumber}</label>
-                <input value={newVendorTax} onChange={(e) => setNewVendorTax(e.target.value)} />
+                <input value={nv.tax ?? ""} onChange={(e) => setNvField("tax", e.target.value)} />
+              </div>
+              <div className="form-field">
+                <label>{t.purchasing.partyContactPerson}</label>
+                <input value={nv.contactPerson ?? ""} onChange={(e) => setNvField("contactPerson", e.target.value)} />
+              </div>
+              <div className="form-field">
+                <label>{t.common.phone}</label>
+                <input value={nv.phone ?? ""} onChange={(e) => setNvField("phone", e.target.value)} inputMode="tel" />
+              </div>
+              <div className="form-field">
+                <label>{t.purchasing.partyMobile}</label>
+                <input value={nv.mobile ?? ""} onChange={(e) => setNvField("mobile", e.target.value)} inputMode="tel" />
+              </div>
+              <div className="form-field">
+                <label>{t.common.email}</label>
+                <input value={nv.email ?? ""} onChange={(e) => setNvField("email", e.target.value)} type="email" />
+              </div>
+              <div className="form-field">
+                <label>{t.purchasing.partyAddress}</label>
+                <input value={nv.address ?? ""} onChange={(e) => setNvField("address", e.target.value)} />
+              </div>
+              <div className="form-field">
+                <label>{t.purchasing.partyCity}</label>
+                <input value={nv.city ?? ""} onChange={(e) => setNvField("city", e.target.value)} />
+              </div>
+              <div className="form-field">
+                <label>{t.purchasing.partyPaymentTermsDays}</label>
+                <input value={nv.paymentTermsDays ?? ""} onChange={(e) => setNvField("paymentTermsDays", e.target.value)} type="number" min={0} />
+              </div>
+              <div className="form-field">
+                <label>{t.purchasing.partyBankName}</label>
+                <input value={nv.bankName ?? ""} onChange={(e) => setNvField("bankName", e.target.value)} />
+              </div>
+              <div className="form-field">
+                <label>{t.purchasing.partyBankAccount}</label>
+                <input value={nv.bankAccount ?? ""} onChange={(e) => setNvField("bankAccount", e.target.value)} />
+              </div>
+              <div className="form-field">
+                <label>{t.common.notes}</label>
+                <input value={nv.notes ?? ""} onChange={(e) => setNvField("notes", e.target.value)} />
               </div>
               <div style={{ display: "flex", gap: 8, marginTop: 14 }}>
                 <button className="btn" type="submit" disabled={savingVendor}>
