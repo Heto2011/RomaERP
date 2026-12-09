@@ -20,6 +20,7 @@ using RomaERP.Infrastructure.Tenancy;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+builder.Services.AddResponseCaching(); // required by [ResponseCache(VaryByQueryKeys)] on the public reviews endpoint
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
 {
@@ -239,6 +240,7 @@ app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.UseHttpsRedirection();
 
 app.UseCors("Frontend");
+app.UseResponseCaching(); // after CORS, per the ASP.NET Core ordering rule
 
 app.UseMiddleware<TenantResolutionMiddleware>();
 
