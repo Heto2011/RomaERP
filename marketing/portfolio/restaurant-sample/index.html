@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مطعم الميناء — سمك ومأكولات بحرية</title>
+<meta name="description" content="سمك وجمبري طازة، مشوي على الفحم، في قلب إسكندرية. شوف المنيو واحجز طاولتك من الموبايل.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sea:#0e3b43; --sea-2:#14525c; --ink:#0b2328; --foam:#f1f6f4; --foam-2:#e3ede9;
+  --lemon:#f2c230; --coral:#e4572e; --muted:#5b7479; --line:#cfdcd8;
+  --display:"Reem Kufi","Almarai",sans-serif; --body:"Almarai","Segoe UI",Tahoma,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--foam);color:var(--ink);line-height:1.8;font-size:16px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
+
+/* ribbon: this is a sample */
+.sample{background:var(--ink);color:#bcd2cf;text-align:center;font-size:12px;padding:4px 12px}
+
+header{position:sticky;top:0;z-index:20;background:var(--sea);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.brand{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.2px;display:flex;align-items:center;gap:10px}
+.brand svg{width:30px;height:30px}
+nav.links{display:none;gap:22px;font-size:14px;color:#cfe3e0}
+nav.links a:hover{color:var(--lemon)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:10px 20px;font-weight:800;font-size:15px;border:0;cursor:pointer;font-family:var(--body)}
+.btn-lemon{background:var(--lemon);color:var(--ink)}
+.btn-lemon:hover{background:#ffd24a}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.btn-ghost:hover{border-color:var(--lemon);color:var(--lemon)}
+
+.hero{background:var(--sea);color:#fff;position:relative;overflow:hidden;padding:56px 0 110px}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{font-size:13px;color:var(--lemon);font-weight:800;letter-spacing:.6px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,8vw,64px);line-height:1.2;margin:10px 0 14px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--lemon)}
+.hero p{max-width:34em;color:#cfe3e0;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;color:#b5d0cc;font-size:14px}
+.facts b{color:#fff}
+.waves{position:absolute;inset-inline:0;bottom:-1px;line-height:0;z-index:1}
+.waves svg{display:block;width:100%;height:70px}
+
+section{padding:48px 0}
+h2{font-family:var(--body);font-weight:800;font-size:clamp(26px,5vw,38px);color:var(--sea);margin-bottom:6px;text-wrap:balance}
+.lead{color:var(--muted);max-width:36em}
+
+/* menu */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;color:var(--sea);border-radius:999px;padding:8px 18px;font-weight:800;font-size:14px;cursor:pointer;font-family:var(--body)}
+.tab[aria-selected="true"]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.menu{display:grid;gap:0;margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px 18px}
+.item{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.item:last-child{border-bottom:0}
+.item h3{font-size:17px;font-weight:800}
+.item .price{font-weight:800;color:var(--coral);font-variant-numeric:tabular-nums;white-space:nowrap}
+.item p{grid-column:1/-1;color:var(--muted);font-size:14px;line-height:1.7}
+.tag{display:inline-block;background:var(--lemon);color:var(--ink);font-size:11px;font-weight:800;border-radius:6px;padding:0 7px;margin-inline-start:8px;vertical-align:middle}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* how it works */
+.band{background:var(--foam-2)}
+.steps{display:grid;gap:14px;margin-top:20px}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.step b{display:block;color:var(--sea);font-size:18px;font-weight:800}
+.step span{color:var(--muted);font-size:14px}
+
+/* reservation */
+.book{display:grid;gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+form{display:grid;gap:12px}
+label{font-weight:800;font-size:14px;display:grid;gap:4px}
+input,select{font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--foam);color:var(--ink);width:100%}
+input:focus,select:focus{border-color:var(--sea);outline:none;box-shadow:0 0 0 3px rgba(242,194,48,.45)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.info dl{display:grid;gap:12px}
+.info dt{font-weight:800;color:var(--sea)}
+.info dd{color:var(--muted)}
+.map{margin-top:14px;border-radius:14px;height:150px;background:
+  linear-gradient(90deg,transparent 49%,var(--line) 49% 51%,transparent 51%),
+  linear-gradient(0deg,transparent 49%,var(--line) 49% 51%,transparent 51%),var(--foam-2);
+  background-size:60px 60px;display:grid;place-items:center;color:var(--sea);font-weight:800;position:relative}
+.map i{width:16px;height:16px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 8px rgba(228,87,46,.2);display:block}
+
+footer{background:var(--ink);color:#9db7b4;padding:28px 0 90px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer b{color:#fff}
+
+/* sticky mobile call bar */
+.dock{position:fixed;inset-inline:0;bottom:0;z-index:30;background:var(--ink);padding:10px 12px;display:flex;gap:10px;border-top:1px solid rgba(255,255,255,.1)}
+.dock .btn{flex:1}
+.dock .btn-call{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+
+@media(min-width:760px){
+  nav.links{display:flex}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .book{grid-template-columns:1.1fr .9fr}
+  .menu{grid-template-columns:1fr 1fr;column-gap:40px}
+  .dock{display:none}
+  footer{padding-bottom:28px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="sample">نموذج تصميم تجريبي — الأسماء والأسعار والصور من خيال المصمم</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="مطعم الميناء">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 17c4-7 11-9 17-6l5-5v6l5 3-5 3v6l-5-5c-6 3-13 1-17-2z" fill="#f2c230"/><circle cx="9" cy="15" r="1.6" fill="#0e3b43"/></svg>
+      مطعم الميناء
+    </a>
+    <nav class="links" aria-label="التنقل">
+      <a href="#menu">المنيو</a><a href="#how">إزاي تطلب</a><a href="#book">احجز</a><a href="#visit">مواعيدنا</a>
+    </nav>
+    <a class="btn btn-lemon" href="#book">احجز طاولة</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">سمك ومأكولات بحرية · إسكندرية</div>
+      <h1>سمك طازة <em>من الميناء</em> لحد طاولتك</h1>
+      <p>بنشتري السمك كل صبح من سوق الميناء، ونشويه على الفحم قدامك. بدون تجميد، وبدون مبالغة في الأسعار.</p>
+      <div class="cta">
+        <a class="btn btn-lemon" href="#menu">شوف المنيو</a>
+        <a class="btn btn-ghost" href="https://wa.me/201000000000?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2" target="_blank" rel="noopener">واتساب</a>
+      </div>
+      <div class="facts"><span><b>12 ظهرًا — 1 بعد منتصف الليل</b> كل يوم</span><span><b>توصيل</b> في نطاق 6 كم</span><span><b>حجز</b> بدون عربون</span></div>
+    </div>
+    <div class="waves" aria-hidden="true"><svg viewBox="0 0 1200 70" preserveAspectRatio="none"><path d="M0 40c150-40 300 40 450 0s300-40 450 0 200 30 300 10v20H0z" fill="#f1f6f4"/></svg></div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <h2>المنيو</h2>
+      <p class="lead">الأسعار بالجنيه المصري. السمك بيتوزن قدامك لو طلبت بالكيلو.</p>
+      <div class="tabs" role="tablist" aria-label="أقسام المنيو"></div>
+      <div class="menu" id="menuList" role="tabpanel" aria-live="polite"></div>
+      <p class="note">الأسعار شاملة الضريبة. لأي حساسية أكل، قول للويتر قبل ما تطلب.</p>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <h2>إزاي تطلب</h2>
+      <div class="steps">
+        <div class="step"><b>اختار من المنيو</b><span>شوف الأصناف والأسعار من موبايلك قبل ما توصل.</span></div>
+        <div class="step"><b>احجز طاولتك</b><span>املا الفورم تحت، ويوصلنا الحجز على واتساب في ثواني.</span></div>
+        <div class="step"><b>تعالى واستمتع</b><span>الطاولة هتكون جاهزة، والسمك طازة زي ما اتفقنا.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap book">
+      <div class="card">
+        <h2>احجز طاولة</h2>
+        <p class="lead" style="margin-bottom:14px">الحجز بيوصلنا على واتساب، وبنرد عليك للتأكيد.</p>
+        <form id="bookForm">
+          <label>الاسم<input name="name" required autocomplete="name"></label>
+          <div class="row">
+            <label>اليوم<input type="date" name="date" required></label>
+            <label>الساعة<input type="time" name="time" required value="20:00"></label>
+          </div>
+          <label>عدد الأشخاص
+            <select name="guests"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10 أو أكتر</option></select>
+          </label>
+          <button class="btn btn-lemon" type="submit">ابعت الحجز على واتساب</button>
+        </form>
+      </div>
+      <div class="card info" id="visit">
+        <h2>تعالى زورنا</h2>
+        <dl>
+          <div><dt>العنوان</dt><dd>شارع الكورنيش، بجوار ميناء الصيد، الإسكندرية</dd></div>
+          <div><dt>المواعيد</dt><dd>كل يوم من 12 ظهرًا لحد 1 بعد منتصف الليل</dd></div>
+          <div><dt>التليفون</dt><dd dir="ltr" style="text-align:right">0100 000 0000</dd></div>
+        </dl>
+        <div class="map" role="img" aria-label="مكان المطعم على الخريطة"><i></i></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>مطعم الميناء</b> — سمك ومأكولات بحرية</span>
+    <span>تصميم الموقع: [اسمك / اسم الاستوديو]</span>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="btn btn-call" href="tel:+201000000000">اتصل</a>
+  <a class="btn btn-lemon" href="#book">احجز طاولة</a>
+</div>
+
+<script>
+const MENU = {
+  "مشويات السمك": [
+    ["سمك دنيس مشوي", 320, "سمك دنيس طازة على الفحم مع ليمون وسلطة طحينة. السعر للكيلو.", "الأكتر طلبًا"],
+    ["سمك قاروص مشوي", 360, "قاروص كامل مشوي بتتبيلة الحبق والثوم. السعر للكيلو."],
+    ["فيليه سمك مشوي", 210, "شرائح فيليه بدون عظم مع أرز صيادية."],
+    ["سردين مشوي", 140, "سردين إسكندراني مشوي بالكمون والليمون."]
+  ],
+  "جمبري وكاليماري": [
+    ["جمبري جامبو مشوي", 420, "ست حبات جمبري كبيرة بصلصة الثوم والزبدة.", "جديد"],
+    ["جمبري مقلي", 350, "مقرمش من برّه وطري من جوّه، مع صلصة الطرطور."],
+    ["كاليماري مقلي", 240, "حلقات كاليماري ذهبية مع ليمون."],
+    ["طاجن جمبري", 390, "جمبري في صلصة طماطم وفلفل أخضر على النار الهادية."]
+  ],
+  "سلطات وأطباق جانبية": [
+    ["سلطة خضراء", 55, "خيار وطماطم وخس وجرجير."],
+    ["طحينة", 40, ""],
+    ["أرز صيادية", 75, "أرز بالبصل المحمّر وتوابل السمك."],
+    ["بطاطس مقلية", 60, ""]
+  ],
+  "مشروبات": [
+    ["عصير ليمون بالنعناع", 60, ""],
+    ["شاي بالنعناع", 30, ""],
+    ["مياه معدنية", 20, ""],
+    ["قهوة تركي", 40, ""]
+  ]
+};
+const tabs = document.querySelector(".tabs"), list = document.getElementById("menuList");
+const fmt = n => new Intl.NumberFormat("ar-EG").format(n);
+function show(cat){
+  list.innerHTML = MENU[cat].map(([n,p,d,t]) =>
+    `<div class="item"><h3>${n}${t?`<span class="tag">${t}</span>`:""}</h3><span class="price">${fmt(p)} ج</span>${d?`<p>${d}</p>`:""}</div>`).join("");
+  tabs.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.cat === cat));
+}
+Object.keys(MENU).forEach((c,i) => {
+  const b = document.createElement("button");
+  b.className = "tab"; b.type = "button"; b.role = "tab"; b.dataset.cat = c; b.textContent = c;
+  b.addEventListener("click", () => show(c)); tabs.appendChild(b);
+});
+show(Object.keys(MENU)[0]);
+
+const d = document.querySelector('input[type=date]');
+const today = new Date(); d.min = d.value = today.toISOString().slice(0,10);
+document.getElementById("bookForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const msg = `حجز طاولة\nالاسم: ${f.get("name")}\nاليوم: ${f.get("date")}\nالساعة: ${f.get("time")}\nعدد الأشخاص: ${f.get("guests")}`;
+  window.open("https://wa.me/201000000000?text=" + encodeURIComponent(msg), "_blank", "noopener");
+});
+</script>
+</body>
+</html>
