@@ -77,6 +77,35 @@ public class SubscriptionsController : ControllerBase
         return Ok(list);
     }
 
+    private static (DateTime At, int Total, int Active)? _capacityCache;
+
+    /// <summary>How many companies are really in use right now, against the server sizes found by the load test:
+    /// comfortable up to about 12 active companies, raise the server to 4 GB around 15. "Active" = made records and logged in within 7 days.
+    /// Counting opens each company's database, so the answer is cached for 10 minutes.</summary>
+    [HttpGet("capacity")]
+    public async Task<ActionResult> GetCapacity(CancellationToken ct)
+    {
+        var keyCheck = CheckSystemKey();
+        if (keyCheck is not null) return keyCheck;
+
+        var cached = _capacityCache;
+        if (cached is null || DateTime.UtcNow - cached.Value.At > TimeSpan.FromMinutes(10))
+        {
+            int total = 0, active = 0, page = 1;
+            while (true)
+            {
+                var (items, count) = await _billing.GetTenantSubscriptionsPageAsync(null, page, 100, ct);
+                total = count;
+                active += items.Count(i => i.ActivationStatus == "Active");
+                if (page * 100 >= count || items.Count == 0) break;
+                page++;
+            }
+            cached = (DateTime.UtcNow, total, active);
+            _capacityCache = cached;
+        }
+        return Ok(new { totalCompanies = cached.Value.Total, activeCompanies = cached.Value.Active, comfortableUpTo = 12, raiseServerAt = 15, hardCeiling = 25 });
+    }
+
     /// <summary>One page of companies; the total count is returned in the X-Total-Count header.</summary>
     [HttpGet("tenants")]
     public async Task<ActionResult<List<TenantSubscriptionDto>>> GetTenantSubscriptions(

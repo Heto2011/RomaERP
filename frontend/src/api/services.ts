@@ -1102,6 +1102,8 @@ export const SubscriptionsApi = {
     systemApiClient.put(`/system/tenants/${tenantId}/product-scope`, { productScope }, { headers: { "X-System-Key": systemKey.trim() } }),
   changeCompanyCode: (systemKey: string, tenantId: string, newCompanyCode: string) =>
     systemApiClient.put(`/system/tenants/${tenantId}/company-code`, { newCompanyCode }, { headers: { "X-System-Key": systemKey.trim() } }),
+  capacity: (systemKey: string) =>
+    systemApiClient.get<{ totalCompanies: number; activeCompanies: number; comfortableUpTo: number; raiseServerAt: number; hardCeiling: number }>("/system/subscriptions/capacity", { headers: { "X-System-Key": systemKey.trim() } }),
   deleteForever: (systemKey: string, tenantId: string, confirmCompanyCode: string) =>
     systemApiClient.post(`/system/tenants/${tenantId}/delete-forever`, { confirmCompanyCode }, { headers: { "X-System-Key": systemKey.trim() } }),
   setPlan: (systemKey: string, tenantId: string, planId: string) =>

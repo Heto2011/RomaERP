@@ -1,5 +1,6 @@
 import { useState } from "react";
 import SystemTicketsBanner from "../../components/SystemTicketsBanner";
+import CapacityBanner from "../../components/CapacityBanner";
 import SystemKeyInput, { useSystemKey } from "../../components/SystemKeyInput";
 import { SubscriptionsApi, type RenewalDue } from "../../api/services";
 import { ProductScope, SubscriptionStatus, SubscriptionInvoiceStatus, type TenantActivity, type SubscriptionPlan, type TenantSubscription, type SubscriptionInvoice, type BillingRunResult } from "../../api/types";
@@ -281,6 +282,7 @@ export default function SubscriptionsPage() {
       </div>
 
       <SystemTicketsBanner systemKey={systemKey} />
+      <CapacityBanner systemKey={systemKey} />
 
       {error && <div className="alert-error" style={{ marginTop: 16 }}>{error}</div>}
 
