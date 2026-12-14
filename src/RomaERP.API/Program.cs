@@ -274,18 +274,28 @@ static async Task MigrateAllTenantsAsync(IServiceProvider services)
 
     var tenants = await central.Tenants.AsNoTracking().Where(t => t.IsActive).ToListAsync();
 
+    var logger = services.GetRequiredService<ILoggerFactory>().CreateLogger("TenantMigration");
     foreach (var tenant in tenants)
     {
-        using var tenantScope = services.CreateScope();
-        var registry = tenantScope.ServiceProvider.GetRequiredService<ITenantRegistry>();
-        var tenantContext = tenantScope.ServiceProvider.GetRequiredService<TenantContext>();
-        tenantContext.Resolve(tenant, registry.BuildConnectionString(tenant.DatabaseName));
+        // One broken company database (for example one left half-created when the server was overloaded
+        // during sign-up) must not stop the whole system from starting for every other company.
+        try
+        {
+            using var tenantScope = services.CreateScope();
+            var registry = tenantScope.ServiceProvider.GetRequiredService<ITenantRegistry>();
+            var tenantContext = tenantScope.ServiceProvider.GetRequiredService<TenantContext>();
+            tenantContext.Resolve(tenant, registry.BuildConnectionString(tenant.DatabaseName));
 
-        var db = tenantScope.ServiceProvider.GetRequiredService<RomaERP.Infrastructure.Persistence.ApplicationDbContext>();
-        await db.Database.MigrateAsync();
-        await RomaERP.Infrastructure.Persistence.Seed.TenantBaselineSeeder.EnsureFxAccountsAsync(db);
-        await RomaERP.Infrastructure.Persistence.Seed.TenantBaselineSeeder.EnsureUkPayrollAccountsAsync(db);
-        await RomaERP.Infrastructure.Persistence.Seed.TenantBaselineSeeder.EnsureManufacturingAccountsAsync(db);
+            var db = tenantScope.ServiceProvider.GetRequiredService<RomaERP.Infrastructure.Persistence.ApplicationDbContext>();
+            await db.Database.MigrateAsync();
+            await RomaERP.Infrastructure.Persistence.Seed.TenantBaselineSeeder.EnsureFxAccountsAsync(db);
+            await RomaERP.Infrastructure.Persistence.Seed.TenantBaselineSeeder.EnsureUkPayrollAccountsAsync(db);
+            await RomaERP.Infrastructure.Persistence.Seed.TenantBaselineSeeder.EnsureManufacturingAccountsAsync(db);
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Startup migration failed for company {CompanyCode} (database {Database}); the system keeps starting and this company needs a look.", tenant.CompanyCode, tenant.DatabaseName);
+        }
     }
 }
 
