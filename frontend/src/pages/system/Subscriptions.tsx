@@ -183,8 +183,7 @@ export default function SubscriptionsPage() {
     if (!systemKey || !subscriptions) return;
     const targets = subscriptions.filter(isRemovable);
     if (targets.length === 0) { setError("Nothing to remove on this page: no dormant company without an email and a phone."); return; }
-    const typed = prompt(`DELETE FOREVER ${targets.length} companies that never started AND have no email and no phone:\n\n${targets.map((t) => `${t.companyNameEn} (${t.companyCode})`).join("\n")}\n\nThis cannot be undone. Type DELETE to confirm:`);
-    if (typed !== "DELETE") return;
+    if (!confirm(`حذف نهائي لـ ${targets.length} شركة ما بدأتش وملهاش إيميل ولا تليفون:\n\n${targets.map((t) => `${t.companyNameEn} (${t.companyCode})`).join("\n")}\n\nمفيش رجوع بعد الحذف. تأكيد؟`)) return;
     setError(null);
     let failed = 0;
     for (const t of targets) {
@@ -196,11 +195,10 @@ export default function SubscriptionsPage() {
 
   async function handleDeleteForever(s: TenantSubscription) {
     if (!systemKey) return;
-    const typed = prompt(`DELETE FOREVER: "${s.companyNameEn}" — its database, users, subscription, invoices and activity will be erased and CANNOT be recovered.\n\nType the company code (${s.companyCode}) to confirm:`);
-    if (typed === null) return;
+    if (!confirm(`حذف نهائي لشركة "${s.companyNameEn}"؟\n\nقاعدة بياناتها ومستخدميها واشتراكها وفواتيرها هتتمسح ومفيش رجوع. تأكيد؟`)) return;
     setError(null);
     try {
-      await SubscriptionsApi.deleteForever(systemKey, s.tenantId, typed);
+      await SubscriptionsApi.deleteForever(systemKey, s.tenantId, s.companyCode);
       if (activityFor?.tenantId === s.tenantId) { setActivityFor(null); setActivity(null); }
       await loadAll();
     } catch (err) {
