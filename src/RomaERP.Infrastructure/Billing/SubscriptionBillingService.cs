@@ -670,7 +670,7 @@ public class SubscriptionBillingService : ISubscriptionBillingService
         }
     }
 
-    /// <summary>Days a company that never even logged in is kept before the owner may erase it from the console.</summary>
+    /// <summary>Days a company with no invoice and no login is kept before the owner may erase it from the console (by hand, never automatically).</summary>
     public const int DormantDeletionMinDays = 15;
 
     public async Task<bool> IsDormantAndDeletableAsync(Guid tenantId, CancellationToken ct = default)
@@ -687,8 +687,9 @@ public class SubscriptionBillingService : ISubscriptionBillingService
         try
         {
             var act = await ReadTenantActivationAsync(tenant, ct);
-            var records = act.SalesInvoices + act.PurchaseInvoices + act.RestaurantOrders + act.Employees;
-            return ClassifyActivation(act.LastLoginUtc, records, DateTime.UtcNow) == "NeverStarted";
+            // Idle, not "never started": a friend's test company that logged in once and made a few records is still a test.
+            // What protects a real customer is the other two rules: no invoice, and nobody has logged in for 15 days.
+            return act.LastLoginUtc is null || (DateTime.UtcNow - act.LastLoginUtc.Value).TotalDays >= DormantDeletionMinDays;
         }
         catch
         {

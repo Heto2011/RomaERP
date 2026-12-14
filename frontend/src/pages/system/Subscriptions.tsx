@@ -196,7 +196,8 @@ export default function SubscriptionsPage() {
 
   async function handleDeleteForever(s: TenantSubscription) {
     if (!systemKey) return;
-    if (!confirm(`حذف نهائي لشركة "${s.companyNameEn}"؟\n\nقاعدة بياناتها ومستخدميها واشتراكها وفواتيرها هتتمسح ومفيش رجوع. تأكيد؟`)) return;
+    const last = s.lastLoginAtUtc ? new Date(s.lastLoginAtUtc).toLocaleDateString() : "ما دخلتش";
+    if (!confirm(`حذف نهائي لشركة "${s.companyNameEn}"؟\n\nآخر دخول: ${last}\nفواتير مبيعات: ${s.salesInvoiceCount ?? 0}، مشتريات: ${s.purchaseInvoiceCount ?? 0}، موظفين: ${s.employeeCount ?? 0}\n\nقاعدة بياناتها ومستخدميها واشتراكها وفواتيرها هتتمسح ومفيش رجوع. تأكيد؟`)) return;
     setError(null);
     try {
       await SubscriptionsApi.deleteForever(systemKey, s.tenantId, s.companyCode);

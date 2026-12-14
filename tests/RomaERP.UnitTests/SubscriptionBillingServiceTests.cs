@@ -127,7 +127,7 @@ public class SubscriptionBillingServiceTests
     }
 
     [Fact]
-    public async Task IsDormantAndDeletable_OnlyForANeverStartedUnbilledCompanyOlderThanFifteenDays()
+    public async Task IsDormantAndDeletable_OnlyForAnUnbilledCompanyOlderThanFifteenDaysWithNoRecentLogin()
     {
         var central = NewCentral();
         var plan = Plan("essential", 3, 10);
@@ -146,11 +146,11 @@ public class SubscriptionBillingServiceTests
         Assert.True(await service.IsDormantAndDeletableAsync(tenant.Id));               // old, never logged in, nothing made
 
         service.LastLogin = DateTime.UtcNow.AddDays(-3);
-        Assert.False(await service.IsDormantAndDeletableAsync(tenant.Id));              // it logged in once
-        service.LastLogin = null;
-
+        Assert.False(await service.IsDormantAndDeletableAsync(tenant.Id));              // someone logged in 3 days ago: in use
+        service.LastLogin = DateTime.UtcNow.AddDays(-20);
         service.Records = 1;
-        Assert.False(await service.IsDormantAndDeletableAsync(tenant.Id));              // it made something
+        Assert.True(await service.IsDormantAndDeletableAsync(tenant.Id));               // a friend's test: made a record but nobody came back for 20 days
+        service.LastLogin = null;
         service.Records = 0;
 
         service.ReadFails = true;

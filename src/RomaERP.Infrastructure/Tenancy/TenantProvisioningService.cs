@@ -259,7 +259,7 @@ public class TenantProvisioningService : ITenantProvisioningService
     public static void EnsureLegacyTestCompany(Tenant tenant)
     {
         if (tenant.CreatedAtUtc >= LegacyTestCleanupCutoffUtc)
-            throw new ValidationAppException("دي شركة عميل فعلية — مينفعش تتمسح من هنا (الشركة اللي ما دخلتش خالص بعد 15 يوم بس هي اللي بتتمسح من هنا). المسح بيتم بس بعد طلب رسمي من أدمن الشركة على support@romagroup.app، ومن صفحة Data deletion (بيتسجّل فيها إيميل صاحب الطلب ورقم تأكيد).");
+            throw new ValidationAppException("دي شركة عميل فعلية — مينفعش تتمسح من هنا (الشركة اللي ما حدش دخل عليها من 15 يوم أو أكتر وملهاش فواتير اشتراك بس هي اللي بتتمسح من هنا). المسح بيتم بس بعد طلب رسمي من أدمن الشركة على support@romagroup.app، ومن صفحة Data deletion (بيتسجّل فيها إيميل صاحب الطلب ورقم تأكيد).");
     }
 
     public async Task<DataDeletionRecordDto> DeleteTenantPermanentlyAsync(Guid tenantId, string confirmCompanyCode, string processedBy, CancellationToken ct = default, bool allowDormantNewCompany = false)
