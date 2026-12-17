@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتب الأمانة للمحاسبة — دفاترك مظبوطة وضرايبك في ميعادها</title>
+<meta name="description" content="مسك دفاتر وإقرارات ضريبية ورواتب وتأسيس شركات للشركات الصغيرة والمتوسطة. احجز استشارة مجانية من الموبايل.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Tajawal:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#101828; --ink-2:#344054; --muted:#667085; --paper:#f8f9fb; --card:#ffffff; --line:#e1e5ec;
+  --indigo:#3730a3; --indigo-2:#4f46e5; --amber:#f5a623; --soft:#eceefb;
+  --display:"Tajawal","IBM Plex Sans Arabic",sans-serif; --body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.85;font-size:16px;padding-bottom:72px}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.sample{background:var(--ink);color:#aeb7cb;text-align:center;font-size:12px;padding:4px 12px}
+
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.brand{font-family:var(--display);font-weight:900;font-size:21px;display:flex;align-items:center;gap:10px}
+.brand i{width:34px;height:34px;border-radius:9px;background:var(--indigo);display:grid;place-items:center;color:#fff;font-style:normal;font-size:18px;font-weight:900}
+nav{display:none;gap:22px;font-size:14.5px;color:var(--ink-2)}
+nav a:hover{color:var(--indigo)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:11px 20px;font-weight:700;font-size:15px;cursor:pointer}
+.btn-main{background:var(--indigo);color:#fff}
+.btn-main:hover{background:var(--indigo-2)}
+.btn-amber{background:var(--amber);color:var(--ink)}
+.btn-line{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+
+.hero{padding:44px 0 34px}
+.kicker{display:inline-block;background:var(--soft);color:var(--indigo);font-weight:700;font-size:13px;border-radius:999px;padding:2px 14px}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(32px,7.5vw,58px);line-height:1.28;margin:14px 0 12px;text-wrap:balance;max-width:15em}
+h1 em{font-style:normal;color:var(--indigo)}
+.hero p{color:var(--ink-2);max-width:36em;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:30px}
+.stat{background:var(--card);padding:16px 18px}
+.stat b{display:block;font-family:var(--display);font-size:30px;font-weight:900;color:var(--indigo);line-height:1.2;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:14px}
+
+section{padding:40px 0 6px}
+h2{font-family:var(--display);font-weight:900;font-size:clamp(25px,5vw,36px);line-height:1.3}
+.lead{color:var(--muted);margin-top:4px;max-width:36em}
+
+.services{margin-top:18px;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+.svc{display:grid;grid-template-columns:1fr;gap:2px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.svc:last-child{border-bottom:0}
+.svc h3{font-family:var(--display);font-size:20px;font-weight:800}
+.svc p{color:var(--muted);font-size:15px}
+.svc ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:6px}
+.svc li{background:var(--soft);color:var(--indigo);border-radius:8px;padding:0 10px;font-size:13px;font-weight:500}
+
+.plans{display:grid;gap:12px;margin-top:18px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.plan.hot{border:2px solid var(--indigo);box-shadow:0 10px 28px rgba(55,48,163,.14);position:relative}
+.plan .tag{position:absolute;top:-12px;inset-inline-start:18px;background:var(--amber);color:var(--ink);font-weight:700;font-size:12.5px;border-radius:999px;padding:0 12px}
+.plan h3{font-family:var(--display);font-size:22px;font-weight:800}
+.plan .price{font-family:var(--display);font-weight:900;font-size:34px;color:var(--ink);font-variant-numeric:tabular-nums}
+.plan .price small{font-size:14px;color:var(--muted);font-weight:700;margin-inline-start:4px}
+.plan ul{list-style:none;padding:0;display:grid;gap:5px;font-size:15px;color:var(--ink-2);flex:1}
+.plan li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--indigo);margin-inline-end:9px;vertical-align:middle}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+
+.steps{display:grid;gap:12px;margin-top:18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.step b{font-family:var(--display);font-size:19px;display:block}
+.step span{color:var(--muted);font-size:15px}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-top:10px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:inline-start;color:var(--indigo);font-weight:900;font-size:20px;line-height:1.4}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);padding-bottom:12px;font-size:15px}
+
+.book{display:grid;gap:14px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+form{display:grid;gap:12px}
+label{font-weight:700;font-size:14px;display:grid;gap:4px}
+input,select,textarea{font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--indigo);outline:none;box-shadow:0 0 0 3px rgba(79,70,229,.2)}
+.card h3{font-family:var(--display);font-size:20px;margin-bottom:4px}
+.card dl{display:grid;gap:10px;margin-top:6px}
+.card dt{font-weight:700;color:var(--indigo)}
+.card dd{color:var(--muted)}
+
+footer{background:var(--ink);color:#98a2b8;margin-top:40px;padding:26px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+footer b{color:#fff}
+.dock{position:fixed;inset-inline:0;bottom:0;z-index:30;background:var(--ink);padding:10px 14px;display:flex;gap:10px}
+.dock .btn{flex:1}
+
+@media(min-width:760px){
+  nav{display:flex}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .svc{grid-template-columns:240px 1fr;gap:18px;align-items:start}
+  .plans,.steps{grid-template-columns:repeat(3,1fr)}
+  .book{grid-template-columns:1.1fr .9fr}
+  .dock{display:none}
+  body{padding-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="sample">نموذج تصميم تجريبي — الأسماء والأسعار من خيال المصمم</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="مكتب الأمانة للمحاسبة"><i>أ</i>مكتب الأمانة</a>
+    <nav aria-label="التنقل"><a href="#services">الخدمات</a><a href="#plans">الباقات</a><a href="#how">إزاي نشتغل</a><a href="#faq">أسئلة</a></nav>
+    <a class="btn btn-main" href="#book">استشارة مجانية</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <span class="kicker">مكتب محاسبة · القاهرة</span>
+      <h1>دفاترك <em>مظبوطة</em>، وضرايبك في ميعادها</h1>
+      <p>بنمسك دفاتر الشركات الصغيرة والمتوسطة، ونقدّم إقراراتها الضريبية، ونحسب مرتبات موظفيها. وأنت تركّز على شغلك، وتشوف أرقامك كل شهر في تقرير واضح.</p>
+      <div class="cta">
+        <a class="btn btn-main" href="#book">احجز استشارة مجانية</a>
+        <a class="btn btn-line" href="#plans">شوف الباقات</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>+120</b><span>شركة بنمسك دفاترها</span></div>
+        <div class="stat"><b>12 سنة</b><span>خبرة في المحاسبة</span></div>
+        <div class="stat"><b>5 أيام</b><span>لتسليم تقرير الشهر</span></div>
+        <div class="stat"><b>0</b><span>غرامات تأخير على عملائنا</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>خدماتنا</h2>
+      <p class="lead">كل اللي شركتك محتاجاه في المحاسبة والضرايب، في مكان واحد.</p>
+      <div class="services">
+        <div class="svc"><h3>مسك الدفاتر</h3><div><p>نسجّل المبيعات والمشتريات والمصروفات، ونطابق البنك، ونقفل الشهر.</p><ul><li>قيود يومية</li><li>مطابقة بنكية</li><li>ميزان مراجعة</li></ul></div></div>
+        <div class="svc"><h3>الإقرارات الضريبية</h3><div><p>إقرار القيمة المضافة وضريبة الدخل وكشوف المرتبات، في مواعيدها.</p><ul><li>قيمة مضافة</li><li>ضريبة دخل</li><li>خصم وإضافة</li></ul></div></div>
+        <div class="svc"><h3>الرواتب والتأمينات</h3><div><p>حساب المرتبات والتأمينات والضريبة، وكشف جاهز للبنك.</p><ul><li>مسير الرواتب</li><li>تأمينات</li><li>إجازات</li></ul></div></div>
+        <div class="svc"><h3>تأسيس الشركات</h3><div><p>من أول السجل التجاري والبطاقة الضريبية لحد فتح الحساب البنكي.</p><ul><li>سجل تجاري</li><li>بطاقة ضريبية</li><li>عقد تأسيس</li></ul></div></div>
+        <div class="svc"><h3>تقارير ومتابعة</h3><div><p>تقرير شهري فيه الأرباح والمصروفات والسيولة، وجلسة نشرحه فيها.</p><ul><li>قائمة دخل</li><li>مركز مالي</li><li>تدفقات نقدية</li></ul></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans">
+    <div class="wrap">
+      <h2>باقات شهرية بسعر ثابت</h2>
+      <p class="lead">الاشتراك شهري ومن غير عقد طويل، وتقدر تلغي بإخطار قبلها بشهر.</p>
+      <div class="plans">
+        <div class="plan"><h3>مبتدئ</h3><div class="price">1,500<small>ج / شهر</small></div>
+          <ul><li>مسك دفاتر حتى 50 حركة</li><li>تقرير شهري</li><li>إقرار القيمة المضافة</li></ul><a class="btn btn-line" href="#book">ابدأ بالباقة دي</a></div>
+        <div class="plan hot"><span class="tag">الأكتر اختيارًا</span><h3>نمو</h3><div class="price">3,500<small>ج / شهر</small></div>
+          <ul><li>مسك دفاتر حتى 200 حركة</li><li>كل الإقرارات الضريبية</li><li>رواتب حتى 10 موظفين</li><li>جلسة شرح التقرير شهريًا</li></ul><a class="btn btn-main" href="#book">ابدأ بالباقة دي</a></div>
+        <div class="plan"><h3>شركة</h3><div class="price">7,500<small>ج / شهر</small></div>
+          <ul><li>حركات بدون حد</li><li>رواتب حتى 50 موظف</li><li>محاسب مخصص ليك</li><li>تقارير للبنك والمستثمر</li></ul><a class="btn btn-line" href="#book">ابدأ بالباقة دي</a></div>
+      </div>
+      <p class="note">الأسعار تقريبية وبتتحدد بعد معاينة حجم شغلك في الاستشارة المجانية.</p>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>إزاي نشتغل</h2>
+      <div class="steps">
+        <div class="step"><b>استشارة مجانية</b><span>نسمع عن شغلك ونعاين دفاترك الحالية، ونقولك الباقة المناسبة.</span></div>
+        <div class="step"><b>نستلم ونرتّب</b><span>نستلم مستنداتك ونظبط الدفاتر، ونعمل لك وصول آمن على السيستم.</span></div>
+        <div class="step"><b>تقرير كل شهر</b><span>في أول أسبوع بتستلم تقرير واضح، وبتعرف أرباحك ومصروفاتك.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>أسئلة شائعة</h2>
+      <details><summary>أنا عندي دفاتر قديمة متلخبطة، تقدروا تظبطوها؟</summary><p>أيوه. نعاينها في الاستشارة المجانية ونقولك الوقت والتكلفة قبل ما نبدأ.</p></details>
+      <details><summary>هشوف أرقام شركتي بنفسي ولا لازم أستنى التقرير؟</summary><p>بتشوفها في أي وقت عن طريق دخول آمن على السيستم، من الموبايل أو الكمبيوتر.</p></details>
+      <details><summary>لو اتأخرت في تسليم المستندات؟</summary><p>بنفكّرك قبل المواعيد الضريبية بأسبوع. لو التأخير من عندنا، غرامته علينا.</p></details>
+      <details><summary>أقدر أغيّر الباقة؟</summary><p>طبعًا. بتزود أو تنقّص الباقة في أي شهر حسب شغلك.</p></details>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap">
+      <h2>احجز استشارة مجانية</h2>
+      <p class="lead">املا البيانات، ويوصلنا طلبك على واتساب، ونرد عليك في نفس اليوم.</p>
+      <div class="book">
+        <div class="card">
+          <form id="bookForm">
+            <label>الاسم<input name="name" required autocomplete="name"></label>
+            <label>اسم الشركة (اختياري)<input name="company"></label>
+            <label>نوع النشاط
+              <select name="biz"><option>تجارة وتوزيع</option><option>مطعم أو كافيه</option><option>خدمات واستشارات</option><option>مقاولات</option><option>مصنع صغير</option><option>غير ذلك</option></select>
+            </label>
+            <label>تحتاج إيه؟
+              <select name="need"><option>مسك دفاتر</option><option>إقرارات ضريبية</option><option>رواتب وتأمينات</option><option>تأسيس شركة</option><option>مش عارف، عايز استشارة</option></select>
+            </label>
+            <button class="btn btn-main" type="submit">ابعت الطلب على واتساب</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>تواصل معانا</h3>
+          <dl>
+            <div><dt>العنوان</dt><dd>شارع التحرير، الدقي، الجيزة. الدور الثالث</dd></div>
+            <div><dt>المواعيد</dt><dd>السبت للخميس، من 10 ص لحد 6 م</dd></div>
+            <div><dt>التليفون</dt><dd dir="ltr" style="text-align:right">0100 000 0000</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>مكتب الأمانة للمحاسبة</b> — محاسبون قانونيون</span>
+    <span>تصميم الموقع: [اسمك / اسم الاستوديو]</span>
+  </div>
+</footer>
+
+<div class="dock"><a class="btn btn-line" style="color:#fff;border-color:rgba(255,255,255,.3)" href="tel:+201000000000">اتصل</a><a class="btn btn-amber" href="#book">استشارة مجانية</a></div>
+
+<script>
+document.getElementById("bookForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const msg = `طلب استشارة مجانية\nالاسم: ${f.get("name")}\nالشركة: ${f.get("company") || "-"}\nالنشاط: ${f.get("biz")}\nالمطلوب: ${f.get("need")}`;
+  window.open("https://wa.me/201000000000?text=" + encodeURIComponent(msg), "_blank", "noopener");
+});
+</script>
+</body>
+</html>
