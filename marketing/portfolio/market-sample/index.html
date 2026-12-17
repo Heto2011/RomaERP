@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ماركت الحي — طلباتك لحد باب البيت</title>
+<meta name="description" content="بقالة وخضار وفاكهة ومنظفات بأسعار الجملة تقريبًا. اختار طلبك من الموبايل وابعته على واتساب، والتوصيل في نفس اليوم.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14213d; --ink-2:#3b4a6b; --paper:#f6f8fb; --card:#ffffff; --line:#dde3ee;
+  --tag:#ffd23f; --leaf:#1f9d57; --leaf-dark:#15703e; --red:#e63946; --muted:#5d6a85;
+  --display:"Cairo","Almarai",sans-serif; --body:"Almarai","Segoe UI",Tahoma,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.75;font-size:16px;padding-bottom:84px}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.sample{background:var(--ink);color:#b9c4dc;text-align:center;font-size:12px;padding:4px 12px}
+
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.brand{font-family:var(--display);font-weight:900;font-size:23px;color:var(--ink);display:flex;align-items:center;gap:9px}
+.brand i{width:34px;height:34px;border-radius:10px;background:var(--leaf);display:grid;place-items:center}
+.brand i svg{width:20px;height:20px}
+.hours{font-size:13px;color:var(--muted)}
+.hours b{color:var(--leaf-dark)}
+
+.hero{background:var(--ink);color:#fff;padding:34px 0 40px}
+.hero h1{font-family:var(--display);font-weight:900;font-size:clamp(30px,7vw,54px);line-height:1.4;text-wrap:balance}
+.hero h1 mark{background:var(--tag);color:var(--ink);padding:0 12px;border-radius:10px;display:inline-block;line-height:1.35;margin-top:6px}
+.hero p{margin-top:10px;color:#c5d0e8;max-width:34em}
+.search{margin-top:20px;display:flex;gap:8px;max-width:520px}
+.search input{flex:1;font:inherit;padding:13px 16px;border-radius:14px;border:0;background:#fff;color:var(--ink)}
+.perks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:14px;color:#c5d0e8}
+.perks b{color:var(--tag)}
+
+.offers{margin-top:-22px;position:relative;z-index:2}
+.offer-row{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.offer-row::-webkit-scrollbar{display:none}
+.offer{flex:0 0 250px;background:var(--tag);border-radius:18px;padding:16px 18px;color:var(--ink);box-shadow:0 6px 18px rgba(20,33,61,.12)}
+.offer small{font-weight:800;font-size:12px;background:var(--ink);color:#fff;border-radius:6px;padding:0 8px}
+.offer h3{font-family:var(--display);font-size:19px;margin:6px 0 2px;line-height:1.3}
+.offer .was{text-decoration:line-through;color:#5b4a00;font-size:14px}
+.offer .now{font-family:var(--display);font-weight:900;font-size:26px}
+
+section{padding:30px 0 6px}
+h2{font-family:var(--display);font-weight:900;font-size:clamp(22px,4.5vw,32px)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 8px;scrollbar-width:none;position:sticky;top:62px;background:var(--paper);z-index:10}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 16px;font-weight:800;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:8px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:92px;display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:34px;color:rgba(255,255,255,.92)}
+.prod .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px;flex:1}
+.prod h3{font-size:15px;font-weight:800;line-height:1.4}
+.prod .unit{font-size:12.5px;color:var(--muted)}
+.price{font-family:var(--display);font-weight:900;font-size:20px;color:var(--ink);margin-top:auto;padding-top:4px;font-variant-numeric:tabular-nums}
+.price s{font-weight:700;font-size:13px;color:var(--muted);margin-inline-start:6px}
+.price span{font-size:13px;font-weight:700;margin-inline-start:3px}
+.add{margin-top:8px;border:0;border-radius:12px;background:var(--leaf);color:#fff;font-weight:800;padding:9px;cursor:pointer;font-size:15px}
+.add:hover{background:var(--leaf-dark)}
+.qty{margin-top:8px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;border-radius:12px;background:var(--paper);border:1.5px solid var(--leaf)}
+.qty button{border:0;background:transparent;font-size:22px;font-weight:900;color:var(--leaf-dark);height:38px;cursor:pointer}
+.qty b{text-align:center;font-family:var(--display)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:28px 0}
+
+.info{display:grid;gap:12px;margin-top:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.box h3{font-family:var(--display);font-size:19px;margin-bottom:4px}
+.box p{color:var(--muted);font-size:15px}
+
+footer{background:var(--ink);color:#9fb0d0;margin-top:36px;padding:26px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+footer b{color:#fff}
+
+.cartbar{position:fixed;inset-inline:0;bottom:0;z-index:40;background:var(--ink);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:12px;border-top:1px solid rgba(255,255,255,.12);transform:translateY(0)}
+.cartbar .sum{flex:1;line-height:1.3}
+.cartbar .sum small{display:block;color:#aeb9d3;font-size:12.5px}
+.cartbar .sum b{font-family:var(--display);font-size:20px}
+.cartbar button{border:0;border-radius:14px;background:var(--tag);color:var(--ink);font-weight:800;font-size:15.5px;padding:12px 18px;cursor:pointer}
+.cartbar button:disabled{opacity:.45;cursor:not-allowed}
+
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(10,18,36,.55);display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.panel{background:var(--card);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px}
+.panel h2{font-size:22px;margin-bottom:8px}
+.line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.line b{font-family:var(--display);white-space:nowrap}
+.panel label{display:grid;gap:4px;font-weight:800;font-size:14px;margin-top:12px}
+.panel input,.panel textarea{font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);width:100%}
+.panel .total{display:flex;justify-content:space-between;font-family:var(--display);font-weight:900;font-size:21px;margin-top:12px}
+.panel .go{margin-top:14px;width:100%;border:0;border-radius:14px;background:var(--leaf);color:#fff;font-weight:800;font-size:16.5px;padding:14px;cursor:pointer}
+.panel .close{float:inline-start;border:0;background:var(--paper);border-radius:10px;padding:6px 12px;font-weight:800;cursor:pointer;color:var(--ink)}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}
+
+@media(min-width:760px){
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .info{grid-template-columns:repeat(3,1fr)}
+  .offer{flex-basis:290px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="sample">نموذج تصميم تجريبي — الأسماء والأسعار من خيال المصمم</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="ماركت الحي">
+      <i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg></i>
+      ماركت الحي
+    </a>
+    <div class="hours"><b>مفتوح</b> من 8 ص لحد 12 م</div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1>طلبات البيت <mark>في نفس اليوم</mark></h1>
+      <p>بقالة وخضار وفاكهة وألبان ومنظفات. اختار اللي محتاجه، وابعت الطلب على واتساب، ونوصلهولك.</p>
+      <div class="search"><input id="q" type="search" placeholder="دوّر على صنف... (أرز، زيت، لبن)" aria-label="بحث عن صنف"></div>
+      <div class="perks"><span><b>توصيل مجاني</b> لو الطلب فوق 400 ج</span><span><b>الدفع</b> عند الاستلام</span><span><b>أسعار</b> متحدّثة كل يوم</span></div>
+    </div>
+  </section>
+
+  <section class="offers">
+    <div class="wrap"><div class="offer-row" id="offers"></div></div>
+  </section>
+
+  <section id="shop">
+    <div class="wrap">
+      <h2>اختار طلبك</h2>
+      <div class="chips" id="chips" role="group" aria-label="الأقسام"></div>
+      <div class="grid" id="grid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>معلومات التوصيل</h2>
+      <div class="info">
+        <div class="box"><h3>مناطق التوصيل</h3><p>مدينة نصر، التجمع، مصر الجديدة، ومناطق قريبة. اسأل لو منطقتك مش موجودة.</p></div>
+        <div class="box"><h3>الحد الأدنى</h3><p>أقل طلب 150 ج. التوصيل مجاني فوق 400 ج، وتحتها 25 ج.</p></div>
+        <div class="box"><h3>العنوان</h3><p>شارع الخمسين، بجوار صيدلية المحطة، القاهرة. تليفون: <span dir="ltr">0100 000 0000</span></p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>ماركت الحي</b> — بقالة وخضار ومنظفات</span>
+    <span>تصميم الموقع: [اسمك / اسم الاستوديو]</span>
+  </div>
+</footer>
+
+<div class="cartbar" id="cartbar">
+  <div class="sum"><small id="count">السلة فاضية</small><b id="total">0 ج</b></div>
+  <button id="review" disabled>راجع الطلب</button>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle">
+  <div class="panel">
+    <button class="close" id="close" type="button">رجوع</button>
+    <h2 id="stitle">طلبك</h2>
+    <div id="lines"></div>
+    <div class="total"><span>الإجمالي</span><span id="sum">0 ج</span></div>
+    <p class="hint" id="shipnote"></p>
+    <label>الاسم<input id="name" autocomplete="name"></label>
+    <label>العنوان بالتفصيل<textarea id="addr" rows="2"></textarea></label>
+    <button class="go" id="send" type="button">ابعت الطلب على واتساب</button>
+  </div>
+</div>
+
+<script>
+const CATS = {
+  "الكل": "#14213d", "بقالة": "#c77d0a", "خضار وفاكهة": "#1f9d57", "ألبان وبيض": "#2d7fb8", "منظفات": "#7a4fd0", "مشروبات": "#d6455a"
+};
+const P = [
+  ["أرز مصري", "بقالة", "1 كيلو", 38, 0], ["سكر", "بقالة", "1 كيلو", 32, 0], ["زيت عباد الشمس", "بقالة", "1 لتر", 78, 90],
+  ["مكرونة", "بقالة", "400 جم", 14, 0], ["شاي ناعم", "بقالة", "250 جم", 62, 0], ["عدس أصفر", "بقالة", "500 جم", 36, 0],
+  ["طماطم", "خضار وفاكهة", "1 كيلو", 16, 0], ["بطاطس", "خضار وفاكهة", "1 كيلو", 18, 0], ["خيار", "خضار وفاكهة", "1 كيلو", 14, 0],
+  ["موز", "خضار وفاكهة", "1 كيلو", 32, 38], ["برتقال", "خضار وفاكهة", "1 كيلو", 22, 0], ["تفاح", "خضار وفاكهة", "1 كيلو", 55, 0],
+  ["لبن كامل الدسم", "ألبان وبيض", "1 لتر", 36, 0], ["بيض أبيض", "ألبان وبيض", "30 بيضة", 135, 150], ["جبنة رومي", "ألبان وبيض", "250 جم", 70, 0],
+  ["زبادي", "ألبان وبيض", "170 جم", 9, 0], ["مسحوق غسيل", "منظفات", "2 كيلو", 125, 140], ["سائل أطباق", "منظفات", "750 مل", 42, 0],
+  ["مناديل", "منظفات", "عبوة 5", 48, 0], ["كلور", "منظفات", "1 لتر", 22, 0], ["مياه معدنية", "مشروبات", "عبوة 6 × 1.5 لتر", 54, 0],
+  ["عصير برتقال", "مشروبات", "1 لتر", 38, 0], ["مشروب غازي", "مشروبات", "2.25 لتر", 36, 0], ["قهوة تركي", "مشروبات", "200 جم", 82, 0]
+].map(([name, cat, unit, price, was], i) => ({ id: i, name, cat, unit, price, was }));
+
+const cart = new Map(); let cat = "الكل", term = "";
+const $ = (s) => document.querySelector(s), fmt = (n) => new Intl.NumberFormat("ar-EG").format(n);
+const chips = $("#chips"), grid = $("#grid");
+
+Object.keys(CATS).forEach((c) => {
+  const b = document.createElement("button"); b.className = "chip"; b.type = "button"; b.textContent = c;
+  b.setAttribute("aria-pressed", c === cat); b.onclick = () => { cat = c; chips.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", x.textContent === c)); render(); };
+  chips.appendChild(b);
+});
+
+$("#offers").innerHTML = P.filter((p) => p.was).slice(0, 4).map((p) =>
+  `<div class="offer"><small>عرض اليوم</small><h3>${p.name} ${p.unit}</h3><span class="was">${fmt(p.was)} ج</span> <span class="now">${fmt(p.price)} ج</span></div>`).join("");
+
+function render() {
+  const items = P.filter((p) => (cat === "الكل" || p.cat === cat) && p.name.includes(term.trim()));
+  grid.innerHTML = items.length ? items.map((p) => {
+    const q = cart.get(p.id) || 0;
+    return `<article class="prod"><div class="thumb" style="background:${CATS[p.cat]}">${p.name[0]}</div><div class="body">
+      <h3>${p.name}</h3><span class="unit">${p.unit}</span>
+      <div class="price">${fmt(p.price)}<span>ج</span>${p.was ? `<s>${fmt(p.was)}</s>` : ""}</div>
+      ${q ? `<div class="qty"><button data-d="1" data-id="${p.id}" aria-label="زيادة ${p.name}">+</button><b>${fmt(q)}</b><button data-d="-1" data-id="${p.id}" aria-label="نقص ${p.name}">−</button></div>`
+          : `<button class="add" data-d="1" data-id="${p.id}">ضيف للسلة</button>`}
+    </div></article>`; }).join("") : `<p class="empty">مفيش صنف بالاسم ده. جرّب كلمة تانية أو ابعتلنا على واتساب وإحنا نوفّره.</p>`;
+  const n = [...cart.values()].reduce((a, b) => a + b, 0), t = total();
+  $("#count").textContent = n ? `${fmt(n)} صنف في السلة` : "السلة فاضية";
+  $("#total").textContent = `${fmt(t)} ج`; $("#review").disabled = !n;
+}
+const total = () => [...cart].reduce((s, [id, q]) => s + P[id].price * q, 0);
+grid.addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-id]"); if (!b) return;
+  const id = +b.dataset.id, q = (cart.get(id) || 0) + +b.dataset.d;
+  q > 0 ? cart.set(id, q) : cart.delete(id); render();
+});
+$("#q").addEventListener("input", (e) => { term = e.target.value; render(); });
+
+const sheet = $("#sheet");
+const SHIP = (t) => (t >= 400 ? 0 : 25);
+$("#review").onclick = () => {
+  $("#lines").innerHTML = [...cart].map(([id, q]) => `<div class="line"><span>${P[id].name} × ${fmt(q)}</span><b>${fmt(P[id].price * q)} ج</b></div>`).join("");
+  const t = total(), s = SHIP(t);
+  $("#sum").textContent = `${fmt(t + s)} ج`;
+  $("#shipnote").textContent = t < 150 ? "أقل طلب 150 ج. ضيف أصناف عشان نقدر نوصّل." : s ? `شامل التوصيل 25 ج. التوصيل مجاني فوق 400 ج.` : "التوصيل مجاني.";
+  $("#send").disabled = t < 150; $("#send").style.opacity = t < 150 ? .45 : 1;
+  sheet.classList.add("open");
+};
+$("#close").onclick = () => sheet.classList.remove("open");
+sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.classList.remove("open"); });
+$("#send").onclick = () => {
+  if (total() < 150) return;
+  const lines = [...cart].map(([id, q]) => `• ${P[id].name} (${P[id].unit}) × ${q} = ${P[id].price * q} ج`).join("\n");
+  const t = total(), s = SHIP(t);
+  const msg = `طلب جديد\n${lines}\nالتوصيل: ${s ? s + " ج" : "مجاني"}\nالإجمالي: ${t + s} ج\nالاسم: ${$("#name").value || "-"}\nالعنوان: ${$("#addr").value || "-"}\nالدفع عند الاستلام`;
+  window.open("https://wa.me/201000000000?text=" + encodeURIComponent(msg), "_blank", "noopener");
+};
+render();
+</script>
+</body>
+</html>
