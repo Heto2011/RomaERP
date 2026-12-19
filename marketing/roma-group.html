@@ -51,6 +51,8 @@
   .card:hover{transform:translateY(-2px); border-color:rgba(255,255,255,.3);}
   .card.featured{background:rgba(200,134,46,.14); border-color:rgba(200,134,46,.4); color:#c8862e;}
   .card.erp{background:rgba(15,92,75,.26); border-color:rgba(95,208,161,.36); color:#5fd0a1;}
+  .card.pos{background:rgba(217,79,51,.16); border-color:rgba(217,79,51,.46); color:#f0745a;}
+  .card.acct{background:rgba(47,111,219,.16); border-color:rgba(47,111,219,.46); color:#6c9cf0;}
   .card.ai{background:rgba(45,212,191,.14); border-color:rgba(45,212,191,.42); color:#2dd4bf;}
   .card.tools{background:rgba(167,139,250,.14); border-color:rgba(167,139,250,.42); color:#a78bfa;}
   .card-art{position:absolute; z-index:-1; inset-inline-end:-22px; bottom:-22px; width:160px; height:160px; opacity:.27; pointer-events:none;}
@@ -111,9 +113,27 @@
         </svg>
         <div class="badge" style="background:var(--primary);">ERP</div>
         <div class="card-title">RomaERP</div>
-        <div class="card-desc" data-i18n="erpDesc">محاسبة، مبيعات، مخزون، وتقارير — نظام إدارة أعمال متكامل بالذكاء الاصطناعي</div>
+        <div class="card-desc" data-i18n="erpDesc">النظام الكامل: محاسبة ومبيعات ومخزون وكاشير وموارد بشرية، كلهم مربوطين ببعض</div>
         <div class="card-tags"><span data-i18n="erpT1">محاسبة</span><span data-i18n="erpT2">مبيعات ومخزون</span><span data-i18n="erpT3">كاشير POS</span><span data-i18n="erpT4">فاتورة إلكترونية</span><span data-i18n="erpT5">ذكاء اصطناعي</span></div>
         <div class="card-cta" style="color:#5fd0a1;" data-i18n="erpCta">شغال حاليًا ←</div>
+      </a>
+
+      <a href="roma-pos.html" class="card pos">
+        <svg class="card-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v10H3z"/><circle cx="12" cy="12" r="2.6"/></svg>
+        <div class="badge" style="background:#d94f33;">POS</div>
+        <div class="card-title">Roma POS</div>
+        <div class="card-desc" data-i18n="posDesc">كاشير ومطاعم ومخزون — نسخة مجانية تبدأ بيها النهاردة</div>
+        <div class="card-tags"><span data-i18n="posT1">كاشير</span><span data-i18n="posT2">مخزون ووصفات</span><span data-i18n="posT3">مشتريات</span></div>
+        <div class="card-cta" style="color:#f0745a;" data-i18n="posCta">ابدأ مجانًا ←</div>
+      </a>
+
+      <a href="roma-accounting.html" class="card acct">
+        <svg class="card-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 13h6M9 17h6"/></svg>
+        <div class="badge" style="background:#2f6fdb;">ACC</div>
+        <div class="card-title">Roma Accounting</div>
+        <div class="card-desc" data-i18n="accDesc">فواتير وقيود وتقارير مالية جاهزة — نسخة مجانية بدون مدة تجربة</div>
+        <div class="card-tags"><span data-i18n="accT1">فواتير</span><span data-i18n="accT2">قيود</span><span data-i18n="accT3">قوائم مالية</span></div>
+        <div class="card-cta" style="color:#6c9cf0;" data-i18n="accCta">ابدأ مجانًا ←</div>
       </a>
 
       <a href="roma-hr.html" class="card featured">
@@ -171,7 +191,7 @@
 <script>
   SiteLang.apply({
   "@title": "Roma Group — products to run your business",
-  "@description": "Roma Group brings our products together: Roma HR for people management, RomaERP for accounting and business operations, plus Roma Tools. Pick the product your business needs.",
+  "@description": "Roma Group brings our products together: RomaERP for the full business, Roma POS for cashier and inventory, Roma Accounting for your books and Roma HR for people management, plus Roma Tools. Pick the product your business needs.",
   "@ogTitle": "Roma Group — three tools, one company you can trust",
   "@ogDescription": "Pick the product you need today — each one works on its own, and you can combine them whenever you like.",
   "navProducts": "Products",
@@ -187,13 +207,23 @@
   "hrT2": "Automatic payroll",
   "hrT3": "Leave &amp; requests",
   "hrCta": "Try it now →",
-  "erpDesc": "Accounting, sales, inventory and reports — a complete AI-powered business management system",
+  "erpDesc": "The full system: accounting, sales, inventory, cashier and HR, all connected",
   "erpT1": "Accounting",
   "erpT2": "Sales &amp; inventory",
   "erpT3": "POS",
   "erpT4": "E-invoicing",
   "erpT5": "AI",
   "erpCta": "Live now →",
+  "posDesc": "Cashier, restaurant and inventory — a free version you can start with today",
+  "posT1": "Cashier",
+  "posT2": "Stock &amp; recipes",
+  "posT3": "Purchasing",
+  "posCta": "Start free →",
+  "accDesc": "Invoices, journal entries and ready financial reports — a free version with no trial period",
+  "accT1": "Invoices",
+  "accT2": "Entries",
+  "accT3": "Statements",
+  "accCta": "Start free →",
   "toolsDesc": "Small helper tools for your day-to-day operations",
   "toolsCta": "Open the tools →",
   "soon": "Coming soon",

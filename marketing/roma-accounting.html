@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Roma Accounting — محاسبة بسيطة وفواتير وتقارير</title>
+<meta name="description" content="Roma HR بيدير موظفينك بالكامل — تسجيل حضور بالموقع الجغرافي، رواتب تتحسب لوحدها، وطلبات إجازة توافق عليها بضغطة واحدة. ابدأ مجانًا: مستخدم واحد وحتى 10 موظفين، من غير بطاقة بنكية.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Roma Accounting">
+<meta property="og:title" content="Roma Accounting — محاسبة بسيطة وفواتير وتقارير">
+<meta property="og:description" content="فواتير وقيود وتقارير مالية جاهزة لشركتك. ابدأ مجانًا. جزء من Roma Group.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f4ee; --surface:#ffffff; --ink:#1c2620; --border:#e2ddd0;
+    --primary:#0f5c4b; --hr:#2f6fdb; --hr-tint:#e2ecfb; --mint:#5fd0a1;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:"Tajawal","Segoe UI",sans-serif; color:var(--ink); background:var(--bg);}
+  a{text-decoration:none; color:inherit;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px;}
+  .mono{font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums;}
+
+  header{display:flex; align-items:center; justify-content:space-between; padding:20px 0; border-bottom:1px solid var(--border);}
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-mark{width:32px; height:32px; border-radius:9px; background:var(--hr); display:flex; align-items:center; justify-content:center; font-weight:900; color:#ffffff; font-size:13px;}
+  .brand-name{font-weight:900; font-size:18px;}
+  .brand-sub{font-size:11.5px; color:#8a8a86; font-weight:700; border-inline-start:1px solid var(--border); padding-inline-start:10px; margin-inline-start:2px;}
+  .nav-right{display:flex; align-items:center; gap:22px; font-size:14px; font-weight:600; color:#4a5750;}
+  .nav-right a.muted{color:#8a8a86;}
+  .btn{display:inline-block; padding:12px 22px; border-radius:10px; font-weight:800; font-size:14.5px; cursor:pointer; border:none;}
+  .btn-primary{background:var(--hr); color:#ffffff; box-shadow:0 10px 24px -10px rgba(200,134,46,.5);}
+  .btn-ghost{background:var(--surface); border:1px solid var(--border); color:var(--ink);}
+  .btn-nav{background:var(--hr); color:#ffffff; padding:9px 20px; border-radius:999px; font-weight:700; font-size:13.5px;}
+  @media (max-width:640px){ .nav-right span, .nav-right a.muted{display:none;} }
+
+  .hero{display:flex; flex-direction:column; align-items:center; text-align:center; gap:16px; padding:64px 24px 40px;}
+  .eyebrow{display:inline-flex; background:var(--hr-tint); color:var(--hr); border-radius:999px; padding:6px 16px; font-size:12.5px; font-weight:800;}
+  h1{font-size:clamp(28px,4.5vw,42px); font-weight:900; line-height:1.35; max-width:680px;}
+  .lede{font-size:16px; color:#5b665f; max-width:560px; line-height:1.8;}
+  .hero-ctas{display:flex; gap:12px; margin-top:8px; flex-wrap:wrap; justify-content:center;}
+
+  .stats-wrap{padding:20px 24px;}
+  .stats{background:#161e26; border-radius:18px; padding:22px; display:flex; gap:16px; max-width:1000px; margin:0 auto; flex-wrap:wrap;}
+  .stat{flex:1; min-width:160px; background:#1c262f; border-radius:12px; padding:16px;}
+  .stat-label{font-size:12px; color:rgba(255,255,255,.5); font-weight:700;}
+  .stat-value{font-size:26px; font-weight:900; color:#fff; margin-top:6px;}
+  .stat-value.good{color:var(--mint);}
+
+  .features{padding:56px 24px 20px;}
+  .section-title{text-align:center; font-weight:900; font-size:24px; margin-bottom:28px;}
+  .feature-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; max-width:1100px; margin:0 auto;}
+  @media (max-width:900px){ .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  .feature{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px;}
+  .feature-icon{width:38px; height:38px; border-radius:10px; background:var(--hr-tint); color:var(--hr); display:flex; align-items:center; justify-content:center; margin-bottom:10px;}
+  .feature-icon svg{width:19px; height:19px;}
+  .feature-title{font-weight:800; font-size:14.5px; margin-bottom:6px;}
+  .feature-desc{font-size:12.5px; color:#6b756e; line-height:1.7;}
+
+  .pricing{padding:50px 24px 60px; display:flex; justify-content:center;}
+  .price-card{background:var(--surface); border:2px solid var(--hr); border-radius:20px; padding:34px 44px; max-width:420px; width:100%; text-align:center;}
+  .price-tag{font-size:13px; font-weight:800; color:var(--hr);}
+  .price-num{display:flex; align-items:baseline; justify-content:center; gap:6px; margin:14px 0;}
+  .price-num .n{font-size:40px; font-weight:900;}
+  .price-num .u{font-size:14px; color:#6b756e;}
+  .price-note{font-size:13px; color:#6b756e; margin-bottom:20px;}
+
+  .reviews{padding:10px 24px 50px;} .reviews-in{max-width:980px; margin:0 auto;}
+  .reviews-in{text-align:center;} .reviews .eyebrow{display:inline-block; margin-bottom:6px;} .review-card{text-align:start;}
+  .reviews h2{text-align:center; font-size:24px; font-weight:900; margin:0 0 10px;}
+  .reviews-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px;}
+  .review-card{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px 20px;}
+  .review-card .stars{color:#f5a623; letter-spacing:2px; font-size:16px;}
+  .review-card p{margin:8px 0 12px; font-size:14px; color:#4a5750;}
+  .review-card .who{font-size:13px; font-weight:700;}
+  .reviews-summary{text-align:center; margin:0 0 18px; font-weight:700;}
+
+  footer{border-top:1px solid var(--border); padding:22px 24px; text-align:center; font-size:12.5px; color:#8a8a86;}
+  footer a{color:var(--hr); font-weight:700;}
+</style>
+<script src="/site-lang.js"></script>
+<style>
+.lang-btn{background:var(--surface); border:1px solid var(--border); color:#4a5750; border-radius:999px; padding:7px 14px; font:inherit; font-size:13px; font-weight:700; cursor:pointer;}
+.lang-btn:hover{border-color:#b9b29f;}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img class="brand-mark" src="/roma-logo.png" alt="" width="32" height="32">
+      <div class="brand-name">Roma Accounting</div>
+      <div class="brand-sub" data-i18n="partOf">جزء من Roma Group</div>
+    </div>
+    <div class="nav-right">
+      <span data-i18n="navFeatures">المميزات</span>
+      <a href="#pricing" data-i18n="navPricing">الأسعار</a>
+      <a href="roma-group.html" class="muted">← Roma Group</a>
+      <button id="langToggle" class="lang-btn" type="button">English</button>
+      <a href="/login" class="btn-nav" data-i18n="login">دخول</a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="eyebrow" data-i18n="eyebrow">محاسبة</div>
+    <h1 data-i18n="h1">محاسبة واضحة وفواتير مظبوطة، من غير تعقيد</h1>
+    <div class="lede" data-i18n="lede">روما أكاونتنج بيسجّل فواتير المبيعات والمشتريات، ويعمل القيود، ويطلّعلك الميزان وقائمة الدخل والمركز المالي بضغطة واحدة.</div>
+    <div class="hero-ctas">
+      <a href="/start-trial?product=books" class="btn btn-primary" data-i18n="cta1">ابدأ مجانًا</a>
+      <a href="#pricing" class="btn btn-ghost" data-i18n="cta2">شوف التفاصيل</a>
+    </div>
+  </div>
+</div>
+
+<div class="stats-wrap">
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-label" data-i18n="st1">فواتير هذا الشهر</div>
+      <div class="stat-value mono">126</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label" data-i18n="st2">مستحق من العملاء</div>
+      <div class="stat-value mono" data-i18n="st2v">74,200 ج</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label" data-i18n="st3">الأرباح</div>
+      <div class="stat-value good mono" data-i18n="st3v">جاهزة ✓</div>
+    </div>
+  </div>
+</div>
+
+<div class="features">
+  <div class="section-title" data-i18n="secTitle">كل اللي محتاجه لدفاترك</div>
+  <div class="feature-grid">
+    <div class="feature">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg></div>
+      <div class="feature-title" data-i18n="f1t">فواتير مبيعات ومشتريات</div>
+      <div class="feature-desc" data-i18n="f1d">اعمل فواتيرك وتابع اللي اتدفع واللي لسه</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></div>
+      <div class="feature-title" data-i18n="f2t">قيود ودليل حسابات</div>
+      <div class="feature-desc" data-i18n="f2d">قيود يومية ودليل حسابات جاهز، وتقدر تعدّله</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5a3 3 0 0 1 0 6M21 20c0-2.6-1.6-4.8-4-5.6"/></svg></div>
+      <div class="feature-title" data-i18n="f3t">عملاء وموردين</div>
+      <div class="feature-desc" data-i18n="f3d">كشف حساب لكل عميل ومورد، ومتابعة الأرصدة</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></div>
+      <div class="feature-title" data-i18n="f4t">قوائم مالية جاهزة</div>
+      <div class="feature-desc" data-i18n="f4d">ميزان مراجعة وقائمة دخل ومركز مالي في أي وقت</div>
+    </div>
+  </div>
+</div>
+
+<div class="pricing" id="pricing">
+  <div class="price-card">
+    <div class="price-tag" data-i18n="priceTag">ابدأ بالنسخة المجانية</div>
+    <div class="price-num">
+      <span class="n" data-i18n="free">مجاني</span>
+    </div>
+    <div class="price-note" data-i18n="p1">فرع واحد ومستخدمين</div>
+    <div class="price-note" data-i18n="p2">فواتير بدون حد، ومن غير مدة تجربة ومن غير بطاقة بنكية</div>
+    <div class="price-note" style="font-weight:800; color:var(--hr);" data-i18n="p3">النسخة المجانية بتفضل شغالة</div>
+    <a href="/start-trial?product=books" class="btn btn-primary" style="display:block;" data-i18n="trialBtn">ابدأ مجانًا</a>
+    <div class="price-note" style="margin:12px 0 0;" data-i18n="p4">لما تكبر وتحتاج مخزون وكاشير وموارد بشرية وفروع أكتر، بتترقّى للنظام الكامل</div>
+    <div class="price-note"><a href="roma-erp.html#plans" style="text-decoration:underline;" data-i18n="p5">شوف باقات النظام الكامل</a></div>
+  </div>
+</div>
+
+<section id="reviews" class="reviews" hidden data-products="Books">
+  <div class="reviews-in">
+    <span class="eyebrow reviews-eyebrow"></span>
+    <h2 class="reviews-heading"></h2>
+    <p class="reviews-summary"></p>
+    <div class="reviews-grid"></div>
+  </div>
+</section>
+<script src="/reviews.js"></script>
+
+<footer>
+  <span data-i18n="footPart">Roma Accounting — جزء من</span> <a href="roma-group.html">Roma Group</a> · <a href="/privacy.html">الخصوصية · Privacy</a> · <a href="/terms.html" data-i18n="terms">الشروط والأحكام</a>
+</footer>
+
+<script>
+  fetch("/api/marketing/pageview", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ path: location.pathname, referrer: document.referrer || null }),
+  }).catch(() => {});
+</script>
+<script>
+  SiteLang.apply({
+  "@title": "Roma Accounting — simple accounting, invoices and reports",
+  "@description": "Roma Accounting: sales and purchase invoices, journal entries and ready financial statements. Start free with one branch and two users, no trial period and no credit card.",
+  "@ogTitle": "Roma Accounting — simple accounting, invoices and reports",
+  "@ogDescription": "Invoices, journal entries and ready financial reports for your company. Start free. Part of Roma Group.",
+  "partOf": "Part of Roma Group",
+  "navFeatures": "Features",
+  "navPricing": "Pricing",
+  "login": "Log in",
+  "cta1": "Start free",
+  "free": "Free",
+  "terms": "Terms &amp; conditions",
+  "eyebrow": "Accounting",
+  "h1": "Clear accounting and accurate invoices, without the complexity",
+  "lede": "Roma Accounting records your sales and purchase invoices, makes the journal entries, and gives you the trial balance, income statement and balance sheet in one click.",
+  "cta2": "See the details",
+  "st1": "Invoices this month",
+  "st2": "Owed by customers",
+  "st2v": "74,200 EGP",
+  "st3": "Profit",
+  "st3v": "Ready ✓",
+  "secTitle": "Everything you need for your books",
+  "f1t": "Sales and purchase invoices",
+  "f1d": "Make your invoices and track what is paid and what is still open",
+  "f2t": "Entries and chart of accounts",
+  "f2d": "Daily journal entries and a ready chart of accounts that you can edit",
+  "f3t": "Customers and suppliers",
+  "f3d": "A statement for every customer and supplier, and balances to follow up",
+  "f4t": "Ready financial statements",
+  "f4d": "Trial balance, income statement and balance sheet whenever you need them",
+  "priceTag": "Start with the free version",
+  "p1": "One branch and two users",
+  "p2": "Unlimited invoices, no trial period and no credit card",
+  "p3": "The free version stays on",
+  "trialBtn": "Start free",
+  "p4": "When you grow and need inventory, cashier, HR and more branches, you move up to the full system",
+  "p5": "See the full system plans",
+  "footPart": "Roma Accounting — part of"
+});
+</script>
+</body>
+</html>
