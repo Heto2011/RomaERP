@@ -223,7 +223,7 @@ public class TenantProvisioningService : ITenantProvisioningService
     private static string ScopeLabel(ProductScope scope) => scope switch
     {
         ProductScope.PeopleOnly => "Roma HR only",
-        ProductScope.BooksOnly => "Roma Books (free)",
+        ProductScope.BooksOnly => "Roma Accounting (free)",
         ProductScope.PosOnly => "Roma POS",
         _ => "Full ERP + HR"
     };

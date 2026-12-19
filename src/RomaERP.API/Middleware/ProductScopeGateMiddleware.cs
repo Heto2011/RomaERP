@@ -4,7 +4,7 @@ using RomaERP.Infrastructure.Tenancy;
 
 namespace RomaERP.API.Middleware;
 
-/// <summary>Stops a company from using an API area its product does not include (for example a free Roma Books company calling
+/// <summary>Stops a company from using an API area its product does not include (for example a free Roma Accounting company calling
 /// the restaurant or HR endpoints), whatever the screens show. Runs after the tenant is known; the full product is never blocked.</summary>
 public class ProductScopeGateMiddleware
 {

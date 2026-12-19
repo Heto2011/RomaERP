@@ -14,7 +14,7 @@ public interface IPlanLimitGuard
     /// <summary>Throws when adding one more active employee would exceed a card-paid Roma HR plan plus its paid extras.</summary>
     Task EnsureCanAddEmployeeAsync(CancellationToken ct = default);
 
-    /// <summary>Throws when a free Roma Books company has already created its monthly allowance of invoices (sales plus purchase). Other plans are never limited here.</summary>
+    /// <summary>Throws when a free Roma Accounting company has already created its monthly allowance of invoices (sales plus purchase). Other plans are never limited here.</summary>
     Task EnsureCanCreateInvoiceAsync(CancellationToken ct = default);
 
     /// <summary>Included, paid-extra and used counts for the "Subscription" page, or null when this company isn't card-paid.</summary>

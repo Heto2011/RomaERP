@@ -307,7 +307,7 @@ export default function MySubscriptionPage() {
               {freePlan.isHr
                 ? <tr><td>{t.mySubscription.employeesUsage}</td><td>{freePlan.usedEmployees ?? 0} / {freePlan.includedEmployees ?? 0}</td></tr>
                 : <tr><td>{t.mySubscription.branchesUsage}</td><td>{freePlan.usedBranches} / {freePlan.includedBranches}</td></tr>}
-              {!freePlan.isHr && freePlan.planName === "Roma Books" && (
+              {!freePlan.isHr && freePlan.planName === "Roma Accounting" && (
                 <tr><td>{t.mySubscription.freePlanInvoices}</td><td>{freePlan.usedInvoicesThisMonth}{freePlan.includedInvoicesPerMonth > 0 ? ` / ${freePlan.includedInvoicesPerMonth}` : ""}</td></tr>
               )}
             </tbody>

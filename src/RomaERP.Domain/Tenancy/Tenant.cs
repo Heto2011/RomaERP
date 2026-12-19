@@ -14,7 +14,7 @@ public enum ProductScope
     /// app's sidebar only shows the sections an HR-only customer needs (general, HR, user administration).</summary>
     PeopleOnly = 2,
 
-    /// <summary>The free Roma Books plan: accounting, sales and purchasing only, with small limits (see
+    /// <summary>The free Roma Accounting plan: accounting, sales and purchasing only, with small limits (see
     /// <see cref="SubscriptionPriceList.BooksIncludedUsers"/> and friends). No POS, inventory, HR, AI or e-invoicing.</summary>
     BooksOnly = 3,
 

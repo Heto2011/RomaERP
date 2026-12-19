@@ -27,7 +27,7 @@ public class EInvoicingService : IEInvoicingService
     private void EnsureNotFreeBooks()
     {
         if (_tenant is { IsResolved: true, ProductScope: ProductScope.BooksOnly })
-            throw new ValidationAppException("الفاتورة الإلكترونية مش متاحة في النسخة المجانية (Roma Books). رقّي الباقة من «اشتراكي».");
+            throw new ValidationAppException("الفاتورة الإلكترونية مش متاحة في النسخة المجانية (Roma Accounting). رقّي الباقة من «اشتراكي».");
     }
 
     public async Task<EInvoicingSettingsDto> GetSettingsAsync(CancellationToken ct = default)

@@ -364,7 +364,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   // direct URL, since HomeRoute/PeopleLogin already send them straight to /people.
   const isPeopleOnly = user?.productScope === ProductScope.PeopleOnly;
   const peopleOnlyAllowedSections = new Set([t.nav.general, t.nav.administration]);
-  // The free Roma Books plan: accounting, reports, sales and purchasing only — no POS, inventory, HR or AI.
+  // The free Roma Accounting plan: accounting, reports, sales and purchasing only — no POS, inventory, HR or AI.
   const isPosOnly = user?.productScope === ProductScope.PosOnly;
   const posOnlyAllowedSections = new Set([t.nav.general, t.nav.restaurant, t.nav.inventory, t.nav.purchasing, t.nav.reports, t.nav.administration]);
   const isBooksOnly = user?.productScope === ProductScope.BooksOnly;

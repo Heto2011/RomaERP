@@ -26,13 +26,13 @@ public class AiUsageLimiter : IAiUsageLimiter
 
     public async Task EnsureWithinDailyLimitAsync(string featureKey, CancellationToken ct = default)
     {
-        // Free Roma Books: AI is an optional paid add-on. Each call spends one prepaid credit (we charge cost + margin for them).
+        // Free Roma Accounting: AI is an optional paid add-on. Each call spends one prepaid credit (we charge cost + margin for them).
         if (_tenantContext.IsResolved && _tenantContext.ProductScope is RomaERP.Domain.Tenancy.ProductScope.BooksOnly or RomaERP.Domain.Tenancy.ProductScope.PosOnly)
         {
             if (!await TryConsumeCreditAsync(ct))
                 throw new ValidationAppException(_language.PrefersArabic
-                    ? "المساعد الذكي خدمة إضافية مدفوعة في النسخة المجانية (Roma Books) — رصيدك صفر. اطلب رصيد من «اشتراكي» أو رقّي الباقة."
-                    : "The AI assistant is a paid add-on on the free Roma Books plan and your credit balance is zero. Buy credits from \"My subscription\" or upgrade.");
+                    ? "المساعد الذكي خدمة إضافية مدفوعة في النسخة المجانية (Roma Accounting) — رصيدك صفر. اطلب رصيد من «اشتراكي» أو رقّي الباقة."
+                    : "The AI assistant is a paid add-on on the free Roma Accounting plan and your credit balance is zero. Buy credits from \"My subscription\" or upgrade.");
             return;
         }
 

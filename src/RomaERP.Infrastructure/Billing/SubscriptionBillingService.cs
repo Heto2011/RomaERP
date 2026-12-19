@@ -567,7 +567,7 @@ public class SubscriptionBillingService : ISubscriptionBillingService
         return subscription;
     }
 
-    /// <summary>A Roma Books or Roma POS company that moves to a full ERP plan becomes a full-product company; a Roma Books
+    /// <summary>A Roma Accounting or Roma POS company that moves to a full ERP plan becomes a full-product company; a Roma Accounting
     /// company that moves to the Roma POS plan becomes a POS company.</summary>
     private async Task UpgradeFromBooksIfNeededAsync(Guid tenantId, string planCode, CancellationToken ct)
     {
@@ -579,12 +579,12 @@ public class SubscriptionBillingService : ISubscriptionBillingService
         {
             var before = tenant.ProductScope;
             tenant.ProductScope = ProductScope.Full;
-            Log(tenant, "Company", "Product access changed", $"{(before == ProductScope.PosOnly ? "Roma POS" : "Roma Books (free)")} → Full ERP + HR", "automatic");
+            Log(tenant, "Company", "Product access changed", $"{(before == ProductScope.PosOnly ? "Roma POS" : "Roma Accounting (free)")} → Full ERP + HR", "automatic");
         }
         else if (code is SubscriptionPriceList.PosPlanCode or SubscriptionPriceList.PosPlusPlanCode && tenant.ProductScope == ProductScope.BooksOnly)
         {
             tenant.ProductScope = ProductScope.PosOnly;
-            Log(tenant, "Company", "Product access changed", "Roma Books (free) → Roma POS", "automatic");
+            Log(tenant, "Company", "Product access changed", "Roma Accounting (free) → Roma POS", "automatic");
         }
     }
 

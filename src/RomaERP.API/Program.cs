@@ -334,7 +334,7 @@ static async Task SeedSubscriptionPlansAsync(CentralDbContext central)
         var isBooks = code == RomaERP.Domain.Tenancy.SubscriptionPriceList.BooksPlanCode;
         var isPos = code == RomaERP.Domain.Tenancy.SubscriptionPriceList.PosPlanCode;
         var isHrFree = code == RomaERP.Domain.Tenancy.SubscriptionPriceList.HrFreePlanCode;
-        var name = isHr ? "Roma HR" : isBooks ? "Roma Books" : isPos ? "Roma POS (free)" : isPosPlus ? "Roma POS Plus" : isHrFree ? "Roma HR (free)" : char.ToUpperInvariant(code[0]) + code[1..];
+        var name = isHr ? "Roma HR" : isBooks ? "Roma Accounting" : isPos ? "Roma POS (free)" : isPosPlus ? "Roma POS Plus" : isHrFree ? "Roma HR (free)" : char.ToUpperInvariant(code[0]) + code[1..];
         // Mini exists only in Egypt, so it has no SAR price; its base price column holds the EGP figure.
         var sarPrice = (isMini || isPosPlus
             ? RomaERP.Domain.Tenancy.SubscriptionPriceList.Find(code, RomaERP.Domain.Tenancy.SubscriptionPriceList.Egp)
@@ -344,7 +344,7 @@ static async Task SeedSubscriptionPlansAsync(CentralDbContext central)
         {
             central.SubscriptionPlans.Add(new RomaERP.Domain.Tenancy.SubscriptionPlan
             {
-                Code = code, NameAr = isHr ? "روما إتش آر" : isMini ? "ميني" : isBooks ? "روما بوكس (مجاني)" : isPos ? "روما بوس (مجاني)" : isPosPlus ? "روما بوس بلس" : isHrFree ? "روما إتش آر (مجاني)" : name, NameEn = name, MonthlyBasePrice = sarPrice,
+                Code = code, NameAr = isHr ? "روما إتش آر" : isMini ? "ميني" : isBooks ? "روما أكاونتنج (مجاني)" : isPos ? "روما بوس (مجاني)" : isPosPlus ? "روما بوس بلس" : isHrFree ? "روما إتش آر (مجاني)" : name, NameEn = name, MonthlyBasePrice = sarPrice,
                 IncludedBranches = branches, IncludedUsers = users, IsCustomPricing = custom, SortOrder = sort
             });
             continue;
@@ -355,6 +355,8 @@ static async Task SeedSubscriptionPlansAsync(CentralDbContext central)
         plan.IncludedUsers = users;
         plan.IsCustomPricing = custom;
         plan.SortOrder = sort;
+        // The free accounting plan was first seeded as "Roma Books"; keep the stored name in line with the product's public name.
+        if (isBooks) { plan.NameEn = name; plan.NameAr = "روما أكاونتنج (مجاني)"; }
     }
 
     await central.SaveChangesAsync();

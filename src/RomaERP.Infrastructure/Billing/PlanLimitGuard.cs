@@ -64,7 +64,7 @@ public class PlanLimitGuard : IPlanLimitGuard
         return $" الباقة الكاملة ({plan.NameEn}) بتشغّل كل الأدوات مع بعض ومربوطة: لحد {plan.IncludedBranches} فرع و{plan.IncludedUsers} مستخدم، من {Math.Round(price.Base, decimals, MidpointRounding.AwayFromZero)} {currency} شهرياً.";
     }
 
-    private static string TierName(FreeTier t) => t switch { FreeTier.HrFree => "Roma HR", FreeTier.Pos => "Roma POS", _ => "Roma Books" };
+    private static string TierName(FreeTier t) => t switch { FreeTier.HrFree => "Roma HR", FreeTier.Pos => "Roma POS", _ => "Roma Accounting" };
 
     public async Task EnsureCanAddBranchAsync(CancellationToken ct = default)
     {
@@ -187,7 +187,7 @@ public class PlanLimitGuard : IPlanLimitGuard
         if (!IsFreeBooks || SubscriptionPriceList.BooksMonthlyInvoiceLimit <= 0) return;
         var used = await InvoicesThisMonthAsync(ct);
         if (used >= SubscriptionPriceList.BooksMonthlyInvoiceLimit)
-            throw new ValidationAppException($"وصلت للحد الشهري في النسخة المجانية (Roma Books): {SubscriptionPriceList.BooksMonthlyInvoiceLimit} فاتورة (مبيعات ومشتريات). يتجدد أول الشهر الجاي، أو رقّي الباقة من «اشتراكي».");
+            throw new ValidationAppException($"وصلت للحد الشهري في النسخة المجانية (Roma Accounting): {SubscriptionPriceList.BooksMonthlyInvoiceLimit} فاتورة (مبيعات ومشتريات). يتجدد أول الشهر الجاي، أو رقّي الباقة من «اشتراكي».");
     }
 
     private async Task<int> InvoicesThisMonthAsync(CancellationToken ct)
@@ -210,7 +210,7 @@ public class PlanLimitGuard : IPlanLimitGuard
                 SubscriptionPriceList.PosPlanIncludedBranches, 0, await _db.Warehouses.CountAsync(w => w.IsActive, ct),
                 SubscriptionPriceList.PosPlanIncludedUsers, 0, await _users.Users.CountAsync(u => u.IsActive, ct), true);
         if (tier == FreeTier.Books)
-            return new PlanUsageDto(false, SubscriptionPriceList.BooksPlanCode, "Roma Books",
+            return new PlanUsageDto(false, SubscriptionPriceList.BooksPlanCode, "Roma Accounting",
                 SubscriptionPriceList.BooksIncludedBranches, 0, await _db.Warehouses.CountAsync(w => w.IsActive, ct),
                 SubscriptionPriceList.BooksIncludedUsers, 0, await _users.Users.CountAsync(u => u.IsActive, ct),
                 true, SubscriptionPriceList.BooksMonthlyInvoiceLimit, await InvoicesThisMonthAsync(ct));

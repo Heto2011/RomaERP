@@ -241,7 +241,7 @@ export default function DemoTenantsPage() {
               <select value={productScope} onChange={(e) => setProductScope(Number(e.target.value) as ProductScope)}>
                 <option value={ProductScope.Full}>Full RomaERP</option>
                 <option value={ProductScope.PeopleOnly}>Roma HR only</option>
-                <option value={ProductScope.BooksOnly}>Roma Books (free)</option>
+                <option value={ProductScope.BooksOnly}>Roma Accounting (free)</option>
                 <option value={ProductScope.PosOnly}>Roma POS</option>
               </select>
             </div>

@@ -157,7 +157,7 @@ public class MySubscriptionController : ControllerBase
         return Ok(new UpgradeOfferDto(plans.Count > 0, currency, plans, reached));
     }
 
-    /// <summary>Limits and usage of the free Roma Books plan (null for every other plan).</summary>
+    /// <summary>Limits and usage of the free Roma Accounting plan (null for every other plan).</summary>
     [HttpGet("free-plan")]
     public async Task<ActionResult<PlanUsageDto?>> GetFreePlanUsage(CancellationToken ct)
     {

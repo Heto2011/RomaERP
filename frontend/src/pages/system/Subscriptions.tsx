@@ -407,7 +407,7 @@ export default function SubscriptionsPage() {
                 {subscriptions.filter((x) => viewFilter === "all" || isDormant(x)).map((s) => (
                   <tr key={s.tenantId}>
                     <td>{s.companyNameEn} <span className="text-muted">({s.companyCode})</span>
-                      <div className="text-muted">{s.productScope === ProductScope.PeopleOnly ? "Roma HR only" : s.productScope === ProductScope.BooksOnly ? "Roma Books (free)" : s.productScope === ProductScope.PosOnly ? "Roma POS" : "Full ERP + HR"}</div></td>
+                      <div className="text-muted">{s.productScope === ProductScope.PeopleOnly ? "Roma HR only" : s.productScope === ProductScope.BooksOnly ? "Roma Accounting (free)" : s.productScope === ProductScope.PosOnly ? "Roma POS" : "Full ERP + HR"}</div></td>
                     <td style={{ fontSize: 13 }}>
                       {s.contactName && <div>{s.contactName}</div>}
                       {s.contactEmail && <div><a href={`mailto:${s.contactEmail}`}>{s.contactEmail}</a></div>}

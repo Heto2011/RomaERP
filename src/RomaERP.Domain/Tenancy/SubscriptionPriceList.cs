@@ -128,7 +128,7 @@ public static class SubscriptionPriceList
         [(HrFreePlanCode, Egp)] = new(Egp, 0, 0, 0, 0),
         [(HrFreePlanCode, Gbp)] = new(Gbp, 0, 0, 0, 0),
 
-        // Roma Books is free everywhere.
+        // Roma Accounting is free everywhere.
         [(BooksPlanCode, Sar)] = new(Sar, 0, 0, 0, 0),
         [(BooksPlanCode, Egp)] = new(Egp, 0, 0, 0, 0),
         [(BooksPlanCode, Gbp)] = new(Gbp, 0, 0, 0, 0),
