@@ -1046,7 +1046,10 @@ export interface ExtrasInfo {
 export interface UpgradeOfferPlan { planCode: string; includedBranches: number; includedUsers: number; price: number; listPrice: number | null; launchOffer: boolean }
 export interface UpgradeOffer { show: boolean; currency: string; plans: UpgradeOfferPlan[]; reachedLimits?: { kind: "employees" | "users" | "branches"; used: number; limit: number }[] }
 
+export interface FreeExpiry { endsAtUtc: string; readOnlyUntilUtc: string; daysLeft: number; phase: "None" | "Free" | "ReadOnly" | "Locked" }
+
 export const MySubscriptionApi = {
+  getFreeExpiry: () => apiClient.get<FreeExpiry | null>("/my-subscription/free-expiry"),
   getUpgradeOffer: () => apiClient.get<UpgradeOffer>("/my-subscription/upgrade-offer"),
   get: () => apiClient.get<TenantSubscription>("/my-subscription"),
   getInvoices: () => apiClient.get<SubscriptionInvoice[]>("/my-subscription/invoices"),

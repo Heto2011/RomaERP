@@ -6,6 +6,7 @@ import { hiddenSectionsFor, SHOW_ALL_KEY, type NavSectionKey } from "../business
 import { useTheme } from "../context/ThemeContext";
 import { useLanguage } from "../i18n/LanguageContext";
 import UpgradeHint from "./UpgradeHint";
+import FreeExpiryBanner from "./FreeExpiryBanner";
 import HelpButton from "./HelpButton";
 import TableScrollHint from "./TableScrollHint";
 import InstallAppButton from "./InstallAppButton";
@@ -591,7 +592,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           </nav>
         </div>
       </header>
-      <main className="topnav-content"><UpgradeHint />{children}</main>
+      <main className="topnav-content"><FreeExpiryBanner /><UpgradeHint />{children}</main>
     </div>
   );
 }

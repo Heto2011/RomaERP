@@ -1,4 +1,5 @@
 import HelpButton from "./HelpButton";
+import FreeExpiryBanner from "./FreeExpiryBanner";
 import TableScrollHint from "./TableScrollHint";
 import FeedbackButton from "./FeedbackButton";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -138,7 +139,7 @@ export default function InventoryPortalLayout({ children }: { children: ReactNod
           </nav>
         </div>
       </header>
-      <main className="topnav-content">{children}</main>
+      <main className="topnav-content"><FreeExpiryBanner />{children}</main>
       <nav className="people-bottom-nav">
         {phoneTabs.map((tab) => {
           const active = tab.to ? location.pathname === tab.to : (tab.items ?? []).some((i) => location.pathname.startsWith(i.to));
