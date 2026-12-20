@@ -39,7 +39,7 @@ public static class SubscriptionPriceList
     /// <summary>The owner plus one cashier.</summary>
     public const int PosPlanIncludedUsers = 2;
 
-    /// <summary>Paid POS plan (restaurant, cashier, inventory and costing, no accounting or HR): one branch, four users, no extras. Priced in Egypt (EGP) and the Gulf (SAR).
+    /// <summary>Paid POS plan (restaurant, cashier, inventory and costing, no accounting or HR): one branch, four users, no extras. Priced in Egypt (EGP), the Gulf (SAR) and the UK (GBP).
     /// Its company stays on the POS product, and AI is by prepaid credit only.</summary>
     public const string PosPlusPlanCode = "posplus";
     public const int PosPlusIncludedBranches = 1;
@@ -138,7 +138,9 @@ public static class SubscriptionPriceList
         [(PosPlusPlanCode, Sar)] = new(Sar, 49, 0, 0, 0),
         // Egypt: 399 EGP up to 25 employees (below the Egyptian HR tools we compared), 20 EGP per extra employee, no separate launch price.
         [(PeoplePlanCode, Egp)] = new(Egp, 399, 0, 0, 20),
-        [(PeoplePlanCode, Gbp)] = new(Gbp, 49, 24.5m, 0, 1.25m),
+        // UK and Guernsey: £29 for Roma HR and for the paid Roma POS plan (the full ERP stays at £49 and up), no separate launch price.
+        [(PeoplePlanCode, Gbp)] = new(Gbp, 29, 0, 0, 1),
+        [(PosPlusPlanCode, Gbp)] = new(Gbp, 29, 0, 0, 0),
     };
 
     static SubscriptionPriceList()

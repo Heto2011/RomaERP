@@ -129,14 +129,15 @@ public class SubscriptionPriceListTests
         Assert.Equal(48m, SubscriptionPriceList.Find(SubscriptionPriceList.PeoplePlanCode, "AED")!.Base);   // 49 x 0.98
     }
 
-    /// <summary>The paid Roma POS plan: 49 SAR in the Gulf (and the pegged currencies), 249 EGP in Egypt, none in the UK.</summary>
+    /// <summary>The paid Roma POS plan: 49 SAR in the Gulf (and the pegged currencies), 249 EGP in Egypt, £29 in the UK.</summary>
     [Fact]
-    public void PaidPosPlanIsPricedInEgyptAndTheGulf()
+    public void PaidPosPlanIsPricedInEgyptTheGulfAndTheUk()
     {
         Assert.Equal(49m, SubscriptionPriceList.Find(SubscriptionPriceList.PosPlusPlanCode, "SAR")!.Base);
         Assert.Equal(48m, SubscriptionPriceList.Find(SubscriptionPriceList.PosPlusPlanCode, "AED")!.Base);
         Assert.Equal(249m, SubscriptionPriceList.Find(SubscriptionPriceList.PosPlusPlanCode, "EGP")!.Base);
-        Assert.Null(SubscriptionPriceList.Find(SubscriptionPriceList.PosPlusPlanCode, "GBP"));
+        Assert.Equal(29m, SubscriptionPriceList.Find(SubscriptionPriceList.PosPlusPlanCode, "GBP")!.Base);
+        Assert.Equal(29m, SubscriptionPriceList.Find(SubscriptionPriceList.PeoplePlanCode, "GBP")!.Base);
     }
 
     [Fact]
