@@ -55,6 +55,7 @@ public class TenantProvisioningService : ITenantProvisioningService
             IsActive = true,
             IsDemo = request.IsDemo,
             ExpiresAtUtc = request.IsDemo && request.DemoExpiryDays is { } days ? DateTime.UtcNow.AddDays(days) : null,
+            FreeUntilUtc = request.FreeMonths is { } freeMonths ? DateTime.UtcNow.AddMonths(freeMonths) : null,
             ProductScope = request.ProductScope,
             BusinessTypes = request.BusinessTypes
         };

@@ -61,6 +61,10 @@ public class Tenant : AuditableEntity
     public bool IsDemo { get; set; }
     public DateTime? ExpiresAtUtc { get; set; }
 
+    /// <summary>When a free Roma HR or Roma POS company's free period ends (see <see cref="FreeTrialWindow"/>). Null for every other
+    /// company, and cleared the moment the company moves to a paid plan. Roma Accounting is free for good, so it never has one.</summary>
+    public DateTime? FreeUntilUtc { get; set; }
+
     /// <summary>Set once this tenant's own database has actually been dropped in response to a data
     /// deletion request (see <see cref="DataDeletionRecord"/>) — distinct from IsActive, which just means
     /// "suspended" (data still exists, can be reactivated). A tenant with this set can never be

@@ -71,10 +71,32 @@ public class TenantResolutionMiddleware
             return;
         }
 
+        // A free Roma HR / Roma POS company whose six free months are over: first read-only (look and export, change nothing), then locked.
+        // Login, the subscription page and support stay open so it can pay and come back; its data is never touched.
+        var phase = RomaERP.Domain.Tenancy.FreeTrialWindow.PhaseOf(tenant.FreeUntilUtc, DateTime.UtcNow);
+        if (phase is RomaERP.Domain.Tenancy.FreePhase.ReadOnly or RomaERP.Domain.Tenancy.FreePhase.Locked && !IsOpenWhenFreeEnded(path))
+        {
+            var isRead = HttpMethods.IsGet(context.Request.Method) || HttpMethods.IsHead(context.Request.Method) || HttpMethods.IsOptions(context.Request.Method);
+            if (phase == RomaERP.Domain.Tenancy.FreePhase.Locked)
+            {
+                await WriteErrorAsync(context, StatusCodes.Status403Forbidden, "انتهت فترة النسخة المجانية والحساب متوقف. بياناتك محفوظة وبترجع شغالة فور الاشتراك من «اشتراكي».");
+                return;
+            }
+            if (!isRead)
+            {
+                await WriteErrorAsync(context, StatusCodes.Status403Forbidden, "انتهت فترة النسخة المجانية. الحساب للقراءة فقط دلوقتي (تشوف بياناتك وتطبعها). اشترك من «اشتراكي» عشان تكمّل.");
+                return;
+            }
+        }
+
         tenantContext.Resolve(tenant, tenantRegistry.BuildConnectionString(tenant.DatabaseName));
 
         await _next(context);
     }
+
+    private static readonly string[] OpenWhenFreeEnded = { "/api/auth", "/api/my-subscription", "/api/support" };
+
+    private static bool IsOpenWhenFreeEnded(string path) => OpenWhenFreeEnded.Any(p => path.StartsWith(p, StringComparison.OrdinalIgnoreCase));
 
     private static Task WriteErrorAsync(HttpContext context, int statusCode, string message)
     {

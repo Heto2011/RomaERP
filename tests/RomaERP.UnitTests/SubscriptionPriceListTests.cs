@@ -113,22 +113,29 @@ public class SubscriptionPriceListTests
     public void InvoiceDecimalsPerCurrency(string currency, int decimals)
         => Assert.Equal(decimals, SubscriptionPriceList.DecimalsFor(currency));
 
-    /// <summary>The standalone HR plan: SAR 99 (matches marketing/roma-hr.html) with a 49.99 launch price, no branch
-    /// overage, and a price in every billing currency.</summary>
+    /// <summary>The standalone HR plan: SAR 49 in the Gulf (no separate launch price there), no branch overage, and a price in
+    /// every billing currency. Egypt and the UK keep their own prices and launch offers.</summary>
     [Fact]
     public void PeoplePlanPricesMatchTheHrPage()
     {
         var sar = SubscriptionPriceList.Find(SubscriptionPriceList.PeoplePlanCode, "SAR")!;
-        Assert.Equal(99m, sar.Base);
-        Assert.Equal(49.99m, sar.FoundingBase);
+        Assert.Equal(49m, sar.Base);
+        Assert.Equal(0m, sar.FoundingBase);
         Assert.Equal(0m, sar.ExtraBranch);
         foreach (var currency in new[] { "SAR", "EGP", "GBP", "AED", "QAR", "KWD", "BHD", "OMR" })
-        {
-            var p = SubscriptionPriceList.Find(SubscriptionPriceList.PeoplePlanCode, currency);
-            Assert.NotNull(p);
-            Assert.True(p!.FoundingBase > 0 && p.FoundingBase < p.Base, currency);
-        }
-        Assert.Equal(97m, SubscriptionPriceList.Find(SubscriptionPriceList.PeoplePlanCode, "AED")!.Base);
+            Assert.NotNull(SubscriptionPriceList.Find(SubscriptionPriceList.PeoplePlanCode, currency));
+        Assert.Equal(400m, SubscriptionPriceList.Find(SubscriptionPriceList.PeoplePlanCode, "EGP")!.FoundingBase);
+        Assert.Equal(48m, SubscriptionPriceList.Find(SubscriptionPriceList.PeoplePlanCode, "AED")!.Base);   // 49 x 0.98
+    }
+
+    /// <summary>The paid Roma POS plan: 49 SAR in the Gulf (and the pegged currencies), 249 EGP in Egypt, none in the UK.</summary>
+    [Fact]
+    public void PaidPosPlanIsPricedInEgyptAndTheGulf()
+    {
+        Assert.Equal(49m, SubscriptionPriceList.Find(SubscriptionPriceList.PosPlusPlanCode, "SAR")!.Base);
+        Assert.Equal(48m, SubscriptionPriceList.Find(SubscriptionPriceList.PosPlusPlanCode, "AED")!.Base);
+        Assert.Equal(249m, SubscriptionPriceList.Find(SubscriptionPriceList.PosPlusPlanCode, "EGP")!.Base);
+        Assert.Null(SubscriptionPriceList.Find(SubscriptionPriceList.PosPlusPlanCode, "GBP"));
     }
 
     [Fact]

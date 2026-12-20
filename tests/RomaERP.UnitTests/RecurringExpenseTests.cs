@@ -63,7 +63,10 @@ public class RecurringExpenseTests
     [Fact]
     public async Task PaymentMethodChosenAtPayment_AndDay31MeansTheLastDayOfAShortMonth()
     {
-        var (ctx, cash, expense, _, _) = await ExpenseAssistantServiceTests.SeedAsync();
+        var (ctx, cash, expense, _, seededPeriod) = await ExpenseAssistantServiceTests.SeedAsync();
+        // The fixture's period moves with today's date; this test is about 30 November, so give it its own period.
+        ctx.FiscalPeriods.Add(new RomaERP.Domain.Accounting.FiscalPeriod { FiscalYearId = seededPeriod.FiscalYearId, Name = "Nov 2026", PeriodNumber = 11, StartDate = new DateTime(2026, 11, 1), EndDate = new DateTime(2026, 11, 30) });
+        await ctx.SaveChangesAsync();
         var service = Svc(ctx);
         await service.SaveAsync(null, new RecurringExpenseDto { Description = "مرتبات", AccountId = expense.Id, Amount = null, DayOfMonth = 31, PaymentMethod = PaymentMethod.Unknown });
 

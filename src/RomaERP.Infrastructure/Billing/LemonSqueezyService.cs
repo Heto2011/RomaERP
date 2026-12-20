@@ -576,6 +576,7 @@ public class LemonSqueezyService : ILemonSqueezyService
         // A first confirmed payment turns a trial into a customer for good (same as the owner confirming it by hand).
         tenant.IsDemo = false;
         tenant.ExpiresAtUtc = null;
+        tenant.FreeUntilUtc = null;
         tenant.IsActive = true;
 
         if (plan is not null) subscription.PlanId = plan.Id;

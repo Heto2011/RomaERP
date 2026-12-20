@@ -39,7 +39,7 @@ public static class SubscriptionPriceList
     /// <summary>The owner plus one cashier.</summary>
     public const int PosPlanIncludedUsers = 2;
 
-    /// <summary>Egypt-only paid POS plan (restaurant, cashier, inventory and costing, no accounting or HR): one branch, four users, no extras.
+    /// <summary>Paid POS plan (restaurant, cashier, inventory and costing, no accounting or HR): one branch, four users, no extras. Priced in Egypt (EGP) and the Gulf (SAR).
     /// Its company stays on the POS product, and AI is by prepaid credit only.</summary>
     public const string PosPlusPlanCode = "posplus";
     public const int PosPlusIncludedBranches = 1;
@@ -133,7 +133,9 @@ public static class SubscriptionPriceList
         [(BooksPlanCode, Egp)] = new(Egp, 0, 0, 0, 0),
         [(BooksPlanCode, Gbp)] = new(Gbp, 0, 0, 0, 0),
 
-        [(PeoplePlanCode, Sar)] = new(Sar, 99, 49.99m, 0, 5),
+        // Roma HR and the paid Roma POS plan cost 49 SAR (and the same figure in the pegged Gulf currencies, at the fixed rates). No separate launch price.
+        [(PeoplePlanCode, Sar)] = new(Sar, 49, 0, 0, 5),
+        [(PosPlusPlanCode, Sar)] = new(Sar, 49, 0, 0, 0),
         [(PeoplePlanCode, Egp)] = new(Egp, 799, 400, 0, 100),
         [(PeoplePlanCode, Gbp)] = new(Gbp, 49, 24.5m, 0, 1.25m),
     };
@@ -142,7 +144,7 @@ public static class SubscriptionPriceList
     {
         foreach (var (currency, rate, decimals) in GulfCurrencies)
         {
-            foreach (var plan in new[] { "essential", "business", "professional", "enterprise", PeoplePlanCode, HrFreePlanCode, BooksPlanCode, PosPlanCode })
+            foreach (var plan in new[] { "essential", "business", "professional", "enterprise", PeoplePlanCode, HrFreePlanCode, BooksPlanCode, PosPlanCode, PosPlusPlanCode })
             {
                 var sar = Prices[(plan, Sar)];
                 Prices[(plan, currency)] = new PlanPriceSet(currency,

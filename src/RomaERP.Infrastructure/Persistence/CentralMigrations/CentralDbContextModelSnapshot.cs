@@ -792,6 +792,9 @@ namespace RomaERP.Infrastructure.Persistence.CentralMigrations
                     b.Property<DateTime?>("ExpiresAtUtc")
                         .HasColumnType("datetime2");
 
+                    b.Property<DateTime?>("FreeUntilUtc")
+                        .HasColumnType("datetime2");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 

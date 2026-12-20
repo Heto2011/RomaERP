@@ -158,6 +158,27 @@ public class SubscriptionBillingServiceTests
     }
 
     [Fact]
+    public async Task FreePeriodEndsForGood_WhenTheCompanyMovesToAPaidPlan_ButNotToAFreeOne()
+    {
+        var central = NewCentral();
+        var free = Plan("hrfree", int.MaxValue, 1);
+        var paid = Plan("people", int.MaxValue, 25);
+        var books = Plan("books", 1, 2);
+        central.SubscriptionPlans.AddRange(free, paid, books);
+        var (tenant, _) = AddTenant(central, free, Country.SaudiArabia, SubscriptionStatus.Active, DateTime.UtcNow.AddDays(20));
+        var row = await central.Tenants.SingleAsync();
+        row.FreeUntilUtc = DateTime.UtcNow.AddMonths(6);
+        await central.SaveChangesAsync();
+        var service = new TestableBillingService(central, Config());
+
+        await service.SetPlanAsync(tenant.Id, books.Id);
+        Assert.NotNull((await central.Tenants.AsNoTracking().SingleAsync()).FreeUntilUtc);   // a free plan keeps the clock
+
+        await service.SetPlanAsync(tenant.Id, paid.Id);
+        Assert.Null((await central.Tenants.AsNoTracking().SingleAsync()).FreeUntilUtc);      // paying ends it, for good
+    }
+
+    [Fact]
     public async Task SetDiscount_GivesOneCompanyAPercentForSomeMonths_AndZeroClearsIt()
     {
         var central = NewCentral();
@@ -275,7 +296,7 @@ public class SubscriptionBillingServiceTests
     }
 
     [Fact]
-    public async Task PeoplePlan_ChargesTheFoundingPriceForThreeInvoicesThenTheListPrice()
+    public async Task PeoplePlan_ChargesTheSameFortyNineEveryMonthInTheGulf()
     {
         var central = NewCentral();
         var plan = new SubscriptionPlan { Code = "people", NameAr = "روما إتش آر", NameEn = "Roma HR", MonthlyBasePrice = 99, IncludedBranches = int.MaxValue, IncludedUsers = 25 };
@@ -291,7 +312,7 @@ public class SubscriptionBillingServiceTests
         }
 
         var amounts = (await central.SubscriptionInvoices.OrderBy(i => i.CreatedAtUtc).ToListAsync()).Select(i => i.TotalAmount).ToList();
-        Assert.Equal(new[] { 49.99m, 49.99m, 49.99m, 99m }, amounts);
+        Assert.Equal(new[] { 49m, 49m, 49m, 49m }, amounts);   // 49 SAR from the first invoice: the Gulf HR plan has no separate launch price
     }
 
     [Fact]
@@ -316,7 +337,7 @@ public class SubscriptionBillingServiceTests
         var latest = await central.SubscriptionInvoices.Where(i => i.Status == SubscriptionInvoiceStatus.Pending).SingleAsync();
         Assert.Equal(0, latest.ExtraBranches);
         Assert.Equal(5, latest.ExtraUsers);
-        Assert.Equal(99m + 5 * 5m, latest.TotalAmount);
+        Assert.Equal(49m + 5 * 5m, latest.TotalAmount);
     }
 
     [Fact]

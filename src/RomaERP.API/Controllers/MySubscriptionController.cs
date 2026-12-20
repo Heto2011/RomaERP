@@ -157,6 +157,25 @@ public class MySubscriptionController : ControllerBase
         return Ok(new UpgradeOfferDto(plans.Count > 0, currency, plans, reached));
     }
 
+    /// <summary>The free period of a Roma HR / Roma POS company: when it ends, how many days are left, and which phase it is in
+    /// (Free, ReadOnly or Locked). Nothing (null) for every other company. Shown as an in-system note only, never by e-mail.</summary>
+    [HttpGet("free-expiry")]
+    public async Task<ActionResult> GetFreeExpiry(CancellationToken ct)
+    {
+        var until = await Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.FirstOrDefaultAsync(
+            System.Linq.Queryable.Select(System.Linq.Queryable.Where(Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.AsNoTracking(_central.Tenants), t => t.Id == _tenantContext.TenantId), t => t.FreeUntilUtc), ct);
+        if (until is not { } endsAt) return Ok(null);
+        var now = DateTime.UtcNow;
+        var phase = RomaERP.Domain.Tenancy.FreeTrialWindow.PhaseOf(endsAt, now);
+        return Ok(new
+        {
+            endsAtUtc = endsAt,
+            readOnlyUntilUtc = endsAt.AddDays(RomaERP.Domain.Tenancy.FreeTrialWindow.ReadOnlyDays),
+            daysLeft = RomaERP.Domain.Tenancy.FreeTrialWindow.DaysLeft(endsAt, now),
+            phase = phase.ToString(),
+        });
+    }
+
     /// <summary>Limits and usage of the free Roma Accounting plan (null for every other plan).</summary>
     [HttpGet("free-plan")]
     public async Task<ActionResult<PlanUsageDto?>> GetFreePlanUsage(CancellationToken ct)

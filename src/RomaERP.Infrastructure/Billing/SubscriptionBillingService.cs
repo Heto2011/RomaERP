@@ -574,6 +574,8 @@ public class SubscriptionBillingService : ISubscriptionBillingService
         var tenant = await _central.Tenants.FirstOrDefaultAsync(t => t.Id == tenantId, ct);
         if (tenant is null) return;
         var code = planCode.ToLowerInvariant();
+        // Any paid plan ends the free period for good; the three free plans keep it.
+        if (code is not (SubscriptionPriceList.HrFreePlanCode or SubscriptionPriceList.PosPlanCode or SubscriptionPriceList.BooksPlanCode)) tenant.FreeUntilUtc = null;
         var toFull = code is "essential" or "business" or "professional" or "enterprise" or SubscriptionPriceList.MiniPlanCode;
         if (toFull && tenant.ProductScope is ProductScope.BooksOnly or ProductScope.PosOnly)
         {

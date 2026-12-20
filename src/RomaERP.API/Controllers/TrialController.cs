@@ -74,7 +74,9 @@ public class TrialController : ControllerBase
                         DemoExpiryDays: request.ProductScope == RomaERP.Domain.Tenancy.ProductScope.Full ? 21 : null,
                         SeedDemoData: false,
                         ProductScope: request.ProductScope,
-                        BusinessTypes: SanitizeBusinessTypes(request.BusinessTypes)),
+                        BusinessTypes: SanitizeBusinessTypes(request.BusinessTypes),
+                        // Free Roma HR and Roma POS last 6 months; Roma Accounting stays free for good, and a full trial has its own 21 days.
+                        FreeMonths: request.ProductScope is RomaERP.Domain.Tenancy.ProductScope.PeopleOnly or RomaERP.Domain.Tenancy.ProductScope.PosOnly ? RomaERP.Domain.Tenancy.FreeTrialWindow.FreeMonths : null),
                     ct);
             }
             catch (ValidationAppException ex) when (ex.Message.Contains("مستخدم قبل كده") && attempt < 4)

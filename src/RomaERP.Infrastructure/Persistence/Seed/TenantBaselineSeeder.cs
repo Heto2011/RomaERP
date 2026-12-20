@@ -112,6 +112,31 @@ public static class TenantBaselineSeeder
         await context.SaveChangesAsync();
     }
 
+    /// <summary>Makes sure a calendar fiscal year exists for <paramref name="year"/>, with its twelve open periods. Skips it when the company already has a
+    /// year covering the start or end of that calendar year (including a company that keeps its own, non-calendar years). Without this a company that was set up
+    /// in 2026 could not post a single invoice or payment dated 1 January 2027 onwards ("no open fiscal period").</summary>
+    public static async Task<bool> EnsureFiscalYearAsync(ApplicationDbContext context, int year)
+    {
+        var first = new DateTime(year, 1, 1);
+        var last = new DateTime(year, 12, 31);
+        if (await context.FiscalYears.AnyAsync(y => (y.StartDate <= first && y.EndDate >= first) || (y.StartDate <= last && y.EndDate >= last)))
+            return false;
+
+        var fiscalYear = new FiscalYear { Name = $"السنة المالية {year}", StartDate = first, EndDate = last, IsClosed = false };
+        fiscalYear.Periods = Enumerable.Range(1, 12).Select(month =>
+        {
+            var start = new DateTime(year, month, 1);
+            return new FiscalPeriod
+            {
+                FiscalYearId = fiscalYear.Id, Name = start.ToString("MMMM yyyy"), PeriodNumber = month,
+                StartDate = start, EndDate = start.AddMonths(1).AddDays(-1), IsClosed = false
+            };
+        }).ToList();
+        context.FiscalYears.Add(fiscalYear);
+        await context.SaveChangesAsync();
+        return true;
+    }
+
     public static async Task SeedFiscalYearAsync(ApplicationDbContext context)
     {
         if (await context.FiscalYears.AnyAsync())

@@ -14,7 +14,9 @@ public record ProvisionTenantRequest(
     int? DemoExpiryDays = null,
     bool SeedDemoData = false,
     ProductScope ProductScope = ProductScope.Full,
-    BusinessType BusinessTypes = BusinessType.None);
+    BusinessType BusinessTypes = BusinessType.None,
+    /// <summary>Free Roma HR / Roma POS companies: how many months they are free before they must subscribe. Null = no limit.</summary>
+    int? FreeMonths = null);
 
 public record TenantDto(
     Guid Id,
