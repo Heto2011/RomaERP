@@ -22,13 +22,14 @@ public class SubscriptionPriceListTests
         => Assert.Equal(expected, SubscriptionPriceList.Find(plan, currency)!.Base);
 
     [Fact]
-    public void EgyptErpPlansHaveNoLaunchDiscount_ButRomaHrKeepsIt()
+    public void EgyptPlansHaveNoLaunchDiscount_AndRomaHrIs399With20PerExtraEmployee()
     {
         foreach (var plan in new[] { "mini", "essential", "business", "professional" })
             Assert.Equal(0, SubscriptionPriceList.Find(plan, "EGP")!.FoundingBase);
         var hr = SubscriptionPriceList.Find(SubscriptionPriceList.PeoplePlanCode, "EGP")!;
-        Assert.Equal(799, hr.Base);
-        Assert.Equal(400, hr.FoundingBase);
+        Assert.Equal(399, hr.Base);
+        Assert.Equal(0, hr.FoundingBase);
+        Assert.Equal(20, hr.ExtraUser);
     }
 
     [Theory]
@@ -124,7 +125,7 @@ public class SubscriptionPriceListTests
         Assert.Equal(0m, sar.ExtraBranch);
         foreach (var currency in new[] { "SAR", "EGP", "GBP", "AED", "QAR", "KWD", "BHD", "OMR" })
             Assert.NotNull(SubscriptionPriceList.Find(SubscriptionPriceList.PeoplePlanCode, currency));
-        Assert.Equal(400m, SubscriptionPriceList.Find(SubscriptionPriceList.PeoplePlanCode, "EGP")!.FoundingBase);
+        Assert.Equal(399m, SubscriptionPriceList.Find(SubscriptionPriceList.PeoplePlanCode, "EGP")!.Base);
         Assert.Equal(48m, SubscriptionPriceList.Find(SubscriptionPriceList.PeoplePlanCode, "AED")!.Base);   // 49 x 0.98
     }
 

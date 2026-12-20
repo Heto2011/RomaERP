@@ -136,7 +136,8 @@ public static class SubscriptionPriceList
         // Roma HR and the paid Roma POS plan cost 49 SAR (and the same figure in the pegged Gulf currencies, at the fixed rates). No separate launch price.
         [(PeoplePlanCode, Sar)] = new(Sar, 49, 0, 0, 5),
         [(PosPlusPlanCode, Sar)] = new(Sar, 49, 0, 0, 0),
-        [(PeoplePlanCode, Egp)] = new(Egp, 799, 400, 0, 100),
+        // Egypt: 399 EGP up to 25 employees (below the Egyptian HR tools we compared), 20 EGP per extra employee, no separate launch price.
+        [(PeoplePlanCode, Egp)] = new(Egp, 399, 0, 0, 20),
         [(PeoplePlanCode, Gbp)] = new(Gbp, 49, 24.5m, 0, 1.25m),
     };
 
