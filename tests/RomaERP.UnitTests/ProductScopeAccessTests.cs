@@ -85,3 +85,19 @@ public class ProductScopeAccessTests
         Assert.Equal(ProductScopeAccess.Area.Restaurant, ProductScopeAccess.AreaOf("/api/Restaurant/Orders"));
     }
 }
+
+public class ProductScopeEmployeeSelfLookupTests
+{
+    [Theory]
+    [InlineData("/api/employees/me")]
+    [InlineData("/api/employees/me/profile")]
+    public void AFreePosCompany_CanAskWhoItIsAsAnEmployee_SoTheCashierScreenOpens(string path)
+        => Assert.True(ProductScopeAccess.IsAllowed(ProductScope.PosOnly, path));
+
+    [Theory]
+    [InlineData("/api/employees")]
+    [InlineData("/api/employees/5f0d6c1e-0000-0000-0000-000000000000")]
+    [InlineData("/api/payroll/runs")]
+    public void ButTheRestOfHr_StaysClosedToAFreePosCompany(string path)
+        => Assert.False(ProductScopeAccess.IsAllowed(ProductScope.PosOnly, path));
+}

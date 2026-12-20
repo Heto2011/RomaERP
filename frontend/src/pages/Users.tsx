@@ -62,7 +62,8 @@ export default function Users() {
 
   useEffect(() => {
     load();
-    WarehousesApi.getAll().then((r) => setBranches(r.data.filter((w) => w.isActive))).catch(() => setBranches([]));
+    // A Roma HR company has no warehouses or branches to assign users to: do not ask for them.
+    if (!peopleOnly) WarehousesApi.getAll().then((r) => setBranches(r.data.filter((w) => w.isActive))).catch(() => setBranches([]));
   }, []);
 
   function toggleRole(list: string[], role: string): string[] {

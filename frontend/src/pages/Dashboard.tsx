@@ -13,6 +13,7 @@ import {
 import { getErrorMessage } from "../api/client";
 import { useLanguage } from "../i18n/LanguageContext";
 import { useAuth } from "../context/AuthContext";
+import { ProductScope } from "../api/types";
 import {
   IconChat,
   IconList,
@@ -174,8 +175,9 @@ export default function Dashboard() {
     // A company's product may not include every area (HR, journal screens, ...): a refused call just leaves that figure empty.
     const ignore = () => undefined;
     AccountsApi.getAll().then((r) => setAccountsCount(r.data.length)).catch(ignore);
-    EmployeesApi.getAll().then((r) => setEmployeesCount(r.data.length)).catch(ignore);
-    JournalEntriesApi.trialBalance().then((r) => {
+    const posOnly = user?.productScope === ProductScope.PosOnly;   // a free POS company has no HR or journal screens: do not even ask
+    if (!posOnly) EmployeesApi.getAll().then((r) => setEmployeesCount(r.data.length)).catch(ignore);
+    if (!posOnly) JournalEntriesApi.trialBalance().then((r) => {
       setTotalDebit(r.data.reduce((sum, l) => sum + l.totalDebit, 0));
       setTotalCredit(r.data.reduce((sum, l) => sum + l.totalCredit, 0));
     }).catch(ignore);

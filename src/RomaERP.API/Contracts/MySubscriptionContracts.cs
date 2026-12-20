@@ -11,4 +11,7 @@ public record ReportInvoicePaymentRequest(string? PaymentReference, string? Note
 public record UpgradeOfferPlanDto(string PlanCode, int IncludedBranches, int IncludedUsers, decimal Price, decimal? ListPrice, bool LaunchOffer);
 /// <summary>A limit of the free plan the company has reached: Kind is "employees", "users" or "branches".</summary>
 public record UpgradeLimitDto(string Kind, int Used, int Limit);
-public record UpgradeOfferDto(bool Show, string Currency, List<UpgradeOfferPlanDto> Plans, List<UpgradeLimitDto>? ReachedLimits = null);
+/// <summary>The paid version of the free product a company is on (Roma HR or Roma POS): its monthly price in the company's currency and what it includes.</summary>
+public record StandalonePlanDto(string PlanCode, decimal Price, string Currency, int? IncludedEmployees, int IncludedUsers, int? IncludedBranches);
+
+public record UpgradeOfferDto(bool Show, string Currency, List<UpgradeOfferPlanDto> Plans, List<UpgradeLimitDto>? ReachedLimits = null, StandalonePlanDto? Standalone = null);

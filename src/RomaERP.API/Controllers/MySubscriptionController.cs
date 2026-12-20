@@ -154,7 +154,25 @@ public class MySubscriptionController : ControllerBase
         var usage = await _planLimits.GetUsageAsync(ct);
         var reached = RomaERP.Application.Common.UpgradeLimitRules.Reached(usage)
             .Select(l => new UpgradeLimitDto(l.Kind, l.Used, l.Limit)).ToList();
-        return Ok(new UpgradeOfferDto(plans.Count > 0, currency, plans, reached));
+        // A free Roma HR / Roma POS company also sees what the paid version of its own product costs.
+        StandalonePlanDto? standalone = null;
+        var standaloneCode = tenant.ProductScope == RomaERP.Domain.Tenancy.ProductScope.PeopleOnly ? RomaERP.Domain.Tenancy.SubscriptionPriceList.PeoplePlanCode
+            : tenant.ProductScope == RomaERP.Domain.Tenancy.ProductScope.PosOnly ? RomaERP.Domain.Tenancy.SubscriptionPriceList.PosPlusPlanCode : null;
+        if (standaloneCode is not null && RomaERP.Domain.Tenancy.SubscriptionPriceList.Find(standaloneCode, currency) is { Base: > 0 } sp)
+        {
+            var sPlan = await Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.FirstOrDefaultAsync(
+                System.Linq.Queryable.Where(_central.SubscriptionPlans, p => p.Code == standaloneCode), ct);
+            if (sPlan is not null)
+            {
+                var isPeople = standaloneCode == RomaERP.Domain.Tenancy.SubscriptionPriceList.PeoplePlanCode;
+                standalone = new StandalonePlanDto(standaloneCode,
+                    Math.Round(sp.Base, RomaERP.Domain.Tenancy.SubscriptionPriceList.DecimalsFor(currency), MidpointRounding.AwayFromZero), currency,
+                    isPeople ? RomaERP.Domain.Tenancy.SubscriptionPriceList.PeoplePlanIncludedEmployees : null,
+                    isPeople ? sPlan.IncludedUsers : RomaERP.Domain.Tenancy.SubscriptionPriceList.PosPlusIncludedUsers,
+                    isPeople ? null : RomaERP.Domain.Tenancy.SubscriptionPriceList.PosPlusIncludedBranches);
+            }
+        }
+        return Ok(new UpgradeOfferDto(plans.Count > 0 || standalone is not null, currency, plans, reached, standalone));
     }
 
     /// <summary>The free period of a Roma HR / Roma POS company: when it ends, how many days are left, and which phase it is in

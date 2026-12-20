@@ -1044,7 +1044,8 @@ export interface ExtrasInfo {
 }
 
 export interface UpgradeOfferPlan { planCode: string; includedBranches: number; includedUsers: number; price: number; listPrice: number | null; launchOffer: boolean }
-export interface UpgradeOffer { show: boolean; currency: string; plans: UpgradeOfferPlan[]; reachedLimits?: { kind: "employees" | "users" | "branches"; used: number; limit: number }[] }
+export interface StandalonePlan { planCode: string; price: number; currency: string; includedEmployees: number | null; includedUsers: number; includedBranches: number | null }
+export interface UpgradeOffer { show: boolean; currency: string; plans: UpgradeOfferPlan[]; reachedLimits?: { kind: "employees" | "users" | "branches"; used: number; limit: number }[]; standalone?: StandalonePlan | null }
 
 export interface FreeExpiry { endsAtUtc: string; readOnlyUntilUtc: string; daysLeft: number; phase: "None" | "Free" | "ReadOnly" | "Locked" }
 

@@ -70,6 +70,8 @@ public static class ProductScopeAccess
     {
         var p = (path ?? string.Empty).Trim('/');
         if (p.StartsWith("api/", StringComparison.OrdinalIgnoreCase)) p = p[4..];
+        // "Who am I as an employee?": the POS screen and cashier shifts need it, so it belongs to no product area (a free POS company must be able to sell).
+        if (p.Equals("employees/me", StringComparison.OrdinalIgnoreCase) || p.StartsWith("employees/me/", StringComparison.OrdinalIgnoreCase)) return Area.Common;
         var segment = p.Split('/', 2)[0];
         return AreaBySegment.GetValueOrDefault(segment, Area.Common);
     }

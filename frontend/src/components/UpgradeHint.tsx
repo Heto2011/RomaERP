@@ -63,6 +63,13 @@ export default function UpgradeHint() {
           ? "المحاسبة والمبيعات والمشتريات والمخزون والمطعم والموارد البشرية والمساعد الذكي مربوطين ببعض، وبيانات واحدة من غير إدخال مرتين."
           : "Accounting, sales, purchasing, inventory, restaurant, HR and the AI assistant are connected, with one set of data and no double entry."}
       </div>
+      {offer.standalone && (
+        <div style={{ marginTop: 10, fontSize: 13 }}>
+          {ar
+            ? `نسخة منتجك المدفوعة: ${money(offer.standalone.price)} ${unitAr[offer.standalone.currency] ?? offer.standalone.currency} شهريًا${offer.standalone.includedEmployees ? ` لحد ${offer.standalone.includedEmployees} موظف` : ` لحد ${offer.standalone.includedUsers} مستخدمين`}.`
+            : `The paid version of your product: ${money(offer.standalone.price)} ${offer.standalone.currency} / month${offer.standalone.includedEmployees ? `, up to ${offer.standalone.includedEmployees} employees` : `, up to ${offer.standalone.includedUsers} users`}.`}
+        </div>
+      )}
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 10 }}>
         {offer.plans.map((p) => (
           <div key={p.planCode} style={{ border: "1px solid var(--color-border)", borderRadius: 10, padding: "8px 12px", fontSize: 13 }}>

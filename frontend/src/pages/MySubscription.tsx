@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MySubscriptionApi, type ExtrasInfo } from "../api/services";
+import { MySubscriptionApi, type ExtrasInfo, type FreeExpiry, type StandalonePlan } from "../api/services";
 import type { FreePlanUsage } from "../api/types";
 import { IconCopy, IconCheck } from "../components/icons";
 import { ProductScope, type TenantSubscription, type SubscriptionInvoice, type BankTransferInfo } from "../api/types";
@@ -37,6 +37,8 @@ export default function MySubscriptionPage() {
   const [extras, setExtras] = useState<ExtrasInfo | null>(null);
   const [aiCredits, setAiCredits] = useState<number | null>(null);
   const [freePlan, setFreePlan] = useState<FreePlanUsage | null>(null);
+  const [freeExpiry, setFreeExpiry] = useState<FreeExpiry | null>(null);
+  const [standalone, setStandalone] = useState<StandalonePlan | null>(null);
   const [extrasBusy, setExtrasBusy] = useState(false);
   const [extrasMessage, setExtrasMessage] = useState<string | null>(null);
   const extrasPaid = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("extras") === "1";
@@ -56,6 +58,8 @@ export default function MySubscriptionPage() {
   useEffect(() => {
     MySubscriptionApi.getAiCredits().then((r) => setAiCredits(r.data.balance)).catch(() => setAiCredits(null));
     MySubscriptionApi.getFreePlan().then((r) => setFreePlan(r.data)).catch(() => setFreePlan(null));
+    MySubscriptionApi.getFreeExpiry().then((r) => setFreeExpiry(r.data && r.data.phase !== "None" ? r.data : null)).catch(() => setFreeExpiry(null));
+    MySubscriptionApi.getUpgradeOffer().then((r) => setStandalone(r.data.standalone ?? null)).catch(() => setStandalone(null));
     load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -218,7 +222,7 @@ export default function MySubscriptionPage() {
         <td>
           {used} <span className="text-muted">/ {unlimited ? t.mySubscription.unlimited : `${included} ${t.mySubscription.extraIncluded}`}{paid > 0 ? ` + ${paid} ${t.mySubscription.extraPaidCount}` : ""}</span>
         </td>
-        <td className="mono">${price} <span className="text-muted">{t.mySubscription.extraPriceNote}</span></td>
+        <td className="mono">{price} {subscription?.currency} <span className="text-muted">{t.mySubscription.extraPriceNote}</span></td>
         <td style={{ whiteSpace: "nowrap" }}>
           {available ? (
             <>
@@ -307,6 +311,12 @@ export default function MySubscriptionPage() {
               {freePlan.isHr
                 ? <tr><td>{t.mySubscription.employeesUsage}</td><td>{freePlan.usedEmployees ?? 0} / {freePlan.includedEmployees ?? 0}</td></tr>
                 : <tr><td>{t.mySubscription.branchesUsage}</td><td>{freePlan.usedBranches} / {freePlan.includedBranches}</td></tr>}
+              {freeExpiry && (
+                <tr><td>{t.mySubscription.freePeriodEnds}</td><td>{new Date(freeExpiry.endsAtUtc).toLocaleDateString()}{freeExpiry.phase === "Free" ? ` (${freeExpiry.daysLeft} ${t.mySubscription.daysLeft})` : ""}</td></tr>
+              )}
+              {standalone && (
+                <tr><td>{t.mySubscription.paidVersion}</td><td>{standalone.price} {standalone.currency} {t.mySubscription.perMonth}{standalone.includedEmployees ? ` · ${t.mySubscription.upToEmployees.replace("{n}", String(standalone.includedEmployees))}` : ` · ${t.mySubscription.upToUsers.replace("{n}", String(standalone.includedUsers))}`}</td></tr>
+              )}
               {!freePlan.isHr && freePlan.planName === "Roma Accounting" && (
                 <tr><td>{t.mySubscription.freePlanInvoices}</td><td>{freePlan.usedInvoicesThisMonth}{freePlan.includedInvoicesPerMonth > 0 ? ` / ${freePlan.includedInvoicesPerMonth}` : ""}</td></tr>
               )}
@@ -383,7 +393,7 @@ export default function MySubscriptionPage() {
         </div>
       )}
 
-      {extras && outsideEgypt && (
+      {extras && outsideEgypt && !freePlan?.isFreeBooks && (
         <div className="card">
           <h3 style={{ marginTop: 0 }}>{t.mySubscription.extrasTitle}</h3>
           <p className="text-muted">{t.mySubscription.extrasIntro}</p>
@@ -431,7 +441,7 @@ export default function MySubscriptionPage() {
             </div>
           );
         })()}
-        {outsideEgypt && !cardOptions?.enabled && extras?.enabled && <div className="text-muted">{t.mySubscription.cardActive}</div>}
+        {outsideEgypt && !cardOptions?.enabled && extras?.enabled && !freePlan?.isFreeBooks && <div className="text-muted">{t.mySubscription.cardActive}</div>}
         {!bankInfo?.configured && !(outsideEgypt && cardOptions?.enabled) && !(outsideEgypt && extras?.enabled) && <div className="text-muted">{outsideEgypt ? t.mySubscription.cardPaymentSoon : t.mySubscription.bankNotConfigured}</div>}
         {bankInfo?.configured && subscription && subscription.outstandingAmount > 0 && (
           <div style={{ display: "flex", gap: 10, alignItems: "center", marginBottom: 12 }}>
