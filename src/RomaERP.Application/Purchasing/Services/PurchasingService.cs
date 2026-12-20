@@ -146,6 +146,8 @@ public class PurchasingService : IPurchasingService
             ?? throw new NotFoundException(nameof(FiscalPeriod), dto.FiscalPeriodId);
         if (period.IsClosed)
             throw new ValidationAppException("لا يمكن تسجيل فاتورة لفترة محاسبية مقفلة.");
+        if (dto.InvoiceDate.Date < period.StartDate.Date || dto.InvoiceDate.Date > period.EndDate.Date)
+            throw new ValidationAppException("تاريخ الفاتورة خارج الفترة المحاسبية المختارة. اختار الفترة اللي بتغطي التاريخ ده.");
 
         var accountIds = dto.Lines.Select(l => l.AccountId).Distinct().ToList();
         var accounts = await _context.Accounts.Where(a => accountIds.Contains(a.Id) && !a.IsDeleted).ToListAsync(ct);

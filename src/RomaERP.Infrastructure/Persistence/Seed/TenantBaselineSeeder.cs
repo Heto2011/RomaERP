@@ -169,6 +169,9 @@ public static class TenantBaselineSeeder
         fiscalYear.Periods = periods;
         context.FiscalYears.Add(fiscalYear);
         await context.SaveChangesAsync();
+
+        // The next year too, so a company opened in December can post on 1 January.
+        await EnsureFiscalYearAsync(context, year + 1);
     }
 
     public static async Task SeedCostCenterAsync(ApplicationDbContext context)

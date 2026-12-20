@@ -216,6 +216,10 @@ public class PurchasingServiceTests
         var (ctx, _, _, _, expense, _, vendor, period) = await SeedAsync();
         var service = new PurchasingService(ctx, new FakeHtmlToPdfRenderer(), new ItemLotService(ctx), new ExchangeRateService(ctx, new FakeExchangeRateProvider()));
         var today = DateTime.UtcNow.Date;
+        // These invoices are back-dated up to 120 days, so the period has to cover them (an invoice outside its period is refused).
+        period.StartDate = today.AddDays(-200);
+        period.EndDate = today.AddDays(30);
+        await ctx.SaveChangesAsync();
 
         async Task<PurchaseInvoiceDto> CreateAt(DateTime invoiceDate, decimal unitPrice)
             => await service.CreateInvoiceAsync(new CreatePurchaseInvoiceDto

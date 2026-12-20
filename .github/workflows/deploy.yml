@@ -269,6 +269,24 @@ jobs:
 
             # One compiler process, no long-lived compiler server: the least memory the build can use on this small server.
             dotnet publish src/RomaERP.API/RomaERP.API.csproj -c Release -o /var/www/romaerp-api -maxcpucount:1 -p:UseSharedCompilation=false
+
+            # PDFs (invoices, payslips) are made by a headless Chromium that the API starts. It must exist on disk for the user the
+            # service runs as; without it every PDF answers 500. Installed once, then skipped. A failure here never stops the deploy.
+            SVC_USER=$(systemctl show romaerp-api --property=User --value 2>/dev/null || true)
+            SVC_USER=${SVC_USER:-root}
+            PW_NODE=$(ls /var/www/romaerp-api/.playwright/node/linux-*/node 2>/dev/null | head -1 || true)
+            if [ -n "$PW_NODE" ]; then
+              if ! su -s /bin/bash "$SVC_USER" -c 'ls "$HOME"/.cache/ms-playwright/chromium-* >/dev/null 2>&1'; then
+                echo "Installing Chromium for PDF generation (first time only, user: $SVC_USER)"
+                "$PW_NODE" /var/www/romaerp-api/.playwright/package/cli.js install-deps chromium >/dev/null 2>&1 || echo "WARNING: could not install the system libraries Chromium needs"
+                su -s /bin/bash "$SVC_USER" -c "'$PW_NODE' /var/www/romaerp-api/.playwright/package/cli.js install chromium" || echo "WARNING: could not install Chromium; PDFs will not work"
+              else
+                echo "Chromium for PDFs: already installed"
+              fi
+            else
+              echo "WARNING: Playwright driver not found in the published API; PDFs will not work"
+            fi
+
             systemctl restart romaerp-api
             sleep 5
             API_STATUS=$(systemctl is-active romaerp-api || true)

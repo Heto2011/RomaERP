@@ -269,11 +269,29 @@ public class SalesServiceTests
     }
 
     [Fact]
+    public async Task AnInvoiceDatedOutsideItsChosenPeriod_IsRefused()
+    {
+        var (ctx, _, _, _, _, _, customer, period) = await SeedAsync();
+        var service = new SalesService(ctx, new FakeHtmlToPdfRenderer(), new ExchangeRateService(ctx, new FakeExchangeRateProvider()));
+        var outside = period.EndDate.AddDays(20);   // e.g. 5 January posted into a December period
+
+        await Assert.ThrowsAsync<ValidationAppException>(() => service.CreateInvoiceAsync(new CreateSalesInvoiceDto
+        {
+            CustomerId = customer.Id, InvoiceDate = outside, FiscalPeriodId = period.Id, PaymentTerm = PaymentTerm.Credit,
+            Lines = { new SalesInvoiceLineInputDto { Description = "بند", Quantity = 1, UnitPrice = 10 } }
+        }));
+    }
+
+    [Fact]
     public async Task GetArAging_BucketsOutstandingInvoicesByAge()
     {
         var (ctx, _, _, _, _, _, customer, period) = await SeedAsync();
         var service = new SalesService(ctx, new FakeHtmlToPdfRenderer(), new ExchangeRateService(ctx, new FakeExchangeRateProvider()));
         var today = DateTime.UtcNow.Date;
+        // These invoices are back-dated up to 120 days, so the period has to cover them (an invoice outside its period is refused).
+        period.StartDate = today.AddDays(-200);
+        period.EndDate = today.AddDays(30);
+        await ctx.SaveChangesAsync();
 
         async Task<SalesInvoiceDto> CreateAt(DateTime invoiceDate, decimal unitPrice)
             => await service.CreateInvoiceAsync(new CreateSalesInvoiceDto

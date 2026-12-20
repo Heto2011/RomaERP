@@ -7,11 +7,11 @@ using RomaERP.Infrastructure.Tenancy;
 namespace RomaERP.API.BackgroundServices;
 
 /// <summary>Keeps every company's fiscal years ahead of the calendar: the current year and the next one always exist, so on 1 January nobody
-/// meets "no open fiscal period" when they raise an invoice or record a payment. Runs at startup, then every 12 hours. Only ever adds a missing
+/// meets "no open fiscal period" when they raise an invoice or record a payment. Runs at startup, then every hour. Only ever adds a missing
 /// year; it never changes or closes an existing one.</summary>
 public class FiscalYearBackgroundService : BackgroundService
 {
-    private static readonly TimeSpan Interval = TimeSpan.FromHours(12);
+    private static readonly TimeSpan Interval = TimeSpan.FromHours(1);
 
     private readonly IServiceProvider _services;
     private readonly ILogger<FiscalYearBackgroundService> _logger;

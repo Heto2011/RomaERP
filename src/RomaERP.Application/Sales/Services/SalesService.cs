@@ -157,6 +157,8 @@ public class SalesService : ISalesService
             ?? throw new NotFoundException(nameof(FiscalPeriod), dto.FiscalPeriodId);
         if (period.IsClosed)
             throw new ValidationAppException("لا يمكن تسجيل فاتورة لفترة محاسبية مقفلة.");
+        if (dto.InvoiceDate.Date < period.StartDate.Date || dto.InvoiceDate.Date > period.EndDate.Date)
+            throw new ValidationAppException("تاريخ الفاتورة خارج الفترة المحاسبية المختارة. اختار الفترة اللي بتغطي التاريخ ده.");
 
         // Pre-validate inventory lines (load items + check stock) before mutating anything.
         var itemLineInputs = dto.Lines.Where(l => l.ItemId.HasValue).ToList();

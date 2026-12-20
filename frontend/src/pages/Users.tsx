@@ -55,7 +55,8 @@ export default function Users() {
   const [passwordResetSuccessId, setPasswordResetSuccessId] = useState<string | null>(null);
 
   async function load() {
-    const [usersRes, employeesRes] = await Promise.all([UsersApi.getAll(), EmployeesApi.getAll()]);
+    // A company without the HR area (free Accounting or POS) is refused the employee list: the users must still show.
+    const [usersRes, employeesRes] = await Promise.all([UsersApi.getAll(), EmployeesApi.getAll().catch(() => ({ data: [] as Employee[] }))]);
     setUsers(usersRes.data);
     setEmployees(employeesRes.data);
   }
