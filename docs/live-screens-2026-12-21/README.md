@@ -1,0 +1,63 @@
+# Live screenshots — 2026-12-21 (romagroup.app, test companies)
+
+Test data was added by API (only inside the four test companies; nothing deleted). Companies R1 (POS Egypt), R2 (HR Saudi), R3 (Full ERP Egypt), R4 (Accounting Saudi). In-app screens use the **Arabic UI**, desktop 1366x850 @2x unless "phone" (390x844).
+
+## Files
+| File | Shows |
+|---|---|
+| 01-home-6-cards.png | Public home (roma-group.html), desktop, 6 product cards |
+| 02-home-6-cards-phone.png | Same, 390x844 phone |
+| 03-roma-pos-page.png | Roma POS marketing page, Arabic, full page |
+| 04-roma-hr-page.png | Roma HR marketing page, Arabic, full page |
+| 05-roma-accounting-page.png | Roma Accounting marketing page, Arabic, full page |
+| 06-pricing-page-qr.png | roma-erp.html from prices (#tiers) down to the QR block |
+| 06a-pricing-tiers.png / 06b-qr-section.png | Extra crops: prices only / QR block only |
+| 07-r1-pos-screen-desktop.png | R1 cashier POS, shift open, table 5 order selected, menu tabs + dishes |
+| 08-r1-pos-screen-phone.png | Same on phone |
+| 09-r1-kitchen-display.png | R1 kitchen screen with 2 open orders |
+| 10-r1-tables.png | R1 tables: 6 tables, 2 busy |
+| 18-r1-my-subscription.png | R1 My subscription page |
+| 20-r1-home-upgrade-card.png | R1 home with the upgrade card |
+| 24-r1-purchase-receiving-vendor-dialog.png | R1 purchase receiving with the "New vendor" dialog open (not saved) |
+| 11-r3-invoice-pdf-page1.png | R3 sales invoice SI-000009 PDF, page 1 |
+| 12-r3-invoice-pdf-phone-width.png | Same page rendered 390px wide |
+| 14-r3-dashboard-desktop.png / 15-r3-dashboard-phone.png | R3 home dashboard |
+| 16-r3-sales-invoices-list.png | R3 sales invoices list |
+| 17-r3-fiscal-years.png | R3 fiscal years 2027 and 2026 |
+| 27-dark-mode-r3-dashboard.png | R3 dashboard in dark mode |
+| 13-r2-payslip-pdf-ar.png | R2 Arabic payslip PDF (Noura Al-Dosari), page 1 |
+| 19-r2-my-subscription.png | R2 My subscription |
+| 21-r2-people-home-desktop.png / 22-r2-people-home-phone.png | R2 People home, desktop / phone with bottom bar |
+| 23-r2-payroll.png | R2 payroll runs (December 2026 approved) |
+| 23b-r2-employees.png | Extra: R2 employee list |
+| 25-r4-users.png | R4 users page |
+| 26-r4-balance-sheet.png | R4 balance sheet after 3 customers and 4 invoices |
+
+## Not done / limits
+- **Company rename ("مطعم الورد", "شركة النور للتجارة", "شركة الأفق للخدمات"), Cairo address, tax number, phone: NOT possible.** There is no company-settings page or customer-facing API to change them (only /system, which was off limits). So screens and PDFs still show the signup names ("لايف تست r2/r3").
+- R1/R3 data had mostly been created already by the earlier attempt (menu of 16 items, 12 orders, 7 customers, invoices); I only added shift, extra R3 invoices, and all R2 and R4 data.
+- Only 1 attendance record (see below).
+
+## Things that look wrong, broken, cut off or ugly
+- Company rename/address/tax number: NO tenant-facing way exists (no settings page or endpoint; only /system, which was off-limits). R1/R3/R2 keep their signup names; PDFs show no Cairo address/tax number. Product gap.
+- R1 POS phone (08): the 3 panels do not fit in 390px; order list is squeezed on the right, the menu grid is cut off at the edge and the ticket is clipped (cut off).
+- R1 menu: two leftover English category tabs ("Burgers", "Drinks") next to the Arabic ones, from earlier test items (mixed language).
+- R1 vendor dialog (24): button reads "+ + مورد جديد" (double plus); dialog fields stacked with labels tight above inputs.
+- R1 POS desktop (07): order ticket's line names are truncated ("ساندوتش ...").
+- R3 data: 7 customers (incl. leftover "عميل اختبار"), 6 vendors, 10 items, 13 sales invoices (cash, credit, part-paid), 9 purchase invoices. I added 4 larger sales invoices (SI-000011..14) because purchases (~190k) were far above sales and the dashboard showed negative profit.
+- R3 dashboard (14/15/27): "السيولة المتاحة" (cash available) is still NEGATIVE (-83,374) — no opening capital/cash was entered, purchases paid in cash. Looks alarming to a customer. Also the "6-month sales" chart is empty for Jul–Oct except one thin bar.
+- R3 invoice PDF (11/12): header shows the signup name "لايف تست r3 / LiveTest R3 2026-12-21" (no Cairo address, phone or tax number because there is no way to set them); Arabic text renders correctly; the totals block (الصافي/الضريبة/الإجمالي) sits on the LEFT while the rest of the page is right-to-left (direction mismatch). Footer text in Arabic fine. Customer box shows only the name (no address/tax no.).
+- R3 phone dashboard (15): everything shrinks into a single narrow column; tiny text in the full-page screenshot, top menu wraps into several rows.
+- R3 invoices list (16): 8 action buttons per row; very wide table; "الفاتورة الإلكترونية" column shows "لم تُرسل" on every row (even for Egyptian co. with no e-invoicing set up).
+- R3 fiscal years (17): 2027 and 2026 both present, all 12 periods open. 2027 listed first.
+- R2 data: departments المبيعات/المحاسبة/التشغيل, 5 positions, 6 employees (EMP-101..106, 4,000–12,000 SAR). Creating an employee with nationality "Saudi" (free text instead of ISO code "SA") returns HTTP 500 "unexpected error" instead of a clear 400 (API problem). EMP-101 was first created with wrong data and corrected via PUT.
+- R2 attendance: check-in only works for the logged-in user's own employee record and needs GPS (+face photo if set), so only ONE attendance record (admin, outside the geofence) exists — not "a few".
+- R2 leave: both leave requests were filed by the admin's own employee "Live Tester" (the API only creates for yourself): one annual (28–31 Dec, pending, shows on home "needs your approval") and one sick leave (approved). Names in the people home show the English name "Live Tester" in the Arabic UI.
+- R2 payroll (23): December 2026 run, 8 employees, total net 46,417.5, approved. An earlier "Dec 2026 live test" run (2 employees) also exists for the same month, so the list shows two December runs (confusing). Net salary of the 12,000 employee is 10,830 (GOSI 9%), amounts shown like "46,417.5" / "5,415" without a currency symbol.
+- R2 payslip PDF (13): Arabic renders and reads right-to-left correctly; page is mostly empty (payslip occupies top third). Header shows the signup name "لايف تست r2 / LiveTest R2 2026-12-21". The date line "تاريخ الدفع: 21-12-2026" is formatted as day-month-year with Latin digits while the rest is Arabic text.
+- R2 home (21/22): upgrade card shows list price struck through directly beside the price ("14999" / "249199") — the strike-through and the real price visually merge into one number. On the phone (22) the bottom bar has 5 icons (home, me, people, payroll, more) and works; the upgrade card takes most of the first screen.
+- R2 my-subscription (19): bank-transfer card shows an EGYPTIAN IBAN/bank (QNB) to a Saudi company with a personal account-holder name; "Current plan" shows Arabic plan name "روما إتش آر (مجاني)". Shows "10 / 8 active employees" style lines ("الموظفون النشطون 10/8"?) — check: reads "10 / 8" which looks reversed.
+- R4 (25/26): users page lists only the admin (English name "Live Tester" under Arabic UI); one tab highlight "الإعدادات" fine. Balance sheet balances (63,940 = 8,340 VAT + 55,600 profit), shows cash 21,965 and customers 41,975. 3 customers and 4 invoices (2 cash-paid, 2 credit) were added; VAT 15%.
+- Language: all in-app screenshots were taken with the Arabic UI (language saved as ar) except the home pages 01/02, which are English by default. Public pages 03–05 are Arabic via the language button.
+- Public pages: 01 home page is dark-themed with 6 cards (RomaERP, Roma POS, Roma Accounting, Roma HR, Roma AI, Roma Tools), the Arabic button is top left; 4th row text in cards is fine. QR (06): see top.
+- 06: the QR <img> points to api.qrserver.com. In MY sandbox the image did NOT load (broken-image icon and "QR code" alt text, naturalWidth 0) because this environment's network proxy blocks api.qrserver.com, so I cannot say whether it loads for real customers. If that third-party site is blocked or down, customers see a broken image. 06a/06b are extra crops of the prices and the QR section.
