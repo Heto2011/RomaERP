@@ -68,12 +68,12 @@ export default function PeopleLayout({ children }: { children: ReactNode }) {
     { to: "/people/performance", label: t.hr.performanceTitle, icon: <IconBarChart /> },
     { to: "/people/surveys", label: t.hr.surveysTitle, icon: <IconChat /> },
     { to: "/people/employee-requests", label: t.hr.employeeRequestsTitle, icon: <IconCheck /> },
-    ...(isAdmin ? [{ to: "/people/subscription", label: t.mySubscription.title, icon: <IconDollar /> }] : []),
+    ...(isAdmin ? [{ to: "/people/subscription", label: t.mySubscription.title, icon: <IconDollar /> }, { to: "/people/company-profile", label: lang === "ar" ? "بيانات الشركة" : "Company profile", icon: <IconBuilding /> }] : []),
   ];
 
   const byTo = (...paths: string[]) => managerLinks.filter((l) => paths.includes(l.to));
   const groups: { section: string; items: NavItem[] }[] = [
-    { section: t.nav.general, items: [...selfServiceLinks, ...byTo("/people/subscription")] },
+    { section: t.nav.general, items: [...selfServiceLinks, ...byTo("/people/subscription", "/people/company-profile")] },
     ...(isHr
       ? [
           { section: t.nav.employees, items: byTo("/people/calendar", "/people/employees", "/people/users", "/people/departments", "/people/positions", "/people/employee-contracts") },

@@ -105,6 +105,7 @@ public static class PayslipHtmlTemplate
                   <div>
                     <p class="company">{{Enc(arabic ? settings.CompanyNameAr : (string.IsNullOrWhiteSpace(settings.CompanyNameEn) ? settings.CompanyNameAr : settings.CompanyNameEn))}}</p>
                     <div class="sub">{{Enc(arabic ? settings.CompanyNameEn : settings.CompanyNameAr)}}</div>
+                    {{RomaERP.Application.Common.CompanyHeaderHtml.ContactLines(settings, arabic)}}
                   </div>
                   <div>
                     <h1>{{L("كشف راتب", "Payslip")}}</h1>

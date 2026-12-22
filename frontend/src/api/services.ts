@@ -1049,6 +1049,12 @@ export interface UpgradeOffer { show: boolean; currency: string; plans: UpgradeO
 
 export interface FreeExpiry { endsAtUtc: string; readOnlyUntilUtc: string; daysLeft: number; phase: "None" | "Free" | "ReadOnly" | "Locked" }
 
+export interface CompanyProfile { companyNameAr: string; companyNameEn: string; taxRegistrationNumber: string | null; commercialRegisterNumber: string | null; address: string | null; city: string | null; phone: string | null }
+export const CompanyProfileApi = {
+  get: () => apiClient.get<CompanyProfile>("/company-profile"),
+  update: (data: CompanyProfile) => apiClient.put<CompanyProfile>("/company-profile", data),
+};
+
 export const MySubscriptionApi = {
   getFreeExpiry: () => apiClient.get<FreeExpiry | null>("/my-subscription/free-expiry"),
   getUpgradeOffer: () => apiClient.get<UpgradeOffer>("/my-subscription/upgrade-offer"),

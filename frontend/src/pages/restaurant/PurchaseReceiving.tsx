@@ -183,7 +183,7 @@ export default function PurchaseReceivingPage() {
                   ))}
                 </select>
                 <button type="button" className="btn btn-secondary btn-sm" onClick={openNewVendor}>
-                  + {t.purchasing.newVendor}
+                  {t.purchasing.newVendor}
                 </button>
               </div>
             </div>

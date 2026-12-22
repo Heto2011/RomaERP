@@ -10,6 +10,11 @@ public class CompanySettings : AuditableEntity
     public string CompanyNameEn { get; set; } = string.Empty;
     public Country Country { get; set; }
     public string? TaxRegistrationNumber { get; set; }
+    /// <summary>Printed under the company name on invoices and payslips. The owner edits these from the company profile page.</summary>
+    public string? CommercialRegisterNumber { get; set; }
+    public string? Address { get; set; }
+    public string? City { get; set; }
+    public string? Phone { get; set; }
     public decimal VatRate { get; set; }
 
     /// <summary>When on, selling or issuing an item from a branch needs that branch to hold enough of it (its own stock), not just the

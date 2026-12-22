@@ -2411,3 +2411,15 @@ td,
   .people-sheet .dash-app-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .people-sheet-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 }
+
+/* The cashier screen on a phone: the three panels (open orders, menu, ticket) stack instead of squeezing side by side. */
+@media (max-width: 820px) {
+  .pos-page { height: auto; min-height: 100vh; overflow: visible; padding: 10px; }
+  .pos-layout { flex-direction: column; height: auto; min-height: 0; gap: 10px; }
+  .pos-orders-rail { width: 100%; display: flex; flex-direction: row; align-items: stretch; gap: 8px; overflow-x: auto; overflow-y: hidden; padding: 8px; }
+  .pos-orders-rail-title { flex: 0 0 auto; align-self: center; white-space: nowrap; margin: 0; }
+  .pos-order-chip { flex: 0 0 auto; min-width: 150px; }
+  .pos-menu-area { min-height: 340px; max-height: 60vh; }
+  .pos-menu-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+  .pos-cart-panel { width: 100%; min-height: 260px; }
+}

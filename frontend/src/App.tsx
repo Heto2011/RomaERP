@@ -134,6 +134,7 @@ import MySurveys from "./pages/hr/MySurveys";
 import Careers from "./pages/Careers";
 import MySchedule from "./pages/hr/MySchedule";
 import PartyForm from "./pages/PartyForm";
+import CompanyProfilePage from "./pages/CompanyProfile";
 import RestaurantReservations from "./pages/restaurant/RestaurantReservations";
 import RestaurantMenu from "./pages/restaurant/RestaurantMenu";
 import RestaurantSetup from "./pages/restaurant/RestaurantSetup";
@@ -228,6 +229,7 @@ export default function App() {
       <Route path="/system/support-tickets" element={<SupportTicketsPage />} />
       <Route path="/" element={<RootRoute />} />
       <Route path="/users" element={<ProtectedRoute><Users /></ProtectedRoute>} />
+      <Route path="/company-profile" element={<ProtectedRoute><CompanyProfilePage /></ProtectedRoute>} />
       <Route path="/integrations" element={<ProtectedRoute><Integrations /></ProtectedRoute>} />
       <Route path="/my-profile" element={<ProtectedRoute><MyProfile /></ProtectedRoute>} />
       <Route path="/alerts" element={<ProtectedRoute><AlertsPage /></ProtectedRoute>} />
@@ -339,6 +341,8 @@ export default function App() {
       <Route path="/people/salary-components" element={<PeopleRoute managerOnly><SalaryComponentsPage /></PeopleRoute>} />
       <Route path="/people/labor-report" element={<PeopleRoute managerOnly><LaborReportPage /></PeopleRoute>} />
       <Route path="/people/subscription" element={<PeopleRoute adminOnly><MySubscriptionPage /></PeopleRoute>} />
+      <Route path="/people/company-profile" element={<PeopleRoute adminOnly><CompanyProfilePage /></PeopleRoute>} />
+      <Route path="/restaurant-portal/company-profile" element={<RestaurantPortalRoute><CompanyProfilePage /></RestaurantPortalRoute>} />
       <Route path="/people/employee-requests" element={<PeopleRoute managerOnly><EmployeeRequestsAdmin /></PeopleRoute>} />
       <Route path="/restaurant/reservations" element={<ProtectedRoute><RestaurantReservations /></ProtectedRoute>} />
       <Route path="/restaurant/tables" element={<ProtectedRoute><RestaurantTables /></ProtectedRoute>} />

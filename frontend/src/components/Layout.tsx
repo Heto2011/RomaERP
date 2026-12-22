@@ -352,6 +352,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             section: t.nav.administration,
             items: [
               { to: "/users", label: t.nav.users, icon: <IconShield /> },
+              { to: "/company-profile", label: lang === "ar" ? "بيانات الشركة" : "Company profile", icon: <IconBuilding /> },
               { to: "/integrations", label: t.nav.integrations, icon: <IconRefresh /> },
               { to: "/einvoicing", label: t.nav.eInvoicing, icon: <IconFile /> },
             ],

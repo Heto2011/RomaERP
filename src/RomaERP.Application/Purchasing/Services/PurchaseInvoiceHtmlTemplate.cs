@@ -99,6 +99,7 @@ public static class PurchaseInvoiceHtmlTemplate
                             <p class="company-name">{{Enc(settings.CompanyNameAr)}}</p>
                             <p class="company-name-en">{{Enc(settings.CompanyNameEn)}}</p>
                             {{companyTaxLine}}
+                            {{RomaERP.Application.Common.CompanyHeaderHtml.ContactLines(settings)}}
                         </div>
                         <div class="invoice-title">
                             <h1>فاتورة مشتريات</h1>

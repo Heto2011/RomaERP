@@ -247,7 +247,17 @@ public class EmployeeService : IEmployeeService
     private static string? NormalizeNationality(string? code)
     {
         var c = code?.Trim().ToUpperInvariant();
-        return string.IsNullOrEmpty(c) ? null : c;
+        if (string.IsNullOrEmpty(c)) return null;
+        // The nationality is stored as a 2-letter country code. Common names are understood too, so a typed "Saudi" is not a server error.
+        c = c switch
+        {
+            "SAUDI" or "SAUDI ARABIA" or "KSA" or "سعودي" or "سعودية" or "السعودية" => "SA",
+            "EGYPTIAN" or "EGYPT" or "مصري" or "مصرية" or "مصر" => "EG",
+            _ => c,
+        };
+        if (c.Length != 2)
+            throw new ValidationAppException("الجنسية لازم تكون رمز الدولة من حرفين (مثلًا SA أو EG).");
+        return c;
     }
 
     // A chosen nationality decides GOSI eligibility; the legacy flag is only honoured when no nationality is sent.

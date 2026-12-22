@@ -6542,6 +6542,15 @@ namespace RomaERP.Infrastructure.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("Address")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("City")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CommercialRegisterNumber")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("CompanyNameAr")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -6698,6 +6707,9 @@ namespace RomaERP.Infrastructure.Persistence.Migrations
 
                     b.Property<int>("PayrollDaysPerMonth")
                         .HasColumnType("int");
+
+                    b.Property<string>("Phone")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("QrOrderRadiusMeters")
                         .HasColumnType("int");

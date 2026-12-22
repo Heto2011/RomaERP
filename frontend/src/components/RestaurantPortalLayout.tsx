@@ -78,6 +78,12 @@ export default function RestaurantPortalLayout({ children }: { children: ReactNo
     { section: ar ? "الاستلام والتوصيل" : "Receiving & delivery", items: receiving },
     { section: t.nav.inventory, items: stock },
     { section: ar ? "تقارير المخزون" : "Stock reports", items: stockReports },
+    ...(user?.roles.includes("Admin")
+      ? [{ section: ar ? "الشركة" : "Company", items: [
+          { to: "/restaurant-portal/company-profile", label: ar ? "بيانات الشركة" : "Company profile", icon: <IconBook /> } as NavItem,
+          { to: "/my-subscription", label: t.mySubscription.title, icon: <IconRefresh /> } as NavItem,
+        ] }]
+      : []),
   ];
   const activeSection = groups.find((g) => g.items.some((i) => location.pathname.startsWith(i.to)))?.section ?? null;
 
