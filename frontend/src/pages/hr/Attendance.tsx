@@ -31,8 +31,13 @@ export default function Attendance() {
   const hasOpenAttendance = history.some((h) => !h.checkOutAtUtc);
 
   async function load() {
-    const res = await AttendanceApi.getMine();
-    setHistory(res.data);
+    try {
+      const res = await AttendanceApi.getMine();
+      setHistory(res.data);
+    } catch (err) {
+      // An account that is not linked to an employee record has no attendance of its own: say so instead of throwing.
+      setError(getErrorMessage(err));
+    }
   }
 
   useEffect(() => {

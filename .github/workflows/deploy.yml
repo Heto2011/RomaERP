@@ -351,6 +351,7 @@ jobs:
             cp /root/RomaERP/marketing/agents.html /var/www/romaerp/agents.html
             cp /root/RomaERP/marketing/site-lang.js /var/www/romaerp/site-lang.js
             cp /root/RomaERP/marketing/reviews.js /var/www/romaerp/reviews.js
+            cp /root/RomaERP/marketing/qrcode.js /var/www/romaerp/qrcode.js
 
             echo "DEPLOY_OK"
 

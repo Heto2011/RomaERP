@@ -656,6 +656,7 @@
   </div>
 </section>
 <script src="/reviews.js"></script>
+<script src="/qrcode.js"></script>
 
 <section id="trial">
   <div class="wrap">
@@ -1269,7 +1270,13 @@
     document.getElementById("trialPerks").innerHTML = t.trialPerks.map(x => `<span>${x}</span>`).join("");
 
     const pageUrl = window.location.href.split("#")[0].split("?")[0];
-    document.getElementById("qrImage").src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=0&data=${encodeURIComponent(pageUrl)}`;
+    // The QR is drawn here from our own copy of a small MIT-licensed library (qrcode.js), so it never depends on another website being reachable.
+    try {
+      const qr = qrcode(0, "M");
+      qr.addData(pageUrl);
+      qr.make();
+      document.getElementById("qrImage").src = "data:image/svg+xml;utf8," + encodeURIComponent(qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true }));
+    } catch (e) { document.getElementById("qrImage").style.display = "none"; }
     document.getElementById("qrCaption").textContent = t.qrCaption;
 
     document.getElementById("footerText").innerHTML = t.footer;

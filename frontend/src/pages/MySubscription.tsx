@@ -7,6 +7,12 @@ import { useAuth } from "../context/AuthContext";
 import { getErrorMessage } from "../api/client";
 import { useLanguage } from "../i18n/LanguageContext";
 
+/** The plan name in English for the English screen (the server sends the Arabic name). */
+const PLAN_NAME_EN: Record<string, string> = {
+  books: "Roma Accounting (free)", hrfree: "Roma HR (free)", pos: "Roma POS (free)", people: "Roma HR", posplus: "Roma POS",
+  mini: "Mini", essential: "Essential", business: "Business", professional: "Professional", enterprise: "Enterprise",
+};
+
 const SUBSCRIPTION_STATUS_KEY: Record<number, string> = {
   0: "statusTrialing",
   1: "statusActive",
@@ -260,7 +266,7 @@ export default function MySubscriptionPage() {
             <tbody>
               <tr>
                 <td>{t.mySubscription.currentPlan}</td>
-                <td><strong>{subscription.planNameAr}</strong></td>
+                <td><strong>{lang === "en" ? (PLAN_NAME_EN[subscription.planCode?.toLowerCase()] ?? subscription.planNameAr) : subscription.planNameAr}</strong></td>
               </tr>
               <tr>
                 <td>{t.common.status}</td>
