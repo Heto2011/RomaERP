@@ -733,7 +733,7 @@ export default function RestaurantPOS() {
                   </div>
                   <div className="text-muted pos-order-number">{selectedOrder.orderNumber}</div>
                 </div>
-                <div style={{ display: "flex", gap: 8 }}>
+                <div className="pos-cart-actions">
                   {selectedOrder.status === RestaurantOrderStatus.Open && receiptSettings.kitchenTickets && selectedOrder.lines.length > 0 && (
                     <button className="btn btn-secondary btn-sm" title={ui.kitchen} onClick={() => printKitchenTicket(selectedOrder, { lang: lang === "ar" ? "ar" : "en", settings: receiptSettings })}>
                       🍳
