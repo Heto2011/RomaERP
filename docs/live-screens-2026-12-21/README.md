@@ -76,3 +76,25 @@ Re-check of the just-deployed fixes on https://romagroup.app, using only the exi
 | 6 | R3 `POST /api/employees` nationality | **PASS** | 'Saudi' → 201, stored as `nationality: "SA"`, `isSaudiNational: true` (employee `LT-SA` was created in R3 and left in place). 'XYZ' → 400 with the Arabic message "الجنسية لازم تكون رمز الدولة من حرفين (مثلاً SA أو EG)." |
 
 NOT TESTED: the AR UI of the company-profile pages, the PIN cashier POS login, opening a new order or billing on the phone POS (only an existing open order was selected).
+
+## Cashier phone 2026-12-23
+
+Read-only check of `/restaurant/pos` on https://romagroup.app at 390x844 (deviceScaleFactor 2, mobile+touch), test company R1, logged in through `/login` (company code + email + password). A shift was already open with two open orders (Table 5 `RO-000012` 239.4, Table 3 `RO-000011` 855). I only clicked the existing chip "Table 5"; nothing was created, billed, changed or deleted. No `/system`, no email.
+
+Screenshots: `40-pos-phone-top.png` (header, barcode field, open-orders row), `41-pos-phone-orders-row.png` (close-up of the rail), `42-pos-phone-ticket.png` (ticket panel), `43-pos-phone-full.png` (full page).
+
+| Check | Result |
+|---|---|
+| `documentElement.scrollWidth` vs `innerWidth` | 390 vs 390, no horizontal page overflow |
+| `.barcode-input` | exists; `border: 1px solid rgb(15, 107, 87)` (green), radius 6px. It is styled now; it also shows a thicker green focus ring in 40 because it is auto-focused |
+| `.pos-order-number` white-space | `nowrap`; text `RO-000012` on one line (height 24.8px = one line of 24.8px line-height) |
+| Open-orders rail (`.pos-orders-rail`) mask-image | yes: `linear-gradient(90deg, #000 0, #000 calc(100% - 28px), transparent 100%)`; overflow-x auto, scrollWidth 831 vs clientWidth 368 |
+
+Fixed compared with 2026-12-22: order number no longer wraps, barcode field has a border, rail now fades at its right edge (41), so the second chip is hinted as scrollable.
+
+Still looks wrong or unpolished:
+- Ticket header (42): the row of icon buttons is wider than the card; the last button (">" or similar) is cut off at the right edge, and the buttons sit tight against the "Table 5" title. The row is probably a horizontal scroller with no fade like the rail has.
+- The selected chip (Table 5) is clipped by the fade on its right edge (the green fill itself fades out), which looks slightly odd; the second chip (Table 3) shows only a sliver.
+- The orders row card has a lot of empty padding above/below the single visible chip (rail height about 145px incl. margins at 390px width).
+- Category chips mix Arabic and English names (menu data, not a layout bug). Product tiles with long names wrap onto two lines and make tile heights uneven (cosmetic).
+- Not tested: PIN cashier login on phone, adding items, billing (read-only rules).
