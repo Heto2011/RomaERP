@@ -98,3 +98,29 @@ Still looks wrong or unpolished:
 - The orders row card has a lot of empty padding above/below the single visible chip (rail height about 145px incl. margins at 390px width).
 - Category chips mix Arabic and English names (menu data, not a layout bug). Product tiles with long names wrap onto two lines and make tile heights uneven (cosmetic).
 - Not tested: PIN cashier login on phone, adding items, billing (read-only rules).
+
+## Cashier phone v2
+
+Read-only re-check of `/restaurant/pos` at 390x844 (dsf 2, mobile+touch), test company R1, login through `/login`, clicked only the existing chip "Table 5" (`RO-000012`, 239.4). Nothing created, billed, changed or deleted; no `/system`, no email.
+
+Screenshots: `44-pos-phone-v2-top.png` (top of screen), `45-pos-phone-v2-ticket.png` (ticket panel header and lines), `46-pos-phone-v2-full.png` (full page).
+
+| Check | Result |
+|---|---|
+| `documentElement.scrollWidth` vs `innerWidth` | 390 vs 390, no horizontal overflow |
+| `.pos-cart-panel` | x 10, w 370 (right edge 380), overflow hidden |
+| `.pos-cart-header` | x 25, w 340 (right 365), h 96.6; inside the card |
+| `.pos-cart-actions` | x 25, w 340 (right 365), h 28; scrollWidth 340 = clientWidth 340, no hidden overflow |
+| Buttons in `.pos-cart-actions` (x / w / right) | 🍳 25/37/62, 🖨 70/34/104, ⚙ 112/32.8/144.8, ⑂ 152.8/29.2/182, ⇄ 190/32.1/222, ⊕ 230/38.7/268.7, ✕ 276.7/32.1/308.8. All 7 are fully inside the card (last right edge 308.8 < 365 / 380) |
+| `.pos-orders-rail` | x 10, w 370 (right 380), h 85; scrollWidth 831 vs clientWidth 368 (scrollable) |
+| Selected chip (`.pos-order-chip.active`, Table 5) | x 11.1, w 352, right 363.1, h 59. The fade starts at 380-16 = 364, so the chip is fully visible and not covered by the fade |
+| `.pos-orders-rail` mask-image | `linear-gradient(90deg, #000 0, #000 calc(100% - 16px), transparent 100%)` (fade shortened from 28px to 16px) |
+
+Fixed since v1: the ticket header buttons now wrap below the title and all fit inside the card; the selected chip is no longer clipped by the fade; the rail is compact (85px).
+
+Still unpolished:
+- Ticket header buttons are bare glyphs with no text; 🍳 renders like a magnifier and ⑂ / ⇄ / ⊕ are hard to guess without a tooltip. Fine functionally, unclear for a new cashier.
+- Chip Table 5 is almost full-width, so Table 3 is only a sliver at the right edge (hinted by the fade, but easy to miss).
+- Barcode field keeps a thick focus ring (auto-focus), which looks heavy on a phone and can open the on-screen keyboard immediately.
+- Category chips mix Arabic and English names (menu data); product tile text wraps to two lines (cosmetic).
+- Not tested (read-only): PIN cashier login on phone, adding items, billing.
