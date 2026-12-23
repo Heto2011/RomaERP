@@ -46,7 +46,7 @@ export default function BarcodeScanField({ onScan, autoFocus }: { onScan: (code:
   return (
     <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
       <input
-        value={value} autoFocus={autoFocus} inputMode="text" autoComplete="off" disabled={busy}
+        className="barcode-input" value={value} autoFocus={autoFocus} inputMode="text" autoComplete="off" disabled={busy}
         placeholder={ar ? "امسح الباركود أو اكتبه واضغط Enter" : "Scan the barcode or type it and press Enter"}
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); void submit(value); } }}

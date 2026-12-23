@@ -731,7 +731,7 @@ export default function RestaurantPOS() {
                       ? `${t.restaurant.table} ${selectedOrder.tableNumber}`
                       : `${orderTypeLabel[selectedOrder.orderType]}${selectedOrder.customerName ? " - " + selectedOrder.customerName : ""}`}
                   </div>
-                  <div className="text-muted">{selectedOrder.orderNumber}</div>
+                  <div className="text-muted pos-order-number">{selectedOrder.orderNumber}</div>
                 </div>
                 <div style={{ display: "flex", gap: 8 }}>
                   {selectedOrder.status === RestaurantOrderStatus.Open && receiptSettings.kitchenTickets && selectedOrder.lines.length > 0 && (
