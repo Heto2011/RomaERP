@@ -2457,3 +2457,9 @@ td,
   .pos-cart-actions { flex: 1 1 100%; justify-content: flex-start; }
   .pos-orders-rail { align-items: center; }
 }
+
+/* On a phone the ticket buttons say what they do: the tooltip text (title) is shown beside each icon. */
+@media (max-width: 820px) {
+  .pos-cart-actions .btn[title]::after { content: attr(title); margin-inline-start: 6px; font-size: 12px; font-weight: 600; }
+  .pos-cart-actions { gap: 6px; }
+}

@@ -682,7 +682,7 @@ export default function RestaurantPOS() {
           {!selectedOrder && <div className="text-muted" style={{ padding: 24 }}>{t.restaurant.selectOrderHint}</div>}
           {selectedOrder && selectedOrder.status === RestaurantOrderStatus.Open && (
             <>
-              <div style={{ padding: "6px 8px" }}><BarcodeScanField autoFocus onScan={scanToOrder} /></div>
+              <div style={{ padding: "6px 8px" }}><BarcodeScanField autoFocus={!(typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches)} onScan={scanToOrder} /></div>
               <div className="pos-category-tabs">
                 {menuByCategory.map(([category]) => (
                   <button
