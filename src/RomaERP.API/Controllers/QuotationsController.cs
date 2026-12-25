@@ -16,6 +16,7 @@ public class QuotationsController : ControllerBase
 
     [HttpGet] public async Task<ActionResult<List<QuotationDto>>> GetAll(CancellationToken ct) => Ok(await _svc.GetAllAsync(ct));
     [HttpGet("{id:guid}")] public async Task<ActionResult<QuotationDto>> Get(Guid id, CancellationToken ct) => Ok(await _svc.GetAsync(id, ct));
+    [HttpGet("{id:guid}/pdf")] public async Task<IActionResult> Pdf(Guid id, CancellationToken ct) => File(await _svc.GetPdfAsync(id, ct), "application/pdf", $"quotation-{id}.pdf");
     [HttpPost] public async Task<ActionResult<QuotationDto>> Create(SaveQuotationDto dto, CancellationToken ct) => Ok(await _svc.CreateAsync(dto, ct));
     [HttpPut("{id:guid}")] public async Task<ActionResult<QuotationDto>> Update(Guid id, SaveQuotationDto dto, CancellationToken ct) => Ok(await _svc.UpdateAsync(id, dto, ct));
     [HttpPost("{id:guid}/status")] public async Task<ActionResult<QuotationDto>> SetStatus(Guid id, SetQuotationStatusDto dto, CancellationToken ct) => Ok(await _svc.SetStatusAsync(id, dto.Status, ct));

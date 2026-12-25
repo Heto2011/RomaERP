@@ -10,6 +10,8 @@ public interface IQuotationService
 {
     Task<List<QuotationDto>> GetAllAsync(CancellationToken ct = default);
     Task<QuotationDto> GetAsync(Guid id, CancellationToken ct = default);
+    /// <summary>The offer as a PDF with the company's own header, like the invoices.</summary>
+    Task<byte[]> GetPdfAsync(Guid id, CancellationToken ct = default);
     Task<QuotationDto> CreateAsync(SaveQuotationDto dto, CancellationToken ct = default);
     Task<QuotationDto> UpdateAsync(Guid id, SaveQuotationDto dto, CancellationToken ct = default);
     Task<QuotationDto> SetStatusAsync(Guid id, QuotationStatus status, CancellationToken ct = default);
@@ -22,7 +24,16 @@ public class QuotationService : IQuotationService
 {
     private readonly IApplicationDbContext _c;
     private readonly ISalesService _sales;
-    public QuotationService(IApplicationDbContext c, ISalesService sales) { _c = c; _sales = sales; }
+    private readonly IHtmlToPdfRenderer? _pdf;
+    public QuotationService(IApplicationDbContext c, ISalesService sales, IHtmlToPdfRenderer? pdf = null) { _c = c; _sales = sales; _pdf = pdf; }
+
+    public async Task<byte[]> GetPdfAsync(Guid id, CancellationToken ct = default)
+    {
+        if (_pdf is null) throw new ValidationAppException("طباعة PDF مش متاحة دلوقتي.");
+        var q = await LoadAsync(id, false, ct);
+        var settings = await _c.CompanySettings.AsNoTracking().FirstOrDefaultAsync(ct) ?? throw new NotFoundException(nameof(RomaERP.Domain.Tenancy.CompanySettings), Guid.Empty);
+        return await _pdf.RenderAsync(QuotationHtmlTemplate.Build(q, settings), ct);
+    }
 
     public async Task<List<QuotationDto>> GetAllAsync(CancellationToken ct = default)
         => (await _c.SalesQuotations.AsNoTracking().Include(q => q.Customer).Include(q => q.Lines).Where(q => !q.IsDeleted).OrderByDescending(q => q.QuotationDate).ThenByDescending(q => q.QuotationNumber).Take(500).ToListAsync(ct)).Select(Map).ToList();

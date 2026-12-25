@@ -73,6 +73,15 @@ export default function Quotations() {
     if (!converting) return; setError(null);
     try { await QuotationsApi.convert(converting.id, cv); setConverting(null); await load(); } catch (err) { setError(getErrorMessage(err)); }
   }
+  async function downloadPdf(q: Quotation) {
+    setError(null);
+    try {
+      const res = await QuotationsApi.downloadPdf(q.id);
+      const url = window.URL.createObjectURL(res.data as Blob);
+      const link = document.createElement("a"); link.href = url; link.download = `${q.quotationNumber}.pdf`; link.click();
+      window.URL.revokeObjectURL(url);
+    } catch (err) { setError(getErrorMessage(err)); }
+  }
   function print(q: Quotation) {
     const w = window.open("", "_blank"); if (!w) return;
     const rows = q.lines.map((l) => `<tr><td>${l.lineNumber}</td><td>${esc(l.description)}</td><td>${l.quantity}</td><td>${money(l.unitPrice)}</td><td>${money(l.lineTotal)}</td></tr>`).join("");
@@ -148,6 +157,7 @@ export default function Quotations() {
                     {q.status === 4 && <button className="btn btn-secondary btn-sm" onClick={() => status(q.id, 1)}>{x.reopen}</button>}
                     {q.status !== 4 && q.status !== 5 && <button className="btn btn-sm" onClick={() => { setConverting(q); setCv({ invoiceDate: today(), fiscalPeriodId: "", paymentTerm: 3 }); }}>{x.toInvoice}</button>}
                     {q.status === 3 && <button className="btn btn-secondary btn-sm" onClick={async () => { setError(null); try { await SalesOrdersApi.fromQuotation(q.id); navigate("/sales/orders"); } catch (err) { setError(getErrorMessage(err)); } }}>{x.toOrder}</button>}
+                    <button className="btn btn-secondary btn-sm" onClick={() => downloadPdf(q)}>PDF</button>
                     <button className="btn btn-secondary btn-sm" onClick={() => print(q)}>{x.print}</button>
                   </td>
                 </tr>

@@ -154,3 +154,18 @@ public class QuotationAndOrderTests
         Assert.Equal(2, up.Lines.Count); Assert.Equal(200m, up.TotalAmount);
     }
 }
+
+public class QuotationPdfTemplateTests
+{
+    [Fact]
+    public void TheOfferPage_ShowsCompanyDetails_Lines_Totals_AndEscapesUserText()
+    {
+        var settings = new RomaERP.Domain.Tenancy.CompanySettings { CompanyNameAr = "شركة النور", CompanyNameEn = "Al Nour", TaxRegistrationNumber = "123-456", Address = "12 شارع التحرير", City = "القاهرة", Phone = "0100", DefaultCurrency = "EGP" };
+        var q = new SalesQuotation { QuotationNumber = "QT-000007", QuotationDate = new DateTime(2026, 3, 1), ValidUntil = new DateTime(2026, 3, 31), Customer = new Customer { Code = "C1", NameAr = "منى <b>", NameEn = "M" }, SubTotal = 1000m, VatAmount = 140m, TotalAmount = 1140m, Terms = "الدفع خلال 7 أيام" };
+        q.Lines.Add(new SalesQuotationLine { LineNumber = 1, Description = "اشتراك <script>", Quantity = 2, UnitPrice = 500, LineTotal = 1000 });
+        var html = RomaERP.Application.Sales.Services.QuotationHtmlTemplate.Build(q, settings);
+        Assert.Contains("QT-000007", html); Assert.Contains("1,140.00", html); Assert.Contains("12 شارع التحرير، القاهرة", html);
+        Assert.Contains("2026-03-31", html); Assert.Contains("الدفع خلال 7 أيام", html);
+        Assert.DoesNotContain("<script>", html); Assert.Contains("&lt;script&gt;", html);
+    }
+}

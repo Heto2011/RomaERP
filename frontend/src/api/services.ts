@@ -1222,6 +1222,7 @@ export const QuotationsApi = {
   create: (d: { customerId: string; quotationDate: string; validUntil: string | null; notes: string | null; terms: string | null; lines: TradeLineInput[] }) => apiClient.post<Quotation>("/sales/quotations", d),
   update: (id: string, d: { customerId: string; quotationDate: string; validUntil: string | null; notes: string | null; terms: string | null; lines: TradeLineInput[] }) => apiClient.put<Quotation>(`/sales/quotations/${id}`, d),
   setStatus: (id: string, status: number) => apiClient.post<Quotation>(`/sales/quotations/${id}/status`, { status }),
+  downloadPdf: (id: string) => apiClient.get(`/sales/quotations/${id}/pdf`, { responseType: "blob" }),
   convert: (id: string, d: { invoiceDate: string; fiscalPeriodId: string; paymentTerm: number; warehouseId?: string | null }) => apiClient.post<Quotation>(`/sales/quotations/${id}/convert`, d),
 };
 export const PurchaseOrdersApi = {
