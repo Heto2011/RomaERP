@@ -145,3 +145,14 @@ Still unpolished:
 - Chip Table 5 is near full width, so the next chip is only a sliver.
 - Category chips mix Arabic and English (menu data); product names wrap to two lines.
 - Not tested (read-only): PIN cashier login on phone, adding items, billing.
+
+## Cashier phone v4
+
+Phone 390x844, DPR 2, mobile+touch, test company R1, Table 5 open order selected (English UI). Read-only. Screens: `50-pos-phone-v4-top.png` (viewport at scroll top), `51-pos-phone-v4-ticket.png` (`.pos-cart-panel` element only), `52-pos-phone-v4-full.png` (full page). The three PNGs are different images (distinct sha256).
+
+| Check | Result |
+|---|---|
+| `scrollWidth` vs `innerWidth` | 390 vs 390, no horizontal overflow |
+| `.pos-cart-actions` `::after` labels | "Kitchen ticket", "Print receipt", "Printing settings", "Split Bill", "Move", "Merge", "Cancel Order" (move/merge now one word) |
+| Rows occupied | 3 rows (top 690 / 724 / 758): 2 + 3 + 2 buttons (was 4 rows in v3) |
+| Cut off by card edge | None. Card right edge 380; widest button right edge 317 |
