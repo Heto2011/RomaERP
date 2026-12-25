@@ -2463,3 +2463,8 @@ td,
   .pos-cart-actions .btn[title]::after { content: attr(title); margin-inline-start: 6px; font-size: 12px; font-weight: 600; }
   .pos-cart-actions { gap: 6px; }
 }
+
+@media (max-width: 820px) {
+  /* Long names (move to another table, merge with another check) use a one-word label on the phone. */
+  .pos-cart-actions .btn[data-short]::after { content: attr(data-short); }
+}

@@ -752,10 +752,10 @@ export default function RestaurantPOS() {
                   )}
                   {selectedOrder.status === RestaurantOrderStatus.Open && selectedOrder.orderType === RestaurantOrderType.DineIn && (
                     <>
-                      <button className="btn btn-secondary btn-sm" onClick={openMoveDialog} title={t.restaurant.moveTable}>
+                      <button className="btn btn-secondary btn-sm" onClick={openMoveDialog} title={t.restaurant.moveTable} data-short={lang === "ar" ? "نقل" : "Move"}>
                         ⇄
                       </button>
-                      <button className="btn btn-secondary btn-sm" onClick={openMergeDialog} title={t.restaurant.mergeOrders}>
+                      <button className="btn btn-secondary btn-sm" onClick={openMergeDialog} title={t.restaurant.mergeOrders} data-short={lang === "ar" ? "دمج" : "Merge"}>
                         ⊕
                       </button>
                     </>
