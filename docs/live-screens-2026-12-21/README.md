@@ -124,3 +124,24 @@ Still unpolished:
 - Barcode field keeps a thick focus ring (auto-focus), which looks heavy on a phone and can open the on-screen keyboard immediately.
 - Category chips mix Arabic and English names (menu data); product tile text wraps to two lines (cosmetic).
 - Not tested (read-only): PIN cashier login on phone, adding items, billing.
+
+## Cashier phone v3
+
+Phone 390x844, DPR 2, mobile+touch (`(pointer: coarse)` matches), test company R1, Table 5 open order selected. Read-only. Screens: `47-pos-phone-v3-top.png`, `48-pos-phone-v3-ticket.png`, `49-pos-phone-v3-full.png`.
+
+| Check | Result |
+|---|---|
+| `scrollWidth` vs `innerWidth` | 390 vs 390, no horizontal overflow |
+| `.pos-cart-actions` button labels (`::after` content) | "Kitchen ticket", "Print receipt", "Printing settings", "Split Bill", "Move to another table", "Merge with another check", "Cancel Order" (icons kept next to the names) |
+| Rows occupied | 4 rows (top 690 / 724 / 758 / 792): 2 + 2 + 1 + 2 buttons |
+| Cut off by card edge | None. Card right edge 380; widest button right edge 330 |
+| `document.activeElement` | The selected order chip button (`.pos-order-chip.active`), NOT the barcode input, so no on-screen keyboard / focus ring on touch |
+
+Fixed since v2: buttons now show their names; barcode field no longer auto-focuses on touch.
+
+Still unpolished:
+- Wrapped buttons take 4 rows (~140px) before the ticket lines; "Move to another table" and "Merge with another check" are wide and each sit mostly alone. Shorter labels (e.g. "Move", "Merge") would fit 2 rows.
+- 🍳 still renders like a magnifier; ⑂ glyph is small.
+- Chip Table 5 is near full width, so the next chip is only a sliver.
+- Category chips mix Arabic and English (menu data); product names wrap to two lines.
+- Not tested (read-only): PIN cashier login on phone, adding items, billing.
