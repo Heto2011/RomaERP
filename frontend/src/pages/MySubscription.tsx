@@ -425,7 +425,7 @@ export default function MySubscriptionPage() {
       )}
 
       <div className="card">
-        <h3 style={{ marginTop: 0 }}>{outsideEgypt && cardOptions?.enabled ? t.mySubscription.cardPaymentTitle : t.mySubscription.bankTransferTitle}</h3>
+        <h3 style={{ marginTop: 0 }}>{outsideEgypt ? t.mySubscription.cardPaymentTitle : t.mySubscription.bankTransferTitle}</h3>
         {justPaid && <div className="alert-success" style={{ marginBottom: 12 }}>{t.mySubscription.cardPaid}</div>}
         {outsideEgypt && cardOptions?.enabled && (() => {
           const selected = cardOptions.plans.find((p) => p.planCode === cardPlan) ?? cardOptions.plans[0];
@@ -448,7 +448,14 @@ export default function MySubscriptionPage() {
           );
         })()}
         {outsideEgypt && !cardOptions?.enabled && extras?.enabled && !freePlan?.isFreeBooks && <div className="text-muted">{t.mySubscription.cardActive}</div>}
-        {!bankInfo?.configured && !(outsideEgypt && cardOptions?.enabled) && !(outsideEgypt && extras?.enabled) && <div className="text-muted">{outsideEgypt ? t.mySubscription.cardPaymentSoon : t.mySubscription.bankNotConfigured}</div>}
+        {outsideEgypt && (
+          <div style={{ textAlign: "center", marginTop: 8 }}>
+            <h4 style={{ marginBottom: 6 }}>{t.mySubscription.payPalTitle}</h4>
+            <img src="/paypal-qr.png" alt="PayPal QR" width={220} height={220} style={{ borderRadius: 8, maxWidth: "100%" }} />
+            <p className="text-muted" style={{ margin: "6px 0 0" }}>{t.mySubscription.payPalHow}</p>
+          </div>
+        )}
+        {!outsideEgypt && !bankInfo?.configured && !(outsideEgypt && cardOptions?.enabled) && !(outsideEgypt && extras?.enabled) && <div className="text-muted">{outsideEgypt ? t.mySubscription.cardPaymentSoon : t.mySubscription.bankNotConfigured}</div>}
         {bankInfo?.configured && subscription && subscription.outstandingAmount > 0 && (
           <div style={{ display: "flex", gap: 10, alignItems: "center", marginBottom: 12 }}>
             <span>{t.mySubscription.outstanding}:</span>

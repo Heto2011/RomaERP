@@ -285,15 +285,15 @@ public class MySubscriptionController : ControllerBase
         return File(pdf, "application/pdf", $"{SubscriptionInvoiceHtmlTemplate.NumberFor(invoice)}.pdf");
     }
 
-    /// <summary>Egyptian customers pay through InstaPay. Customers elsewhere pay by bank transfer (card payments are off), shown once the
-    /// owner has put the bank details in the deploy secrets.</summary>
+    /// <summary>Egyptian customers pay through InstaPay. Customers elsewhere pay through the PayPal code shown on the page; the bank details are only
+    /// shown abroad if the owner turns Billing:ShowBankTransferAbroad on.</summary>
     [HttpGet("bank-transfer")]
     public ActionResult<BankTransferInfoDto> GetBankTransferInfo()
     {
         var isEgypt = _tenantContext.Country == RomaERP.Domain.Tenancy.Country.Egypt;
         var iban = _configuration["BankTransfer:Iban"];
         var instaPayMobile = _configuration["InstaPay:Mobile"];
-        var hasBankTransfer = !isEgypt && _configuration.GetValue("Billing:ShowBankTransferAbroad", true) && !string.IsNullOrWhiteSpace(iban);
+        var hasBankTransfer = !isEgypt && _configuration.GetValue("Billing:ShowBankTransferAbroad", false) && !string.IsNullOrWhiteSpace(iban);
         var hasInstaPay = isEgypt && !string.IsNullOrWhiteSpace(instaPayMobile);
 
         if (!hasBankTransfer && !hasInstaPay)
